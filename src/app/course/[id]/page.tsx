@@ -140,9 +140,10 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
                 </button>
               </div>
               {error && <p className="mt-2 text-[12px] font-bold text-red-500">الكود غير صحيح، تأكد وحاول مرة أخرى.</p>}
-              <div className="mt-3 flex items-center gap-1.5 text-[11.5px] font-medium text-ink-soft">
-                <Store className="h-4 w-4 text-brand" /> احصل على كود الوصول من أقرب وكيل للأعرجي
-              </div>
+              <Link href="/agents" className="tap mt-3 flex items-center gap-1.5 text-[11.5px] font-medium text-ink-soft">
+                <Store className="h-4 w-4 shrink-0 text-brand" /> احصل على كود الوصول من أقرب وكيل للأعرجي
+                <span className="font-extrabold text-brand">— شوف الوكلاء</span>
+              </Link>
               <p className="mt-1 text-[11px] font-semibold text-amber-600">للتجربة استخدم الكود: {course.accessCode}</p>
             </div>
           )}

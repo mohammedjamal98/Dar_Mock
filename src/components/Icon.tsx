@@ -12,6 +12,10 @@ import {
   Notebook,
   Backpack,
   Ruler,
+  Tag,
+  GraduationCap,
+  Truck,
+  Store,
   type LucideProps,
 } from "lucide-react";
 
@@ -31,6 +35,11 @@ const registry: Record<string, React.ComponentType<LucideProps>> = {
   Notebook,
   Backpack,
   Ruler,
+  // Home banners
+  Tag,
+  GraduationCap,
+  Truck,
+  Store,
 };
 
 /** Renders a lucide icon by name (used for dynamic subject/category icons). */

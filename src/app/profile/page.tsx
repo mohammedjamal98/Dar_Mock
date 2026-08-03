@@ -13,6 +13,7 @@ import {
   Award,
   Pencil,
   Package,
+  Store,
 } from "lucide-react";
 import { user, enrolledCourses, assessments } from "@/lib/mock";
 import { Avatar } from "@/components/ui";
@@ -85,6 +86,8 @@ export default function ProfileScreen() {
           <Row href="/notifications" icon={<Bell className="h-5 w-5" />} label="الإشعارات" />
           <div className="mx-4 border-t border-black/5" />
           <Row href="/profile" icon={<Globe className="h-5 w-5" />} label="اللغة — العربية" />
+          <div className="mx-4 border-t border-black/5" />
+          <Row href="/agents" icon={<Store className="h-5 w-5" />} label="وكلاء الأعرجي" />
           <div className="mx-4 border-t border-black/5" />
           <Row href="/chat" icon={<MessageCircle className="h-5 w-5" />} label="الدعم الفني" />
           <div className="mx-4 border-t border-black/5" />

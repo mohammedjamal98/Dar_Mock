@@ -773,3 +773,367 @@ export function discountPct(p: Product): number {
   if (!p.compareAtPrice || p.compareAtPrice <= p.price) return 0;
   return Math.round((1 - p.price / p.compareAtPrice) * 100);
 }
+
+// ── Agents (وكلاء الأعرجي) ───────────────────────────────────────────────────
+// Mirrors the storefront agent directory (AgentListDto / AgentPublicDto):
+// contact channels, province/city, an optional map pin, and main/featured flags.
+export interface Agent {
+  id: Id;
+  slug: string;
+  name: string;
+  agentCode: string;
+  phone: string;
+  secondaryPhone?: string;
+  whatsApp?: string;
+  province: string;
+  /** Baghdad only — الكرخ / الرصافة. */
+  side?: string;
+  area: string;
+  addressLine?: string;
+  landmark?: string;
+  workingHours?: string;
+  latitude: number | null;
+  longitude: number | null;
+  /** Main distributor for its province. */
+  isMain: boolean;
+  isFeatured: boolean;
+}
+
+const defaultHours = "السبت – الخميس: 9:00 ص – 8:00 م\nالجمعة: عطلة";
+
+export const agents: Agent[] = [
+  {
+    id: "ag-1",
+    slug: "aljawhara-mansour",
+    name: "مكتبة الجوهرة",
+    agentCode: "AG-BGD-001",
+    phone: "07710515251",
+    secondaryPhone: "07901112233",
+    whatsApp: "9647710515251",
+    province: "بغداد",
+    side: "الكرخ",
+    area: "المنصور",
+    addressLine: "شارع الأميرات، مقابل جامع المنصور",
+    landmark: "قرب صيدلية المنصور",
+    workingHours: defaultHours,
+    latitude: 33.319367,
+    longitude: 44.338705,
+    isMain: true,
+    isFeatured: true,
+  },
+  {
+    id: "ag-2",
+    slug: "like-amel",
+    name: "مكتبة لايك",
+    agentCode: "AG-BGD-002",
+    phone: "07727629888",
+    whatsApp: "9647727629888",
+    province: "بغداد",
+    side: "الكرخ",
+    area: "حي العامل",
+    addressLine: "الشارع الرئيسي، حي العامل",
+    workingHours: defaultHours,
+    latitude: 33.281873,
+    longitude: 44.32625,
+    isMain: true,
+    isFeatured: false,
+  },
+  {
+    id: "ag-3",
+    slug: "amjad-omar-mahmoudiya",
+    name: "مكتبة أمجد وعمر",
+    agentCode: "AG-BGD-003",
+    phone: "07818695644",
+    province: "بغداد",
+    side: "الكرخ",
+    area: "المحمودية — ناحية الرشيد",
+    workingHours: defaultHours,
+    latitude: 33.121449,
+    longitude: 44.378854,
+    isMain: false,
+    isFeatured: false,
+  },
+  {
+    id: "ag-4",
+    slug: "kashkool-husseiniya",
+    name: "مكتبة كشكول",
+    agentCode: "AG-BGD-011",
+    phone: "07709664677",
+    whatsApp: "9647709664677",
+    province: "بغداد",
+    side: "الرصافة",
+    area: "الحسينية",
+    addressLine: "شارع السوق الكبير",
+    workingHours: defaultHours,
+    latitude: 33.54151,
+    longitude: 44.400743,
+    isMain: true,
+    isFeatured: true,
+  },
+  {
+    id: "ag-5",
+    slug: "altafawuq-zafaraniya",
+    name: "مكتبة التفوق",
+    agentCode: "AG-BGD-012",
+    phone: "07716192017",
+    province: "بغداد",
+    side: "الرصافة",
+    area: "الزعفرانية",
+    landmark: "قرب مجمع الزعفرانية التجاري",
+    workingHours: defaultHours,
+    latitude: 33.267395,
+    longitude: 44.481053,
+    isMain: false,
+    isFeatured: false,
+  },
+  {
+    id: "ag-6",
+    slug: "almazeed-ashar",
+    name: "مكتبة المزيد",
+    agentCode: "AG-BSR-001",
+    phone: "07728468480",
+    whatsApp: "9647728468480",
+    province: "البصرة",
+    area: "العشار — أم البروم",
+    addressLine: "شارع الكويت، أم البروم",
+    workingHours: defaultHours,
+    latitude: 30.518248,
+    longitude: 47.833842,
+    isMain: true,
+    isFeatured: true,
+  },
+  {
+    id: "ag-7",
+    slug: "aljuthoor-junaina",
+    name: "مكتبة الجذور",
+    agentCode: "AG-BSR-002",
+    phone: "07702687911",
+    province: "البصرة",
+    area: "الجنينة",
+    workingHours: defaultHours,
+    latitude: 30.542737,
+    longitude: 47.796111,
+    isMain: false,
+    isFeatured: false,
+  },
+  {
+    id: "ag-8",
+    slug: "altaj-hilla",
+    name: "مكتبة التاج",
+    agentCode: "AG-BBL-001",
+    phone: "07802767474",
+    whatsApp: "9647802767474",
+    province: "بابل",
+    area: "الحلة — شارع 40",
+    addressLine: "شارع 40، قرب تقاطع الثورة",
+    workingHours: defaultHours,
+    latitude: 32.489563,
+    longitude: 44.431833,
+    isMain: true,
+    isFeatured: false,
+  },
+  {
+    id: "ag-9",
+    slug: "alqabas-karbala",
+    name: "مكتبة القبس",
+    agentCode: "AG-KRB-001",
+    phone: "07801004015",
+    province: "كربلاء",
+    area: "حي الموظفين",
+    workingHours: defaultHours,
+    latitude: 32.605301,
+    longitude: 44.011129,
+    isMain: true,
+    isFeatured: false,
+  },
+  {
+    id: "ag-10",
+    slug: "alnarjis-najaf",
+    name: "مكتبة النرجس",
+    agentCode: "AG-NJF-001",
+    phone: "07804444777",
+    whatsApp: "9647804444777",
+    province: "النجف",
+    area: "حي الحسين",
+    landmark: "مقابل ثانوية الحسين للبنين",
+    workingHours: defaultHours,
+    latitude: 32.003995,
+    longitude: 44.33597,
+    isMain: true,
+    isFeatured: true,
+  },
+  {
+    id: "ag-11",
+    slug: "alridwan-baquba",
+    name: "مكتبة الرضوان",
+    agentCode: "AG-DYL-001",
+    phone: "07731030555",
+    province: "ديالى",
+    area: "بعقوبة",
+    workingHours: defaultHours,
+    latitude: 33.746805,
+    longitude: 44.625705,
+    isMain: true,
+    isFeatured: false,
+  },
+  {
+    id: "ag-12",
+    slug: "haitham-ramadi",
+    name: "مكتبة هيثم أبو مصطفى",
+    agentCode: "AG-ANB-001",
+    phone: "07714009221",
+    province: "الأنبار",
+    area: "الرمادي",
+    addressLine: "شارع الجمهورية",
+    workingHours: defaultHours,
+    latitude: 33.420216,
+    longitude: 43.314743,
+    isMain: true,
+    isFeatured: false,
+  },
+  {
+    id: "ag-13",
+    slug: "mulazamti-mosul",
+    name: "مكتبة ملزمتي",
+    agentCode: "AG-NNW-001",
+    phone: "07740864133",
+    whatsApp: "9647740864133",
+    province: "الموصل",
+    area: "المجموعة الثقافية",
+    workingHours: defaultHours,
+    latitude: 36.301448,
+    longitude: 43.192814,
+    isMain: true,
+    isFeatured: false,
+  },
+  {
+    id: "ag-14",
+    slug: "osama-kirkuk",
+    name: "مكتبة أسامة",
+    agentCode: "AG-KRK-001",
+    phone: "07701306054",
+    province: "كركوك",
+    area: "شارع التربية",
+    workingHours: defaultHours,
+    latitude: 35.468499,
+    longitude: 44.386308,
+    isMain: true,
+    isFeatured: false,
+  },
+  {
+    id: "ag-15",
+    slug: "alghadeer-nasiriyah",
+    name: "مكتبة الغدير",
+    agentCode: "AG-DHQ-001",
+    phone: "07832303772",
+    province: "ذي قار",
+    area: "الناصرية — شارع الحبوبي",
+    workingHours: defaultHours,
+    latitude: 31.052462,
+    longitude: 46.256975,
+    isMain: true,
+    isFeatured: false,
+  },
+  {
+    id: "ag-16",
+    slug: "alnabaha-amarah",
+    name: "مكتبة النباهة",
+    agentCode: "AG-MYS-001",
+    phone: "07716854026",
+    province: "ميسان",
+    area: "سوق النصر",
+    workingHours: defaultHours,
+    latitude: null,
+    longitude: null,
+    isMain: false,
+    isFeatured: false,
+  },
+  {
+    id: "ag-17",
+    slug: "bartok-erbil",
+    name: "مكتبة بارتوك",
+    agentCode: "AG-ERB-001",
+    phone: "07724073648",
+    province: "أربيل",
+    area: "داخل معهد بارتوك",
+    latitude: null,
+    longitude: null,
+    isMain: false,
+    isFeatured: false,
+  },
+];
+
+export const agentProvinces = Array.from(new Set(agents.map((a) => a.province)));
+
+export const getAgentBySlug = (slug: string) => agents.find((a) => a.slug === slug);
+
+/** "بغداد — الكرخ — المنصور" */
+export const agentLocationLine = (a: Agent) => [a.province, a.side, a.area].filter(Boolean).join(" — ");
+
+export const whatsAppLink = (a: Agent) => (a.whatsApp ? `https://wa.me/${a.whatsApp.replace(/\D/g, "")}` : undefined);
+
+export const mapsLink = (a: Agent) =>
+  a.latitude != null && a.longitude != null
+    ? `https://www.google.com/maps?q=${a.latitude},${a.longitude}`
+    : undefined;
+
+/** Great-circle distance in km (Haversine) — used to sort by "الأقرب إليّ". */
+export function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// ── Home hero banners ────────────────────────────────────────────────────────
+export interface Banner {
+  id: Id;
+  title: string;
+  body: string;
+  cta: string;
+  href: string;
+  icon: string;
+  gradient: string;
+}
+
+export const banners: Banner[] = [
+  {
+    id: "bn-sale",
+    title: "خصومات بداية السنة",
+    body: "لحد 30% على الملازم والقرطاسية",
+    cta: "تسوّق الآن",
+    href: "/store",
+    icon: "Tag",
+    gradient: "from-brand to-brand-dark",
+  },
+  {
+    id: "bn-courses",
+    title: "كورسات السادس العلمي",
+    body: "شرح مفصّل ويّا نخبة المدرسين",
+    cta: "شوف الكورسات",
+    href: "/courses",
+    icon: "GraduationCap",
+    gradient: "from-indigo-500 to-indigo-700",
+  },
+  {
+    id: "bn-agents",
+    title: "وكلاء الأعرجي",
+    body: `${agents.length}+ وكيل معتمد بكل المحافظات`,
+    cta: "شوف الوكلاء",
+    href: "/agents",
+    icon: "Store",
+    gradient: "from-sky-600 to-blue-800",
+  },
+  {
+    id: "bn-delivery",
+    title: "توصيل مجاني",
+    body: `لكل طلب فوق ${formatIQD(freeDeliveryOver)} داخل بغداد`,
+    cta: "اطلب هسّه",
+    href: "/store",
+    icon: "Truck",
+    gradient: "from-emerald-500 to-teal-700",
+  },
+];

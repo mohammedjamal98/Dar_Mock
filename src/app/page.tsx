@@ -10,6 +10,7 @@ import {
 } from "@/lib/mock";
 import Icon from "@/components/Icon";
 import CartButton from "@/components/CartButton";
+import HeroSlider from "@/components/HeroSlider";
 import { Avatar, SectionHeader } from "@/components/ui";
 import { CourseCard } from "@/components/CourseCard";
 import { ProductCard } from "@/components/ProductCard";
@@ -50,6 +51,9 @@ export default function HomeScreen() {
       </div>
 
       <div className="space-y-6 px-4 pt-4">
+        {/* Hero slider */}
+        <HeroSlider />
+
         {/* Streak */}
         <div className="flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card">
           <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
