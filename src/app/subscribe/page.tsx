@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Check, CheckCircle2, ShieldCheck, Sparkles, Wallet, CreditCard, Store, Smartphone } from "lucide-react";
+import { Check, CheckCircle2, ShieldCheck, Sparkles, Wallet, CreditCard, Smartphone } from "lucide-react";
 import { plans, getCourse, formatIQD } from "@/lib/mock";
 import { useEntitlement } from "@/lib/entitlement";
 import Header from "@/components/Header";
@@ -13,7 +13,6 @@ const methods = [
   { id: "zain", name: "زين كاش", icon: Smartphone },
   { id: "asia", name: "آسيا حوالة", icon: Wallet },
   { id: "card", name: "ماستر / فيزا", icon: CreditCard },
-  { id: "agent", name: "الدفع لدى أقرب وكيل", icon: Store },
 ];
 
 function SubscribeInner() {

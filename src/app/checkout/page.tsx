@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Check, CheckCircle2, Wallet, Store, Smartphone, Package, Truck } from "lucide-react";
+import { MapPin, Check, CheckCircle2, Wallet, Smartphone, Package, Truck } from "lucide-react";
 import { addresses, getProduct, formatIQD, deliveryFee, freeDeliveryOver } from "@/lib/mock";
 import { useCart } from "@/lib/cart";
 import Header from "@/components/Header";
@@ -9,7 +9,6 @@ import { Button, Badge } from "@/components/ui";
 
 const payMethods = [
   { id: "cod", name: "الدفع عند الاستلام", icon: Wallet, hint: "ادفع نقداً عند وصول الطلب" },
-  { id: "agent", name: "الدفع لدى أقرب وكيل", icon: Store, hint: "اختر وكيلاً قريباً منك" },
   { id: "zain", name: "زين كاش", icon: Smartphone, hint: "دفع إلكتروني" },
 ];
 
