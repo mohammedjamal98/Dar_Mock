@@ -1,0 +1,127 @@
+import Link from "next/link";
+import { Star } from "lucide-react";
+
+export function ProgressBar({ value, className = "" }: { value: number; className?: string }) {
+  return (
+    <div className={`h-1.5 w-full overflow-hidden rounded-full bg-black/10 ${className}`}>
+      <div
+        className="h-full rounded-full bg-brand transition-all"
+        style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
+      />
+    </div>
+  );
+}
+
+export function Avatar({ initial, className = "" }: { initial: string; className?: string }) {
+  return (
+    <div
+      className={`flex items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-dark font-extrabold text-white ${className}`}
+    >
+      {initial}
+    </div>
+  );
+}
+
+export function Chip({
+  children,
+  active = false,
+  as = "span",
+  href,
+  onClick,
+}: {
+  children: React.ReactNode;
+  active?: boolean;
+  as?: "span" | "button" | "link";
+  href?: string;
+  onClick?: () => void;
+}) {
+  const cls = `inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[12.5px] font-bold ${
+    active ? "bg-brand text-white" : "bg-surface-muted text-ink-soft"
+  }`;
+  if (as === "link" && href) return <Link href={href} className={`tap ${cls}`}>{children}</Link>;
+  if (as === "button") return <button onClick={onClick} className={`tap ${cls}`}>{children}</button>;
+  return <span className={cls}>{children}</span>;
+}
+
+export function Rating({ value }: { value: number }) {
+  return (
+    <span className="inline-flex items-center gap-1 text-[12px] font-bold text-amber-500">
+      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+      {value.toFixed(1)}
+    </span>
+  );
+}
+
+export function SectionHeader({ title, actionLabel, href }: { title: string; actionLabel?: string; href?: string }) {
+  return (
+    <div className="mb-3 flex items-center justify-between">
+      <h2 className="text-[16px] font-extrabold text-ink">{title}</h2>
+      {actionLabel && href && (
+        <Link href={href} className="text-[12.5px] font-bold text-brand tap">
+          {actionLabel}
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function Button({
+  children,
+  href,
+  onClick,
+  variant = "primary",
+  full = false,
+  disabled = false,
+  type = "button",
+}: {
+  children: React.ReactNode;
+  href?: string;
+  onClick?: () => void;
+  variant?: "primary" | "ghost" | "soft" | "dark";
+  full?: boolean;
+  disabled?: boolean;
+  type?: "button" | "submit";
+}) {
+  const base =
+    "tap inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[14.5px] font-extrabold transition disabled:opacity-50";
+  const variants: Record<string, string> = {
+    primary: "bg-brand text-white shadow-card",
+    dark: "bg-ink text-white",
+    soft: "bg-brand-50 text-brand",
+    ghost: "bg-surface-muted text-ink",
+  };
+  const cls = `${base} ${variants[variant]} ${full ? "w-full" : ""}`;
+  if (href && !disabled) return <Link href={href} className={cls}>{children}</Link>;
+  return (
+    <button type={type} onClick={onClick} disabled={disabled} className={cls}>
+      {children}
+    </button>
+  );
+}
+
+export function Badge({ children, tone = "brand" }: { children: React.ReactNode; tone?: "brand" | "green" | "amber" | "gray" | "blue" }) {
+  const tones: Record<string, string> = {
+    brand: "bg-brand-50 text-brand",
+    green: "bg-emerald-50 text-emerald-600",
+    amber: "bg-amber-50 text-amber-600",
+    gray: "bg-surface-sunken text-ink-soft",
+    blue: "bg-indigo-50 text-indigo-600",
+  };
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${tones[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+export function EmptyState({ icon, title, body }: { icon: React.ReactNode; title: string; body?: string }) {
+  return (
+    <div className="flex flex-col items-center justify-center px-8 py-16 text-center">
+      <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-surface-sunken text-ink-faint">
+        {icon}
+      </div>
+      <p className="text-[15px] font-extrabold text-ink">{title}</p>
+      {body && <p className="mt-1 text-[13px] font-medium text-ink-soft">{body}</p>}
+    </div>
+  );
+}
