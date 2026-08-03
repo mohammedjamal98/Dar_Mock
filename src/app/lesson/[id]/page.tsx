@@ -13,7 +13,6 @@ import {
   CheckCircle2,
   Circle,
   Clock,
-  FileText,
   ChevronLeft,
 } from "lucide-react";
 import { findLesson, getTeacher } from "@/lib/mock";
@@ -93,21 +92,6 @@ export default function LessonScreen({ params }: { params: { id: string } }) {
             </div>
             <ChevronLeft className="h-5 w-5 text-ink-faint" />
           </Link>
-
-          {/* Attachments */}
-          <div>
-            <h2 className="mb-2 text-[14px] font-extrabold text-ink">المرفقات</h2>
-            <div className="flex items-center gap-3 rounded-xl2 bg-white p-3 shadow-card">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand">
-                <FileText className="h-5 w-5" />
-              </div>
-              <div className="flex-1">
-                <p className="text-[13px] font-bold text-ink">ملزمة الدرس.pdf</p>
-                <p className="text-[11px] font-medium text-ink-faint">1.4 MB</p>
-              </div>
-              <Button variant="soft" onClick={() => {}}>تحميل</Button>
-            </div>
-          </div>
 
           {/* Up next */}
           <div>
