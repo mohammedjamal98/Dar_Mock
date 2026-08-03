@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Lock, KeyRound, Users } from "lucide-react";
+import { KeyRound, Users } from "lucide-react";
 import type { Course } from "@/lib/mock";
-import { getTeacher, getSubject, courseProgress, formatIQD } from "@/lib/mock";
+import { getTeacher, getSubject, courseProgress } from "@/lib/mock";
 import { useEntitlement } from "@/lib/entitlement";
 import Icon from "./Icon";
 import { ProgressBar, Rating } from "./ui";
@@ -22,36 +22,28 @@ export function CourseCover({ course, className = "" }: { course: Course; classN
       )}
       {locked && (
         <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur">
-          {course.access === "coupon" ? <KeyRound className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+          <KeyRound className="h-3.5 w-3.5" />
         </span>
       )}
     </div>
   );
 }
 
-/** The status/price line shown on a card, based on the three access types. */
+/** The status line shown on a card, based on the two access types. */
 function AccessLine({ course }: { course: Course }) {
   const { isEntitled } = useEntitlement();
-  const entitled = isEntitled(course);
 
   if (course.access === "free")
     return <span className="text-[12.5px] font-extrabold text-emerald-600">مجاني</span>;
 
-  if (entitled)
-    return (
-      <span className="text-[12.5px] font-extrabold text-emerald-600">
-        {course.access === "coupon" ? "مُفعّل ✓" : "مشترك ✓"}
-      </span>
-    );
+  if (isEntitled(course))
+    return <span className="text-[12.5px] font-extrabold text-emerald-600">مُفعّل ✓</span>;
 
-  if (course.access === "coupon")
-    return (
-      <span className="inline-flex items-center gap-1 text-[12px] font-extrabold text-amber-600">
-        <KeyRound className="h-3.5 w-3.5" /> بكود الوصول
-      </span>
-    );
-
-  return <span className="text-[12.5px] font-extrabold text-brand">{formatIQD(course.priceIQD)}</span>;
+  return (
+    <span className="inline-flex items-center gap-1 text-[12px] font-extrabold text-amber-600">
+      <KeyRound className="h-3.5 w-3.5" /> بكود الوصول
+    </span>
+  );
 }
 
 /** Wide card used for "my courses" (owned) — shows progress. */

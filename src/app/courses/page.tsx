@@ -9,7 +9,6 @@ import { CourseCard } from "@/components/CourseCard";
 
 const accessFilters: { id: CourseAccess; label: string }[] = [
   { id: "free", label: "مجاني" },
-  { id: "paid", label: "مدفوع" },
   { id: "coupon", label: "بكود" },
 ];
 

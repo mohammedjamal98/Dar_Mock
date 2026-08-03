@@ -16,7 +16,7 @@ import {
   Store,
   Gift,
 } from "lucide-react";
-import { getCourse, getTeacher, getSubject, courseProgress, formatIQD, type Lesson } from "@/lib/mock";
+import { getCourse, getTeacher, getSubject, courseProgress, type Lesson } from "@/lib/mock";
 import { useEntitlement } from "@/lib/entitlement";
 import Icon from "@/components/Icon";
 import Header from "@/components/Header";
@@ -92,10 +92,8 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
                 <GraduationCap className="h-3.5 w-3.5" /> {course.stageLabel}
               </Badge>
               {course.access === "free" && <Badge tone="green"><Gift className="h-3.5 w-3.5" /> مجاني للجميع</Badge>}
-              {course.access === "paid" && entitled && <Badge tone="green"><BadgeCheck className="h-3.5 w-3.5" /> مشترك</Badge>}
               {course.access === "coupon" && entitled && <Badge tone="green"><BadgeCheck className="h-3.5 w-3.5" /> مُفعّل بالكود</Badge>}
               {course.access === "coupon" && !entitled && <Badge tone="amber"><KeyRound className="h-3.5 w-3.5" /> يُفتح بكود الوصول</Badge>}
-              {course.access === "paid" && !entitled && <Badge tone="brand"><Lock className="h-3.5 w-3.5" /> مدفوع</Badge>}
             </div>
             <h1 className="text-[19px] font-extrabold leading-snug text-ink">{course.title}</h1>
             <div className="mt-2 flex items-center gap-3">
@@ -209,26 +207,14 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
         </div>
       </div>
 
-      {/* Sticky CTA — depends on access type + entitlement */}
-      {entitled ? (
+      {/* Sticky CTA — shown once the course is unlocked */}
+      {entitled && (
         <div className="shrink-0 border-t border-black/5 bg-white p-3">
           <Button href={`/lesson/${firstLesson.id}`} variant="primary" full>
             <Play className="h-5 w-5" /> {course.access === "free" && pct === 0 ? "ابدأ التعلّم مجاناً" : "أكمل التعلّم"}
           </Button>
         </div>
-      ) : course.access === "paid" ? (
-        <div className="shrink-0 border-t border-black/5 bg-white p-3">
-          <div className="flex items-center gap-3">
-            <div className="shrink-0">
-              <p className="text-[11px] font-semibold text-ink-faint">السعر</p>
-              <p className="text-[16px] font-extrabold text-brand">{formatIQD(course.priceIQD)}</p>
-            </div>
-            <Button href={`/subscribe?course=${course.id}`} variant="primary" full>
-              اشترك الآن
-            </Button>
-          </div>
-        </div>
-      ) : null}
+      )}
     </div>
   );
 }

@@ -34,8 +34,8 @@ export interface Module {
   lessons: Lesson[];
 }
 
-/** How a course is accessed: free for all · paid subscription · unlocked by an access code. */
-export type CourseAccess = "free" | "paid" | "coupon";
+/** How a course is accessed: free for all · unlocked by an access code. */
+export type CourseAccess = "free" | "coupon";
 
 export interface Course {
   id: Id;
@@ -169,7 +169,8 @@ export const courses: Course[] = [
     description:
       "شرح كامل لوحدة التفاضل والتكامل مع حل الأسئلة الوزارية وتمارين مكثفة قبل الامتحان.",
     gradient: "from-rose-500 to-brand-dark",
-    access: "paid",
+    access: "coupon",
+    accessCode: "MATH2025",
     entitled: true,
     featured: true,
     modules: [
@@ -213,7 +214,8 @@ export const courses: Course[] = [
     description:
       "أساسيات الميكانيك: الحركة الخطية، قوانين نيوتن، الشغل والطاقة، مع أمثلة محلولة.",
     gradient: "from-indigo-500 to-indigo-700",
-    access: "paid",
+    access: "coupon",
+    accessCode: "PHYS2025",
     entitled: false,
     featured: true,
     modules: [
@@ -394,6 +396,38 @@ export const sessions: StudySession[] = [
   { id: "ss-3", title: "Tenses — تمارين", courseId: "c-eng-gram", day: "غداً", start: "4:00 م", end: "5:00 م", done: false },
   { id: "ss-4", title: "قوانين نيوتن", courseId: "c-phys-mech", day: "الخميس", start: "6:00 م", end: "7:00 م", done: false },
 ];
+
+/** Day options offered when creating a study session. */
+export const scheduleDays = [
+  "اليوم",
+  "غداً",
+  "السبت",
+  "الأحد",
+  "الاثنين",
+  "الثلاثاء",
+  "الأربعاء",
+  "الخميس",
+  "الجمعة",
+];
+
+/** "17:30" → "5:30 م" (the format the seeded sessions use). */
+export function formatTimeLabel(hhmm: string): string {
+  const [h, m] = hhmm.split(":").map(Number);
+  const suffix = h < 12 ? "ص" : "م";
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+/** "5:30 م" → 1050 — used to order sessions within a day. */
+export function timeToMinutes(label: string): number {
+  const match = label.match(/(\d{1,2}):(\d{2})\s*(ص|م)?/);
+  if (!match) return 0;
+  let h = Number(match[1]);
+  const m = Number(match[2]);
+  if (match[3] === "م" && h < 12) h += 12;
+  if (match[3] === "ص" && h === 12) h = 0;
+  return h * 60 + m;
+}
 
 // ── Notifications & announcements ────────────────────────────────────────────
 export const notifications: Notification[] = [
