@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { Clock, CheckCircle2, Hourglass, ChevronLeft, ClipboardList } from "lucide-react";
-import { assessments, getCourse, type Assessment } from "@/lib/mock";
+import { getCourse, type Assessment } from "@/lib/mock";
+import { useSession } from "@/lib/session";
 import Header from "@/components/Header";
-import { Badge } from "@/components/ui";
+import SignInGate from "@/components/SignInGate";
+import { Badge, EmptyState, Button } from "@/components/ui";
 
 function statusMeta(a: Assessment) {
   switch (a.status) {
@@ -19,6 +23,37 @@ function statusMeta(a: Assessment) {
 }
 
 export default function AssessmentsScreen() {
+  const { isGuest, assessments } = useSession();
+
+  if (isGuest) {
+    return (
+      <div className="flex h-full flex-col bg-surface-muted">
+        <Header title="الواجبات والاختبارات" />
+        <SignInGate body="واجباتك ودرجاتك تظهر هنا بعد ما تسجّل دخولك وتشترك بكورس." />
+      </div>
+    );
+  }
+
+  if (assessments.length === 0) {
+    return (
+      <div className="flex h-full flex-col bg-surface-muted">
+        <Header title="الواجبات والاختبارات" />
+        <div className="scroll-area flex-1">
+          <EmptyState
+            icon={<ClipboardList className="h-7 w-7" />}
+            title="ما عندك واجبات"
+            body="بعد ما تبدأ أول كورس، واجباتك واختباراتك راح تظهر هنا."
+          />
+          <div className="mx-auto w-fit">
+            <Button href="/courses" variant="primary">
+              تصفّح الكورسات
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full flex-col bg-surface-muted">
       <Header

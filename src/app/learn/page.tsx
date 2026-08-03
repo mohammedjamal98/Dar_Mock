@@ -1,14 +1,32 @@
+"use client";
+
 import Link from "next/link";
-import { PlayCircle, ClipboardList, CalendarDays, LibraryBig, ChevronLeft } from "lucide-react";
-import { courses, enrolledCourses, continueLesson, assessments, sessions } from "@/lib/mock";
-import { SectionHeader } from "@/components/ui";
+import { PlayCircle, ClipboardList, CalendarDays, LibraryBig, BookOpen } from "lucide-react";
+import { courses } from "@/lib/mock";
+import { useSession } from "@/lib/session";
+import { useEntitlement } from "@/lib/entitlement";
+import { SectionHeader, Button } from "@/components/ui";
+import SignInGate from "@/components/SignInGate";
 import { CourseCard, CourseProgressCard } from "@/components/CourseCard";
 
 export default function LearnScreen() {
-  const cont = continueLesson();
-  const enrolled = enrolledCourses();
+  const { isGuest, continueLesson: cont, assessments, sessions } = useSession();
+  const { myCourses } = useEntitlement();
+
   const openAssessments = assessments.filter((a) => a.status === "open").length;
   const todaySessions = sessions.filter((s) => s.day === "اليوم" && !s.done).length;
+  const myIds = new Set(myCourses.map((c) => c.id));
+
+  if (isGuest) {
+    return (
+      <div className="flex min-h-full flex-col">
+        <div className="sticky top-0 z-20 bg-surface-muted/95 px-4 pb-2 pt-4 backdrop-blur">
+          <h1 className="text-[20px] font-extrabold text-ink">تعلّم</h1>
+        </div>
+        <SignInGate body="كورساتك وواجباتك وجدولك تظهر هنا بعد ما تسجّل دخولك." />
+      </div>
+    );
+  }
 
   return (
     <div className="pb-6">
@@ -70,18 +88,33 @@ export default function LearnScreen() {
         {/* Enrolled */}
         <section>
           <SectionHeader title="كورساتي" />
-          <div className="space-y-3">
-            {enrolled.map((c) => (
-              <CourseProgressCard key={c.id} course={c} />
-            ))}
-          </div>
+          {myCourses.length > 0 ? (
+            <div className="space-y-3">
+              {myCourses.map((c) => (
+                <CourseProgressCard key={c.id} course={c} />
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center rounded-xl2 border border-dashed border-black/10 bg-white/60 px-6 py-7 text-center">
+              <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-surface-sunken text-ink-faint">
+                <BookOpen className="h-7 w-7" />
+              </span>
+              <p className="text-[14px] font-extrabold text-ink">ما عندك كورسات بعد</p>
+              <p className="mt-1 text-[12.5px] font-medium text-ink-soft">ابدأ بكورس مجاني أو افتح كورس بكود الوصول من أقرب وكيل.</p>
+              <div className="mt-4">
+                <Button href="/courses" variant="primary">
+                  تصفّح الكورسات
+                </Button>
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Explore */}
         <section>
           <SectionHeader title="اكتشف المزيد" actionLabel="عرض الكل" href="/courses" />
           <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
-            {courses.filter((c) => !c.entitled).map((c) => (
+            {courses.filter((c) => !myIds.has(c.id)).map((c) => (
               <CourseCard key={c.id} course={c} />
             ))}
           </div>

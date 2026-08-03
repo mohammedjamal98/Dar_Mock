@@ -1,13 +1,9 @@
+"use client";
+
 import Link from "next/link";
-import { Bell, Search, Flame, Megaphone, PlayCircle, Tag } from "lucide-react";
-import {
-  user,
-  categories,
-  products,
-  courses,
-  continueLesson,
-  unreadCount,
-} from "@/lib/mock";
+import { Bell, Search, Flame, Megaphone, PlayCircle, Tag, LogIn, Sparkles, User as UserIcon } from "lucide-react";
+import { categories, products, courses } from "@/lib/mock";
+import { useSession } from "@/lib/session";
 import Icon from "@/components/Icon";
 import CartButton from "@/components/CartButton";
 import HeroSlider from "@/components/HeroSlider";
@@ -16,22 +12,27 @@ import { CourseCard } from "@/components/CourseCard";
 import { ProductCard } from "@/components/ProductCard";
 
 export default function HomeScreen() {
-  const cont = continueLesson();
+  const { isGuest, isNew, profile, streakDays, continueLesson: cont, unreadCount: unread } = useSession();
   const featuredProducts = products.filter((p) => p.featured);
   const featuredCourses = courses.filter((c) => c.featured);
-  const unread = unreadCount();
 
   return (
     <div className="pb-6">
       {/* Top bar */}
       <div className="sticky top-0 z-20 bg-surface-muted/95 px-4 pb-2 pt-3 backdrop-blur">
         <div className="flex items-center gap-3">
-          <Link href="/profile" className="tap">
-            <Avatar initial={user.initial} className="h-11 w-11 text-[17px] ring-2 ring-white" />
+          <Link href={isGuest ? "/onboarding" : "/profile"} className="tap">
+            {profile ? (
+              <Avatar initial={profile.initial} className="h-11 w-11 text-[17px] ring-2 ring-white" />
+            ) : (
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-sunken text-ink-faint ring-2 ring-white">
+                <UserIcon className="h-6 w-6" />
+              </span>
+            )}
           </Link>
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-medium text-ink-soft">مساء الخير 👋</p>
-            <p className="truncate text-[15px] font-extrabold text-ink">{user.name}</p>
+            <p className="text-[12px] font-medium text-ink-soft">{isGuest ? "أهلاً بك 👋" : "مساء الخير 👋"}</p>
+            <p className="truncate text-[15px] font-extrabold text-ink">{profile?.name ?? "زائر"}</p>
           </div>
           <CartButton />
           <Link href="/notifications" className="tap relative flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-card">
@@ -54,16 +55,44 @@ export default function HomeScreen() {
         {/* Hero slider */}
         <HeroSlider />
 
-        {/* Streak */}
-        <div className="flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
-            <Flame className="h-6 w-6" />
+        {/* Guest prompt · first-login welcome · streak */}
+        {isGuest ? (
+          <Link
+            href="/onboarding"
+            className="tap flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card"
+          >
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
+              <LogIn className="h-6 w-6" />
+            </div>
+            <div className="flex-1">
+              <p className="text-[14.5px] font-extrabold">سجّل دخولك وابدأ التعلّم</p>
+              <p className="text-[12px] font-medium text-white/80">حتى تتابع كورساتك وتقدمك وطلباتك من أي جهاز.</p>
+            </div>
+          </Link>
+        ) : isNew ? (
+          <Link
+            href="/courses"
+            className="tap flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card"
+          >
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
+              <Sparkles className="h-6 w-6" />
+            </div>
+            <div className="flex-1">
+              <p className="text-[14.5px] font-extrabold">أهلاً {profile?.name.split(" ")[0]}! ابدأ رحلتك 🎉</p>
+              <p className="text-[12px] font-medium text-white/80">اختر أول كورس إلك وخلّي السلسلة تبدأ من اليوم.</p>
+            </div>
+          </Link>
+        ) : (
+          <div className="flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
+              <Flame className="h-6 w-6" />
+            </div>
+            <div className="flex-1">
+              <p className="text-[14.5px] font-extrabold">سلسلة مذاكرة {streakDays} أيام 🔥</p>
+              <p className="text-[12px] font-medium text-white/80">حافظ على تقدمك، لا تكسر السلسلة اليوم!</p>
+            </div>
           </div>
-          <div className="flex-1">
-            <p className="text-[14.5px] font-extrabold">سلسلة مذاكرة {user.streakDays} أيام 🔥</p>
-            <p className="text-[12px] font-medium text-white/80">حافظ على تقدمك، لا تكسر السلسلة اليوم!</p>
-          </div>
-        </div>
+        )}
 
         {/* Store categories */}
         <section>

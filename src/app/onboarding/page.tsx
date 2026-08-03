@@ -2,12 +2,22 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { GraduationCap, ChevronRight, Phone, ShieldCheck } from "lucide-react";
+import { GraduationCap, ChevronRight, Phone, ShieldCheck, Check, Compass } from "lucide-react";
+import { useSession } from "@/lib/session";
 import { Button } from "@/components/ui";
+
+const stages = [
+  "السادس الإعدادي — علمي",
+  "السادس الإعدادي — أدبي",
+  "الخامس الإعدادي",
+  "الثالث المتوسط",
+];
 
 export default function Onboarding() {
   const router = useRouter();
-  const [step, setStep] = useState<"phone" | "otp">("phone");
+  const { setMode } = useSession();
+  const [step, setStep] = useState<"phone" | "otp" | "stage">("phone");
+  const [stage, setStage] = useState(stages[0]);
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState<string[]>(["", "", "", ""]);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
@@ -65,11 +75,22 @@ export default function Onboarding() {
             <Button onClick={() => setStep("otp")} variant="primary" full disabled={phone.length < 10}>
               إرسال رمز التحقق
             </Button>
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-medium text-ink-faint">
+
+            <button
+              onClick={() => {
+                setMode("guest");
+                router.push("/");
+              }}
+              className="tap mt-2.5 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[14px] font-extrabold text-ink-soft"
+            >
+              <Compass className="h-5 w-5" /> تصفّح كضيف
+            </button>
+
+            <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium text-ink-faint">
               <ShieldCheck className="h-4 w-4 text-emerald-500" /> بياناتك محمية ولن نشاركها
             </p>
           </>
-        ) : (
+        ) : step === "otp" ? (
           <>
             <button onClick={() => setStep("phone")} className="tap mb-2 flex h-9 w-9 items-center justify-center rounded-full text-ink">
               <ChevronRight className="h-6 w-6" />
@@ -100,8 +121,49 @@ export default function Onboarding() {
 
             <div className="flex-1" />
 
-            <Button onClick={() => router.push("/")} variant="primary" full disabled={!otpFilled}>
+            <Button onClick={() => setStep("stage")} variant="primary" full disabled={!otpFilled}>
               تأكيد ودخول
+            </Button>
+          </>
+        ) : (
+          <>
+            <h2 className="text-[19px] font-extrabold text-ink">أهلاً بك 🎉</h2>
+            <p className="mt-1 text-[13.5px] font-medium text-ink-soft">
+              اختر مرحلتك الدراسية حتى نعرض لك الكورسات والملازم المناسبة.
+            </p>
+
+            <div className="mt-6 space-y-2.5">
+              {stages.map((s) => (
+                <button
+                  key={s}
+                  onClick={() => setStage(s)}
+                  className={`tap flex w-full items-center gap-3 rounded-2xl border-2 bg-surface-muted p-3.5 text-right ${
+                    stage === s ? "border-brand bg-brand-50" : "border-transparent"
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                      stage === s ? "border-brand bg-brand text-white" : "border-black/20"
+                    }`}
+                  >
+                    {stage === s && <Check className="h-3 w-3" strokeWidth={3} />}
+                  </span>
+                  <span className="text-[13.5px] font-extrabold text-ink">{s}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="flex-1" />
+
+            <Button
+              onClick={() => {
+                setMode("new");
+                router.push("/");
+              }}
+              variant="primary"
+              full
+            >
+              يلا نبدأ
             </Button>
           </>
         )}

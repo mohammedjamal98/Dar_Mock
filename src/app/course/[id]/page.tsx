@@ -16,8 +16,9 @@ import {
   Store,
   Gift,
 } from "lucide-react";
-import { getCourse, getTeacher, getSubject, courseProgress, type Lesson } from "@/lib/mock";
+import { getCourse, getTeacher, getSubject, type Lesson } from "@/lib/mock";
 import { useEntitlement } from "@/lib/entitlement";
+import { useSession } from "@/lib/session";
 import Icon from "@/components/Icon";
 import Header from "@/components/Header";
 import { Avatar, Rating, ProgressBar, Button, Badge } from "@/components/ui";
@@ -54,6 +55,7 @@ function LessonRow({ lesson, unlocked }: { lesson: Lesson; unlocked: boolean }) 
 export default function CourseDetail({ params }: { params: { id: string } }) {
   const course = getCourse(params.id);
   const { isEntitled, unlock } = useEntitlement();
+  const { isGuest, progressOf } = useSession();
   const [open, setOpen] = useState<string | null>(course?.modules[0]?.id ?? null);
   const [code, setCode] = useState("");
   const [error, setError] = useState(false);
@@ -62,7 +64,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
   const teacher = getTeacher(course.teacherId);
   const subject = getSubject(course.subjectId);
   const entitled = isEntitled(course);
-  const pct = courseProgress(course);
+  const pct = progressOf(course);
   const totalLessons = course.modules.reduce((s, m) => s + m.lessons.length, 0);
   const firstLesson = course.modules[0].lessons[0];
 
@@ -104,8 +106,26 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
             </div>
           </div>
 
+          {/* Guests can browse the outline, but unlocking needs an account. */}
+          {course.access === "coupon" && !entitled && isGuest && (
+            <div className="rounded-xl2 border-2 border-amber-300 bg-amber-50 p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-white">
+                  <KeyRound className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-[14px] font-extrabold text-ink">هذا الكورس مقفل</p>
+                  <p className="text-[11.5px] font-medium text-ink-soft">سجّل دخولك حتى تفتحه بكود الوصول</p>
+                </div>
+              </div>
+              <Button href="/onboarding" variant="primary" full>
+                تسجيل الدخول
+              </Button>
+            </div>
+          )}
+
           {/* Coupon unlock card (coupon course, still locked) */}
-          {course.access === "coupon" && !entitled && (
+          {course.access === "coupon" && !entitled && !isGuest && (
             <div className="rounded-xl2 border-2 border-amber-300 bg-amber-50 p-4">
               <div className="mb-2 flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-white">

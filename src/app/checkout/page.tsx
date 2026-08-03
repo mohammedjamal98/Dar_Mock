@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Check, CheckCircle2, Wallet, Smartphone, Package, Truck } from "lucide-react";
+import { MapPin, Check, CheckCircle2, Wallet, Smartphone, Package, Truck, LogIn } from "lucide-react";
 import { addresses, getProduct, formatIQD, deliveryFee, freeDeliveryOver } from "@/lib/mock";
 import { useCart } from "@/lib/cart";
+import { useSession } from "@/lib/session";
 import Header from "@/components/Header";
 import { Button, Badge } from "@/components/ui";
 
@@ -14,6 +15,7 @@ const payMethods = [
 
 export default function CheckoutScreen() {
   const { lines, subtotal, clear } = useCart();
+  const { isGuest } = useSession();
   const [addrId, setAddrId] = useState(addresses.find((a) => a.isDefault)?.id ?? addresses[0].id);
   const [pay, setPay] = useState("cod");
   const [placed, setPlaced] = useState(false);
@@ -157,17 +159,28 @@ export default function CheckoutScreen() {
           <span className="text-[13px] font-bold text-ink-soft">الإجمالي ({lines.length} منتج)</span>
           <span className="text-[18px] font-extrabold text-brand">{formatIQD(total)}</span>
         </div>
-        <Button
-          onClick={() => {
-            setPlaced(true);
-            clear();
-          }}
-          variant="primary"
-          full
-          disabled={lines.length === 0}
-        >
-          <Package className="h-5 w-5" /> تأكيد الطلب
-        </Button>
+        {isGuest ? (
+          <>
+            <p className="mb-2 flex items-center justify-center gap-1.5 text-[11.5px] font-semibold text-ink-soft">
+              <LogIn className="h-4 w-4 text-brand" /> لازم تسجّل دخولك حتى تكمل الطلب
+            </p>
+            <Button href="/onboarding" variant="primary" full>
+              تسجيل الدخول وإتمام الشراء
+            </Button>
+          </>
+        ) : (
+          <Button
+            onClick={() => {
+              setPlaced(true);
+              clear();
+            }}
+            variant="primary"
+            full
+            disabled={lines.length === 0}
+          >
+            <Package className="h-5 w-5" /> تأكيد الطلب
+          </Button>
+        )}
       </div>
     </div>
   );

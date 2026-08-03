@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { Package, ChevronLeft, Truck, CheckCircle2, Clock } from "lucide-react";
-import { orders, getProduct, getCategory, formatIQD, orderStatusLabel, type Order } from "@/lib/mock";
+import { getProduct, getCategory, formatIQD, orderStatusLabel, type Order } from "@/lib/mock";
+import { useSession } from "@/lib/session";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
-import { Badge, EmptyState } from "@/components/ui";
+import SignInGate from "@/components/SignInGate";
+import { Badge, EmptyState, Button } from "@/components/ui";
 
 function statusBadge(o: Order) {
   switch (o.status) {
@@ -17,12 +21,30 @@ function statusBadge(o: Order) {
 }
 
 export default function OrdersScreen() {
+  const { isGuest, orders } = useSession();
+
+  if (isGuest) {
+    return (
+      <div className="flex h-full flex-col bg-surface-muted">
+        <Header title="طلباتي" />
+        <SignInGate body="سجّل دخولك حتى تشوف طلباتك وتتابع حالة التوصيل." />
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full flex-col bg-surface-muted">
       <Header title="طلباتي" />
       <div className="scroll-area flex-1">
         {orders.length === 0 ? (
-          <EmptyState icon={<Package className="h-7 w-7" />} title="لا توجد طلبات" body="طلباتك من المتجر تظهر هنا." />
+          <div>
+            <EmptyState icon={<Package className="h-7 w-7" />} title="لا توجد طلبات" body="طلباتك من المتجر تظهر هنا." />
+            <div className="mx-auto w-fit">
+              <Button href="/store" variant="primary">
+                تصفّح المتجر
+              </Button>
+            </div>
+          </div>
         ) : (
           <div className="space-y-3 p-4">
             {orders.map((o) => {

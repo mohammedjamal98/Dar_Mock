@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { Award, Megaphone, Bell, Info, CheckCheck } from "lucide-react";
-import { notifications as seed, type NotifKind } from "@/lib/mock";
+import { useEffect, useState } from "react";
+import { Award, Megaphone, Bell, Info, CheckCheck, BellOff } from "lucide-react";
+import { type NotifKind } from "@/lib/mock";
+import { useSession } from "@/lib/session";
 import Header from "@/components/Header";
+import SignInGate from "@/components/SignInGate";
+import { EmptyState } from "@/components/ui";
 
 const kindMeta: Record<NotifKind, { icon: React.ReactNode; ring: string }> = {
   grade: { icon: <Award className="h-5 w-5" />, ring: "bg-emerald-50 text-emerald-600" },
@@ -13,21 +16,38 @@ const kindMeta: Record<NotifKind, { icon: React.ReactNode; ring: string }> = {
 };
 
 export default function NotificationsScreen() {
-  const [items, setItems] = useState(seed);
+  const { isGuest, notifications, mode } = useSession();
+  const [items, setItems] = useState(notifications);
   const markAll = () => setItems((prev) => prev.map((n) => ({ ...n, unread: false })));
+
+  useEffect(() => setItems(notifications), [mode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (isGuest) {
+    return (
+      <div className="flex h-full flex-col bg-surface-muted">
+        <Header title="الإشعارات" />
+        <SignInGate body="إشعارات الدروس والواجبات والطلبات تظهر هنا بعد تسجيل الدخول." />
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-full flex-col bg-surface-muted">
       <Header
         title="الإشعارات"
         right={
-          <button onClick={markAll} className="tap flex items-center gap-1 rounded-full bg-surface-muted px-3 py-1.5 text-[12px] font-bold text-brand">
-            <CheckCheck className="h-4 w-4" /> تعليم الكل
-          </button>
+          items.length > 0 ? (
+            <button onClick={markAll} className="tap flex items-center gap-1 rounded-full bg-surface-muted px-3 py-1.5 text-[12px] font-bold text-brand">
+              <CheckCheck className="h-4 w-4" /> تعليم الكل
+            </button>
+          ) : undefined
         }
       />
 
       <div className="scroll-area flex-1">
+        {items.length === 0 && (
+          <EmptyState icon={<BellOff className="h-7 w-7" />} title="ما عندك إشعارات" body="راح نخبرك هنا بكل جديد عن كورساتك وطلباتك." />
+        )}
         <div className="space-y-2 p-3">
           {items.map((n) => {
             const meta = kindMeta[n.kind];

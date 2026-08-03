@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState } from "react";
-import { initialCart, getProduct, type OrderLine } from "./mock";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { getProduct, type OrderLine } from "./mock";
+import { useSession } from "./session";
 
 interface CartContextValue {
   lines: OrderLine[];
@@ -16,7 +17,12 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [lines, setLines] = useState<OrderLine[]>(initialCart);
+  const { cart, mode } = useSession();
+  const [lines, setLines] = useState<OrderLine[]>(cart);
+
+  // Only the returning user has a pre-filled basket; switching the demo state
+  // starts the basket over.
+  useEffect(() => setLines(cart), [mode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const add = (productId: string, qty = 1) =>
     setLines((prev) => {

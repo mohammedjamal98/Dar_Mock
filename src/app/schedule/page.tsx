@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Circle, Clock, Plus, CalendarDays, Trash2 } from "lucide-react";
-import { sessions as seedSessions, scheduleDays, getCourse, timeToMinutes, type StudySession } from "@/lib/mock";
+import { scheduleDays, getCourse, timeToMinutes, type StudySession } from "@/lib/mock";
+import { useSession } from "@/lib/session";
 import Header from "@/components/Header";
 import SessionSheet from "@/components/SessionSheet";
+import SignInGate from "@/components/SignInGate";
 import { EmptyState, Button } from "@/components/ui";
 
 const week = [
@@ -17,10 +19,14 @@ const week = [
 ];
 
 export default function ScheduleScreen() {
+  const { isGuest, sessions: seedSessions, mode } = useSession();
   const [list, setList] = useState<StudySession[]>(seedSessions);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const nextId = useRef(1);
+
+  // Reset the board when the demo state changes (a new user starts empty).
+  useEffect(() => setList(seedSessions), [mode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const total = list.length;
   const completed = list.filter((s) => s.done).length;
@@ -42,6 +48,15 @@ export default function ScheduleScreen() {
     setToast("تمت إضافة الجلسة ✓");
     setTimeout(() => setToast(null), 1800);
   };
+
+  if (isGuest) {
+    return (
+      <div className="flex h-full flex-col bg-surface-muted">
+        <Header title="جدول المذاكرة" />
+        <SignInGate body="سجّل دخولك حتى تنظّم جلسات مذاكرتك وتتابع إنجازك." />
+      </div>
+    );
+  }
 
   return (
     <div className="relative flex h-full flex-col bg-surface-muted">

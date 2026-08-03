@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { KeyRound, Users } from "lucide-react";
 import type { Course } from "@/lib/mock";
-import { getTeacher, getSubject, courseProgress } from "@/lib/mock";
+import { getTeacher, getSubject } from "@/lib/mock";
 import { useEntitlement } from "@/lib/entitlement";
+import { useSession } from "@/lib/session";
 import Icon from "./Icon";
 import { ProgressBar, Rating } from "./ui";
 
@@ -49,7 +50,8 @@ function AccessLine({ course }: { course: Course }) {
 /** Wide card used for "my courses" (owned) — shows progress. */
 export function CourseProgressCard({ course }: { course: Course }) {
   const teacher = getTeacher(course.teacherId);
-  const pct = courseProgress(course);
+  const { progressOf } = useSession();
+  const pct = progressOf(course);
   return (
     <Link href={`/course/${course.id}`} className="tap block overflow-hidden rounded-xl2 bg-white shadow-card">
       <div className="flex gap-3 p-3">
