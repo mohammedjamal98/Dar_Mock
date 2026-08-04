@@ -62,7 +62,7 @@ export default function LearnScreen() {
             <span className="text-[12px] font-bold text-ink">الكورسات</span>
           </Link>
           <Link href="/assessments" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-white p-3.5 shadow-card">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-50 text-gold">
               <ClipboardList className="h-6 w-6" />
             </span>
             <span className="text-[12px] font-bold text-ink">الواجبات</span>
@@ -73,7 +73,7 @@ export default function LearnScreen() {
             )}
           </Link>
           <Link href="/schedule" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-white p-3.5 shadow-card">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand">
               <CalendarDays className="h-6 w-6" />
             </span>
             <span className="text-[12px] font-bold text-ink">الجدول</span>

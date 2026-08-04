@@ -68,7 +68,7 @@ export default function StoreScreen() {
       ) : (
         <div className="space-y-6 px-4 pt-4">
           {/* Promo banner */}
-          <div className="flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card">
+          <div className="flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand-500 to-brand-700 p-4 text-white shadow-card">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
               <Tag className="h-6 w-6" />
             </div>
@@ -79,7 +79,7 @@ export default function StoreScreen() {
           </div>
 
           {/* Free delivery strip */}
-          <div className="flex items-center gap-2 rounded-2xl bg-emerald-50 px-4 py-2.5 text-emerald-700">
+          <div className="flex items-center gap-2 rounded-2xl bg-success-50 px-4 py-2.5 text-success">
             <Truck className="h-4 w-4" />
             <span className="text-[12.5px] font-bold">توصيل مجاني للطلبات فوق 50,000 د.ع</span>
           </div>

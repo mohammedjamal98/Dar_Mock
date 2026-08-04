@@ -9,10 +9,10 @@ import SignInGate from "@/components/SignInGate";
 import { EmptyState } from "@/components/ui";
 
 const kindMeta: Record<NotifKind, { icon: React.ReactNode; ring: string }> = {
-  grade: { icon: <Award className="h-5 w-5" />, ring: "bg-emerald-50 text-emerald-600" },
+  grade: { icon: <Award className="h-5 w-5" />, ring: "bg-success-50 text-success" },
   announcement: { icon: <Megaphone className="h-5 w-5" />, ring: "bg-brand-50 text-brand" },
-  reminder: { icon: <Bell className="h-5 w-5" />, ring: "bg-amber-50 text-amber-600" },
-  system: { icon: <Info className="h-5 w-5" />, ring: "bg-indigo-50 text-indigo-600" },
+  reminder: { icon: <Bell className="h-5 w-5" />, ring: "bg-gold-50 text-gold" },
+  system: { icon: <Info className="h-5 w-5" />, ring: "bg-brand-50 text-brand" },
 };
 
 export default function NotificationsScreen() {

@@ -63,7 +63,7 @@ export default function HomeScreen() {
         {isGuest ? (
           <Link
             href="/onboarding"
-            className="tap flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card"
+            className="tap flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand-500 to-brand-700 p-4 text-white shadow-card"
           >
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
               <LogIn className="h-6 w-6" />
@@ -76,7 +76,7 @@ export default function HomeScreen() {
         ) : isNew ? (
           <Link
             href="/courses"
-            className="tap flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card"
+            className="tap flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand-500 to-brand-700 p-4 text-white shadow-card"
           >
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
               <Sparkles className="h-6 w-6" />
@@ -87,7 +87,7 @@ export default function HomeScreen() {
             </div>
           </Link>
         ) : (
-          <div className="flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand to-brand-dark p-4 text-white shadow-card">
+          <div className="flex items-center gap-3 rounded-xl2 bg-gradient-to-l from-brand-500 to-brand-700 p-4 text-white shadow-card">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
               <Flame className="h-6 w-6" />
             </div>

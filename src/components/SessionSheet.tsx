@@ -113,7 +113,7 @@ export default function SessionSheet({
         </div>
 
         {error && (
-          <p className="mb-3 flex items-center gap-1.5 text-[12px] font-bold text-red-500">
+          <p className="mb-3 flex items-center gap-1.5 text-[12px] font-bold text-brand">
             <AlertCircle className="h-4 w-4 shrink-0" /> {error}
           </p>
         )}

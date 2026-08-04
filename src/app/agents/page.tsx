@@ -104,7 +104,7 @@ export default function AgentsScreen() {
         </button>
 
         {locError && (
-          <p className="mt-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-amber-600">
+          <p className="mt-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-gold">
             <AlertTriangle className="h-4 w-4 shrink-0" /> {locError}
           </p>
         )}

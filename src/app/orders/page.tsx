@@ -14,7 +14,7 @@ function statusBadge(o: Order) {
     case "delivered":
       return <Badge tone="green"><CheckCircle2 className="h-3.5 w-3.5" /> {orderStatusLabel[o.status]}</Badge>;
     case "shipping":
-      return <Badge tone="blue"><Truck className="h-3.5 w-3.5" /> {orderStatusLabel[o.status]}</Badge>;
+      return <Badge tone="brand"><Truck className="h-3.5 w-3.5" /> {orderStatusLabel[o.status]}</Badge>;
     default:
       return <Badge tone="amber"><Clock className="h-3.5 w-3.5" /> {orderStatusLabel[o.status]}</Badge>;
   }
@@ -61,7 +61,7 @@ export default function OrdersScreen() {
                     {first ? (
                       <ProductThumb product={first} className="h-12 w-12" />
                     ) : (
-                      <div className="h-12 w-12 shrink-0 rounded-2xl bg-gradient-to-br from-brand to-brand-dark" />
+                      <div className="h-12 w-12 shrink-0 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700" />
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[13px] font-bold text-ink">{first?.name}</p>

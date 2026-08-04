@@ -33,7 +33,7 @@ function SubscribeInner() {
       <div className="flex h-full flex-col bg-white">
         <Header title="تم الاشتراك" />
         <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-          <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-emerald-50 text-emerald-500">
+          <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-success-50 text-success">
             <CheckCircle2 className="h-14 w-14" strokeWidth={2.2} />
           </div>
           <h1 className="text-[22px] font-extrabold text-ink">تم الدفع بنجاح! 🎉</h1>
@@ -92,7 +92,7 @@ function SubscribeInner() {
                     <ul className="mt-2 space-y-1 ps-8">
                       {p.features.map((f) => (
                         <li key={f} className="flex items-center gap-1.5 text-[12px] font-medium text-ink-soft">
-                          <Check className="h-3.5 w-3.5 text-emerald-500" /> {f}
+                          <Check className="h-3.5 w-3.5 text-success" /> {f}
                         </li>
                       ))}
                     </ul>
@@ -126,7 +126,7 @@ function SubscribeInner() {
           </div>
 
           <p className="flex items-center justify-center gap-1.5 text-[11.5px] font-medium text-ink-faint">
-            <ShieldCheck className="h-4 w-4 text-emerald-500" /> دفع آمن — بيانات محمية
+            <ShieldCheck className="h-4 w-4 text-success" /> دفع آمن — بيانات محمية
           </p>
         </div>
       </div>

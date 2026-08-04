@@ -35,7 +35,7 @@ export default function TeacherProfile({ params }: { params: { slug: string } })
           // eslint-disable-next-line @next/next/no-img-element
           <img src={teacher.cover} alt={teacher.name} className="aspect-[16/5] w-full object-cover" />
         ) : (
-          <div className="aspect-[16/5] w-full bg-gradient-to-l from-brand to-brand-dark" />
+          <div className="aspect-[16/5] w-full bg-gradient-to-l from-brand-500 to-brand-700" />
         )}
 
         <div className="space-y-6 px-4">

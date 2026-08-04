@@ -28,10 +28,10 @@ import { Avatar, Button } from "@/components/ui";
 function Row({ href, icon, label, danger = false }: { href: string; icon: React.ReactNode; label: string; danger?: boolean }) {
   return (
     <Link href={href} className="tap flex items-center gap-3 px-4 py-3.5">
-      <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${danger ? "bg-red-50 text-red-500" : "bg-surface-muted text-ink-soft"}`}>
+      <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${danger ? "bg-brand-50 text-brand" : "bg-surface-muted text-ink-soft"}`}>
         {icon}
       </span>
-      <span className={`flex-1 text-[14px] font-bold ${danger ? "text-red-500" : "text-ink"}`}>{label}</span>
+      <span className={`flex-1 text-[14px] font-bold ${danger ? "text-brand" : "text-ink"}`}>{label}</span>
       {!danger && <ChevronLeft className="h-5 w-5 text-ink-faint" />}
     </Link>
   );
@@ -94,7 +94,7 @@ export default function ProfileScreen() {
   return (
     <div className="pb-8">
       {/* Header card */}
-      <div className="bg-gradient-to-b from-brand to-brand-dark px-4 pb-8 pt-5 text-white">
+      <div className="bg-gradient-to-b from-brand-500 to-brand-700 px-4 pb-8 pt-5 text-white">
         {profile ? (
           <div className="flex items-center gap-3">
             <Avatar initial={profile.initial} className="h-16 w-16 text-[26px] ring-4 ring-white/25" />
@@ -141,9 +141,9 @@ export default function ProfileScreen() {
         <div className="-mt-5 px-4">
           <div className="grid grid-cols-3 gap-2.5 rounded-xl2 bg-white p-3 shadow-card">
             {[
-              { icon: <Flame className="h-5 w-5 text-amber-500" />, n: streakDays, l: "أيام متتالية" },
+              { icon: <Flame className="h-5 w-5 text-gold" />, n: streakDays, l: "أيام متتالية" },
               { icon: <BookOpen className="h-5 w-5 text-brand" />, n: myCourses.length, l: "كورسات" },
-              { icon: <Award className="h-5 w-5 text-emerald-500" />, n: gradedCount, l: "واجبات مُصححة" },
+              { icon: <Award className="h-5 w-5 text-success" />, n: gradedCount, l: "واجبات مُصححة" },
             ].map((s, i) => (
               <div key={i} className="flex flex-col items-center gap-1 py-1">
                 {s.icon}
@@ -192,10 +192,10 @@ export default function ProfileScreen() {
             <Row href="/onboarding" icon={<LogIn className="h-5 w-5" />} label="تسجيل الدخول" />
           ) : (
             <button onClick={signOut} className="tap flex w-full items-center gap-3 px-4 py-3.5 text-right">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-red-50 text-red-500">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand">
                 <LogOut className="h-5 w-5" />
               </span>
-              <span className="flex-1 text-[14px] font-bold text-red-500">تسجيل الخروج</span>
+              <span className="flex-1 text-[14px] font-bold text-brand">تسجيل الخروج</span>
             </button>
           )}
         </div>

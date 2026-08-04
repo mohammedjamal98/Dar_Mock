@@ -29,7 +29,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
             <h1 className="text-[17px] font-extrabold leading-snug text-ink">{assessment.title}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Badge tone="gray"><Award className="h-3.5 w-3.5" /> الدرجة {assessment.maxScore}</Badge>
-              <Badge tone={assessment.status === "open" ? "amber" : "blue"}>
+              <Badge tone={assessment.status === "open" ? "amber" : "brand"}>
                 <Clock className="h-3.5 w-3.5" /> {assessment.dueLabel}
               </Badge>
             </div>
@@ -38,7 +38,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
           {/* Grade result */}
           {graded && assessment.grade && (
             <div className="overflow-hidden rounded-xl2 bg-white shadow-card">
-              <div className="flex items-center gap-4 bg-gradient-to-l from-emerald-500 to-emerald-600 p-4 text-white">
+              <div className="flex items-center gap-4 bg-gradient-to-l from-success-soft to-success p-4 text-white">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15">
                   <span className="text-[22px] font-extrabold">
                     {assessment.grade.score}
@@ -82,7 +82,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
                   {graded ? (
                     <Badge tone="green"><CheckCircle2 className="h-3.5 w-3.5" /> تم التصحيح</Badge>
                   ) : (
-                    <Badge tone="blue"><Hourglass className="h-3.5 w-3.5" /> بانتظار التصحيح</Badge>
+                    <Badge tone="brand"><Hourglass className="h-3.5 w-3.5" /> بانتظار التصحيح</Badge>
                   )}
                   <span className="text-[12px] font-medium text-ink-faint">
                     {assessment.submission?.submittedAt ?? "تم التسليم الآن"}

@@ -36,7 +36,7 @@ export function Avatar({
   }
   return (
     <div
-      className={`flex items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-dark font-extrabold text-white ${className}`}
+      className={`flex items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 font-extrabold text-white ${className}`}
     >
       {initial}
     </div>
@@ -66,8 +66,8 @@ export function Chip({
 
 export function Rating({ value }: { value: number }) {
   return (
-    <span className="inline-flex items-center gap-1 text-[12px] font-bold text-amber-500">
-      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+    <span className="inline-flex items-center gap-1 text-[12px] font-bold text-gold">
+      <Star className="h-3.5 w-3.5 fill-gold text-gold" />
       {value.toFixed(1)}
     </span>
   );
@@ -120,13 +120,13 @@ export function Button({
   );
 }
 
-export function Badge({ children, tone = "brand" }: { children: React.ReactNode; tone?: "brand" | "green" | "amber" | "gray" | "blue" }) {
+/** Four tones only: the brand, plus success / gold / neutral for status. */
+export function Badge({ children, tone = "brand" }: { children: React.ReactNode; tone?: "brand" | "green" | "amber" | "gray" }) {
   const tones: Record<string, string> = {
     brand: "bg-brand-50 text-brand",
-    green: "bg-emerald-50 text-emerald-600",
-    amber: "bg-amber-50 text-amber-600",
+    green: "bg-success-50 text-success",
+    amber: "bg-gold-50 text-gold",
     gray: "bg-surface-sunken text-ink-soft",
-    blue: "bg-indigo-50 text-indigo-600",
   };
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${tones[tone]}`}>

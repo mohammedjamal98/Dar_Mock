@@ -11,13 +11,13 @@ import { Badge, EmptyState, Button } from "@/components/ui";
 function statusMeta(a: Assessment) {
   switch (a.status) {
     case "open":
-      return { badge: <Badge tone="amber"><Clock className="h-3.5 w-3.5" /> مطلوب</Badge>, icon: <Clock className="h-5 w-5 text-amber-500" /> };
+      return { badge: <Badge tone="amber"><Clock className="h-3.5 w-3.5" /> مطلوب</Badge>, icon: <Clock className="h-5 w-5 text-gold" /> };
     case "submitted":
-      return { badge: <Badge tone="blue"><Hourglass className="h-3.5 w-3.5" /> بانتظار التصحيح</Badge>, icon: <Hourglass className="h-5 w-5 text-indigo-500" /> };
+      return { badge: <Badge tone="brand"><Hourglass className="h-3.5 w-3.5" /> بانتظار التصحيح</Badge>, icon: <Hourglass className="h-5 w-5 text-brand" /> };
     case "graded":
       return {
         badge: <Badge tone="green"><CheckCircle2 className="h-3.5 w-3.5" /> {a.grade!.score}/{a.maxScore}</Badge>,
-        icon: <CheckCircle2 className="h-5 w-5 text-emerald-500" />,
+        icon: <CheckCircle2 className="h-5 w-5 text-success" />,
       };
   }
 }

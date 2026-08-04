@@ -37,7 +37,7 @@ export default function Onboarding() {
   return (
     <div className="flex h-full flex-col bg-white">
       {/* Brand hero */}
-      <div className="relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-gradient-to-b from-brand to-brand-dark px-6 pb-10 pt-14 text-white">
+      <div className="relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-gradient-to-b from-brand-500 to-brand-700 px-6 pb-10 pt-14 text-white">
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
         <div className="absolute -left-12 bottom-0 h-32 w-32 rounded-full bg-white/10" />
         <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/15 backdrop-blur">
@@ -87,7 +87,7 @@ export default function Onboarding() {
             </button>
 
             <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-medium text-ink-faint">
-              <ShieldCheck className="h-4 w-4 text-emerald-500" /> بياناتك محمية ولن نشاركها
+              <ShieldCheck className="h-4 w-4 text-success" /> بياناتك محمية ولن نشاركها
             </p>
           </>
         ) : step === "otp" ? (

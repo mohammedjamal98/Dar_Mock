@@ -34,7 +34,7 @@ export default function ChatScreen() {
         title="الدعم الفني"
         subtitle="متصل الآن"
         right={
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-success-50 text-success">
             <Headset className="h-5 w-5" />
           </div>
         }

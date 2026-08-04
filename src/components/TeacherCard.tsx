@@ -12,7 +12,7 @@ export function TeacherCard({ teacher, wide = false }: { teacher: Teacher; wide?
       href={`/teacher/${teacher.slug}`}
       className={`tap block overflow-hidden rounded-xl2 bg-white shadow-card ${wide ? "w-full" : "w-[148px] shrink-0"}`}
     >
-      <div className="relative aspect-square bg-gradient-to-br from-brand to-brand-dark">
+      <div className="relative aspect-square bg-gradient-to-br from-brand-500 to-brand-700">
         {teacher.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={teacher.image} alt={teacher.name} className="h-full w-full object-cover object-top" />

@@ -29,7 +29,7 @@ function LessonRow({ lesson, unlocked }: { lesson: Lesson; unlocked: boolean }) 
     <div className="flex items-center gap-3 py-2.5">
       <div
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-          done ? "bg-emerald-50 text-emerald-600" : unlocked ? "bg-brand-50 text-brand" : "bg-surface-sunken text-ink-faint"
+          done ? "bg-success-50 text-success" : unlocked ? "bg-brand-50 text-brand" : "bg-surface-sunken text-ink-faint"
         }`}
       >
         {done ? <CheckCircle2 className="h-5 w-5" /> : unlocked ? <Play className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
@@ -108,9 +108,9 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
 
           {/* Guests can browse the outline, but unlocking needs an account. */}
           {course.access === "coupon" && !entitled && isGuest && (
-            <div className="rounded-xl2 border-2 border-amber-300 bg-amber-50 p-4">
+            <div className="rounded-xl2 border-2 border-gold/40 bg-gold-50 p-4">
               <div className="mb-3 flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold text-white">
                   <KeyRound className="h-5 w-5" />
                 </div>
                 <div>
@@ -126,9 +126,9 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
 
           {/* Coupon unlock card (coupon course, still locked) */}
           {course.access === "coupon" && !entitled && !isGuest && (
-            <div className="rounded-xl2 border-2 border-amber-300 bg-amber-50 p-4">
+            <div className="rounded-xl2 border-2 border-gold/40 bg-gold-50 p-4">
               <div className="mb-2 flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold text-white">
                   <KeyRound className="h-5 w-5" />
                 </div>
                 <div>
@@ -146,7 +146,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
                   onKeyDown={(e) => e.key === "Enter" && tryUnlock()}
                   placeholder="أدخل الكود"
                   className={`h-11 flex-1 rounded-2xl border-2 bg-white px-4 text-[14px] font-bold tracking-wide text-ink outline-none ${
-                    error ? "border-red-400" : "border-amber-200 focus:border-amber-400"
+                    error ? "border-brand" : "border-gold/25 focus:border-gold"
                   }`}
                 />
                 <button
@@ -157,12 +157,12 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
                   تفعيل
                 </button>
               </div>
-              {error && <p className="mt-2 text-[12px] font-bold text-red-500">الكود غير صحيح، تأكد وحاول مرة أخرى.</p>}
+              {error && <p className="mt-2 text-[12px] font-bold text-brand">الكود غير صحيح، تأكد وحاول مرة أخرى.</p>}
               <Link href="/agents" className="tap mt-3 flex items-center gap-1.5 text-[11.5px] font-medium text-ink-soft">
                 <Store className="h-4 w-4 shrink-0 text-brand" /> احصل على كود الوصول من أقرب وكيل للأعرجي
                 <span className="font-extrabold text-brand">— شوف الوكلاء</span>
               </Link>
-              <p className="mt-1 text-[11px] font-semibold text-amber-600">للتجربة استخدم الكود: {course.accessCode}</p>
+              <p className="mt-1 text-[11px] font-semibold text-gold">للتجربة استخدم الكود: {course.accessCode}</p>
             </div>
           )}
 

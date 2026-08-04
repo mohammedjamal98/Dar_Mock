@@ -28,7 +28,7 @@ export default function CheckoutScreen() {
       <div className="flex h-full flex-col bg-white">
         <Header title="تم الطلب" />
         <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-          <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-emerald-50 text-emerald-500">
+          <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-success-50 text-success">
             <CheckCircle2 className="h-14 w-14" strokeWidth={2.2} />
           </div>
           <h1 className="text-[22px] font-extrabold text-ink">تم استلام طلبك! 🎉</h1>
@@ -139,7 +139,7 @@ export default function CheckoutScreen() {
                 </div>
                 <div className="flex justify-between text-[13px]">
                   <span className="font-semibold text-ink-soft">التوصيل</span>
-                  <span className={`font-bold ${delivery === 0 ? "text-emerald-600" : "text-ink"}`}>
+                  <span className={`font-bold ${delivery === 0 ? "text-success" : "text-ink"}`}>
                     {delivery === 0 ? "مجاني" : formatIQD(delivery)}
                   </span>
                 </div>

@@ -78,7 +78,7 @@ export default function CartScreen() {
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <button onClick={() => remove(l.productId)} className="tap flex h-8 w-8 items-center justify-center rounded-xl text-red-400 hover:bg-red-50">
+                    <button onClick={() => remove(l.productId)} className="tap flex h-8 w-8 items-center justify-center rounded-xl text-brand hover:bg-brand-50">
                       <Trash2 className="h-5 w-5" />
                     </button>
                   </div>
@@ -102,7 +102,7 @@ export default function CartScreen() {
               </button>
             </div>
             {applied && (
-              <p className="mt-2 flex items-center gap-1 text-[12px] font-bold text-emerald-600">
+              <p className="mt-2 flex items-center gap-1 text-[12px] font-bold text-success">
                 <Check className="h-4 w-4" /> تم تطبيق: {applied.label}
               </p>
             )}
@@ -133,7 +133,7 @@ function Row({ label, value, accent }: { label: string; value: string; accent?: 
   return (
     <div className="flex items-center justify-between">
       <span className="text-[13px] font-semibold text-ink-soft">{label}</span>
-      <span className={`text-[13.5px] font-bold ${accent === "green" ? "text-emerald-600" : "text-ink"}`}>{value}</span>
+      <span className={`text-[13.5px] font-bold ${accent === "green" ? "text-success" : "text-ink"}`}>{value}</span>
     </div>
   );
 }

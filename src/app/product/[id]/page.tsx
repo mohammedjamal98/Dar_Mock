@@ -58,8 +58,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           <div>
             <h1 className="text-[18px] font-extrabold leading-snug text-ink">{product.name}</h1>
             <div className="mt-2 flex items-center gap-3">
-              <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-amber-500">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> {product.rating.toFixed(1)}
+              <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-gold">
+                <Star className="h-4 w-4 fill-gold text-gold" /> {product.rating.toFixed(1)}
                 <span className="font-semibold text-ink-faint">({product.reviews} تقييم)</span>
               </span>
               {product.stock > 0 ? (
@@ -100,7 +100,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               <span className="text-[11.5px] font-bold text-ink-soft">توصيل خلال 2–3 أيام</span>
             </div>
             <div className="flex items-center gap-2 rounded-2xl bg-white p-3 shadow-card">
-              <ShieldCheck className="h-5 w-5 text-emerald-500" />
+              <ShieldCheck className="h-5 w-5 text-success" />
               <span className="text-[11.5px] font-bold text-ink-soft">الدفع عند الاستلام</span>
             </div>
           </div>

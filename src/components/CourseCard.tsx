@@ -26,7 +26,7 @@ export function CourseCover({ course, className = "" }: { course: Course; classN
         subject && <Icon name={subject.icon} className="h-9 w-9 text-white/85" strokeWidth={1.8} />
       )}
       {course.access === "free" && (
-        <span className="absolute right-2 top-2 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-600 shadow">
+        <span className="absolute right-2 top-2 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-success shadow">
           مجاني
         </span>
       )}
@@ -44,13 +44,13 @@ function AccessLine({ course }: { course: Course }) {
   const { isEntitled } = useEntitlement();
 
   if (course.access === "free")
-    return <span className="text-[12.5px] font-extrabold text-emerald-600">مجاني</span>;
+    return <span className="text-[12.5px] font-extrabold text-success">مجاني</span>;
 
   if (isEntitled(course))
-    return <span className="text-[12.5px] font-extrabold text-emerald-600">مُفعّل ✓</span>;
+    return <span className="text-[12.5px] font-extrabold text-success">مُفعّل ✓</span>;
 
   return (
-    <span className="inline-flex items-center gap-1 text-[12px] font-extrabold text-amber-600">
+    <span className="inline-flex items-center gap-1 text-[12px] font-extrabold text-gold">
       <KeyRound className="h-3.5 w-3.5" /> بكود الوصول
     </span>
   );

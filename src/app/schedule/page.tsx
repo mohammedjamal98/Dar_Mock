@@ -106,7 +106,7 @@ export default function ScheduleScreen() {
                     return (
                       <div key={s.id} className={`flex items-center gap-3 rounded-xl2 bg-white p-3.5 shadow-card ${s.done ? "opacity-70" : ""}`}>
                         <button onClick={() => toggle(s.id)} className="tap shrink-0" aria-label="تبديل الإنجاز">
-                          {s.done ? <CheckCircle2 className="h-7 w-7 text-emerald-500" /> : <Circle className="h-7 w-7 text-ink-faint" />}
+                          {s.done ? <CheckCircle2 className="h-7 w-7 text-success" /> : <Circle className="h-7 w-7 text-ink-faint" />}
                         </button>
                         <div className="min-w-0 flex-1">
                           <p className={`truncate text-[14px] font-extrabold text-ink ${s.done ? "line-through" : ""}`}>{s.title}</p>

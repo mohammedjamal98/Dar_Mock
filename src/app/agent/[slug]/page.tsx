@@ -28,7 +28,7 @@ export default function AgentDetail({ params }: { params: { slug: string } }) {
 
       <div className="scroll-area flex-1">
         {/* Hero */}
-        <div className="bg-gradient-to-b from-brand to-brand-dark px-4 pb-6 pt-5 text-white">
+        <div className="bg-gradient-to-b from-brand-500 to-brand-700 px-4 pb-6 pt-5 text-white">
           <div className="flex items-start gap-3">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/15">
               <Store className="h-8 w-8" strokeWidth={1.8} />
@@ -84,10 +84,10 @@ export default function AgentDetail({ params }: { params: { slug: string } }) {
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tap mt-2 flex items-center gap-3 rounded-2xl bg-emerald-50 p-3"
+                  className="tap mt-2 flex items-center gap-3 rounded-2xl bg-success-50 p-3"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0 text-emerald-600" />
-                  <span className="flex-1 text-[14px] font-extrabold text-emerald-700">واتساب</span>
+                  <MessageCircle className="h-5 w-5 shrink-0 text-success" />
+                  <span className="flex-1 text-[14px] font-extrabold text-success">واتساب</span>
                 </a>
               )}
             </div>

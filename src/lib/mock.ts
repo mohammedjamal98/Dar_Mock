@@ -6,6 +6,26 @@
 
 export type Id = string;
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Brand surfaces — the ONLY gradients used for tiles, covers and banners.
+// Tiles are told apart by depth on the brand ramp (plus the charcoal the print
+// team uses for primary-school artwork), never by borrowing a foreign hue.
+// ─────────────────────────────────────────────────────────────────────────────
+export const surfaces = {
+  /** Brightest — for lightweight / entry-level things. */
+  blush: "from-brand-400 to-brand-600",
+  /** The core identity red. */
+  brand: "from-brand-500 to-brand-700",
+  /** One step deeper — the workhorse for dense grids. */
+  ember: "from-brand-600 to-brand-800",
+  /** Deepest red, close to black. */
+  maroon: "from-brand-700 to-brand-900",
+  /** Charcoal, the identity's second colour. */
+  charcoal: "from-ink-muted to-ink",
+  /** Softer charcoal so two neutral tiles still separate. */
+  graphite: "from-ink-soft to-ink-muted",
+} as const;
+
 export interface Subject {
   id: Id;
   name: string;
@@ -147,15 +167,15 @@ export const user: User = {
 
 // ── Subjects ─────────────────────────────────────────────────────────────────
 export const subjects: Subject[] = [
-  { id: "s-math", name: "الرياضيات", icon: "Sigma", image: "/images/subjects/math.png", gradient: "from-rose-500 to-brand-dark" },
-  { id: "s-phys", name: "الفيزياء", icon: "Atom", image: "/images/subjects/physics.png", gradient: "from-indigo-500 to-indigo-700" },
-  { id: "s-chem", name: "الكيمياء", icon: "FlaskConical", image: "/images/subjects/chemistry.png", gradient: "from-emerald-500 to-emerald-700" },
-  { id: "s-bio", name: "الأحياء", icon: "Leaf", image: "/images/subjects/biology.png", gradient: "from-teal-500 to-teal-700" },
-  { id: "s-eng", name: "الإنجليزي", icon: "Languages", image: "/images/subjects/english.png", gradient: "from-amber-500 to-orange-600" },
-  { id: "s-ara", name: "العربي", icon: "BookText", image: "/images/subjects/arabic.png", gradient: "from-fuchsia-500 to-purple-700" },
-  { id: "s-isl", name: "الإسلامية", icon: "BookOpen", image: "/images/subjects/islamic.png", gradient: "from-emerald-600 to-teal-800" },
-  { id: "s-geo", name: "الجغرافية", icon: "Compass", image: "/images/subjects/geography.png", gradient: "from-sky-500 to-blue-700" },
-  { id: "s-comp", name: "الحاسوب", icon: "Laptop", image: "/images/subjects/computer.png", gradient: "from-slate-600 to-slate-800" },
+  { id: "s-math", name: "الرياضيات", icon: "Sigma", image: "/images/subjects/math.png", gradient: surfaces.brand },
+  { id: "s-phys", name: "الفيزياء", icon: "Atom", image: "/images/subjects/physics.png", gradient: surfaces.ember },
+  { id: "s-chem", name: "الكيمياء", icon: "FlaskConical", image: "/images/subjects/chemistry.png", gradient: surfaces.charcoal },
+  { id: "s-bio", name: "الأحياء", icon: "Leaf", image: "/images/subjects/biology.png", gradient: surfaces.maroon },
+  { id: "s-eng", name: "الإنجليزي", icon: "Languages", image: "/images/subjects/english.png", gradient: surfaces.blush },
+  { id: "s-ara", name: "العربي", icon: "BookText", image: "/images/subjects/arabic.png", gradient: surfaces.graphite },
+  { id: "s-isl", name: "الإسلامية", icon: "BookOpen", image: "/images/subjects/islamic.png", gradient: surfaces.ember },
+  { id: "s-geo", name: "الجغرافية", icon: "Compass", image: "/images/subjects/geography.png", gradient: surfaces.brand },
+  { id: "s-comp", name: "الحاسوب", icon: "Laptop", image: "/images/subjects/computer.png", gradient: surfaces.charcoal },
 ];
 
 // ── Educational stages ───────────────────────────────────────────────────────
@@ -400,7 +420,7 @@ export const courses: Course[] = [
     students: 1840,
     description:
       "شرح كامل لوحدة التفاضل والتكامل مع حل الأسئلة الوزارية وتمارين مكثفة قبل الامتحان.",
-    gradient: "from-rose-500 to-brand-dark",
+    gradient: surfaces.brand,
     access: "coupon",
     accessCode: "MATH2025",
     entitled: true,
@@ -445,7 +465,7 @@ export const courses: Course[] = [
     students: 1520,
     description:
       "أساسيات الميكانيك: الحركة الخطية، قوانين نيوتن، الشغل والطاقة، مع أمثلة محلولة.",
-    gradient: "from-indigo-500 to-indigo-700",
+    gradient: surfaces.ember,
     access: "coupon",
     accessCode: "PHYS2025",
     entitled: false,
@@ -479,7 +499,7 @@ export const courses: Course[] = [
     rating: 4.7,
     students: 980,
     description: "سلاسل الكيمياء العضوية، المجاميع الفعالة، والتفاعلات المهمة للامتحان الوزاري.",
-    gradient: "from-emerald-500 to-emerald-700",
+    gradient: surfaces.charcoal,
     access: "coupon",
     accessCode: "CHEM2025",
     entitled: false,
@@ -506,7 +526,7 @@ export const courses: Course[] = [
     rating: 4.9,
     students: 2310,
     description: "كل قواعد الإنجليزي المطلوبة للسادس مع تطبيقات على أسئلة الامتحان.",
-    gradient: "from-amber-500 to-orange-600",
+    gradient: surfaces.blush,
     access: "free",
     entitled: true,
     featured: true,
@@ -532,7 +552,7 @@ export const courses: Course[] = [
     rating: 4.6,
     students: 760,
     description: "تركيب الخلية، الانقسام، وأساسيات الوراثة بشرح مبسّط ومخططات واضحة.",
-    gradient: "from-teal-500 to-teal-700",
+    gradient: surfaces.maroon,
     access: "coupon",
     accessCode: "BIO2025",
     entitled: false,
@@ -789,12 +809,12 @@ export interface Product {
 }
 
 export const categories: Category[] = [
-  { id: "cat-mlz", name: "الملازم", icon: "BookMarked", gradient: "from-rose-500 to-brand-dark" },
-  { id: "cat-book", name: "الكتب", icon: "Book", gradient: "from-indigo-500 to-indigo-700" },
-  { id: "cat-stat", name: "القرطاسية", icon: "PenLine", gradient: "from-emerald-500 to-emerald-700" },
-  { id: "cat-note", name: "الدفاتر", icon: "Notebook", gradient: "from-amber-500 to-orange-600" },
-  { id: "cat-bag", name: "الحقائب", icon: "Backpack", gradient: "from-fuchsia-500 to-purple-700" },
-  { id: "cat-tool", name: "الأدوات", icon: "Ruler", gradient: "from-teal-500 to-teal-700" },
+  { id: "cat-mlz", name: "الملازم", icon: "BookMarked", gradient: surfaces.brand },
+  { id: "cat-book", name: "الكتب", icon: "Book", gradient: surfaces.ember },
+  { id: "cat-stat", name: "القرطاسية", icon: "PenLine", gradient: surfaces.charcoal },
+  { id: "cat-note", name: "الدفاتر", icon: "Notebook", gradient: surfaces.blush },
+  { id: "cat-bag", name: "الحقائب", icon: "Backpack", gradient: surfaces.maroon },
+  { id: "cat-tool", name: "الأدوات", icon: "Ruler", gradient: surfaces.graphite },
 ];
 
 export const products: Product[] = [
@@ -809,7 +829,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 214,
     stock: 40,
-    gradient: "from-rose-500 to-brand-dark",
+    gradient: surfaces.brand,
     image: "/images/products/math-kanz-m3.png",
     description:
       "الجزء الأول من سلسلة «الكنز الملكي» — شرح باللهجة العراقية لكل الوزاريات والأثرائيات وأمثلة الكتاب.",
@@ -824,7 +844,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 176,
     stock: 32,
-    gradient: "from-indigo-500 to-indigo-700",
+    gradient: surfaces.ember,
     image: "/images/products/physics-kalamiyat.png",
     description: "الفيزياء الكلامية كاملة للسادس العلمي — العلمي حصراً، بشرح مبسّط ومخططات ملوّنة.",
     featured: true,
@@ -839,7 +859,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 132,
     stock: 28,
-    gradient: "from-emerald-500 to-emerald-700",
+    gradient: surfaces.charcoal,
     image: "/images/products/chem-asrar.png",
     description: "الثرموداينمك، الاتزان الكيميائي والاتزان الأيوني للسادس العلمي مع مسائل محلولة.",
     featured: true,
@@ -853,7 +873,7 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 88,
     stock: 24,
-    gradient: "from-violet-500 to-violet-700",
+    gradient: surfaces.maroon,
     image: "/images/products/chem-haidar.png",
     description: "كيمياء السادس العلمي بالكامل مع تلخيص المعادلات وأسئلة نهاية كل فصل.",
   },
@@ -866,7 +886,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 241,
     stock: 35,
-    gradient: "from-teal-500 to-teal-700",
+    gradient: surfaces.brand,
     image: "/images/products/bio-maher.png",
     description: "تركيب الخلية والانقسام والوراثة بمخططات واضحة وتلخيص لكل فصل.",
     featured: true,
@@ -880,7 +900,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 154,
     stock: 45,
-    gradient: "from-sky-600 to-blue-800",
+    gradient: surfaces.ember,
     image: "/images/products/bio-aljaf-m3.png",
     description: "أحياء الثالث المتوسط بإصدار 2027 — صور تشريحية عالية الدقة وأسئلة وزارية.",
     isNew: true,
@@ -893,7 +913,7 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 73,
     stock: 20,
-    gradient: "from-teal-600 to-emerald-800",
+    gradient: surfaces.charcoal,
     image: "/images/products/bio-mutammima.png",
     description: "ملزمة مكمّلة تجمع الأسئلة الوزارية والأثرائية بالأحياء مع حلول نموذجية.",
   },
@@ -907,7 +927,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 402,
     stock: 60,
-    gradient: "from-amber-500 to-orange-600",
+    gradient: surfaces.blush,
     image: "/images/products/eng-almunqidh.png",
     description: "Unit 1–4 مع الأدب والقواعد والترجمة للصف السادس، أشهر ملزمة إنكليزي بالعراق.",
     featured: true,
@@ -920,7 +940,7 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 118,
     stock: 50,
-    gradient: "from-orange-500 to-red-700",
+    gradient: surfaces.ember,
     image: "/images/products/eng-100.png",
     description: "شرح القواعد والترجمة بأسلوب مركّز مع تدريبات مكثفة على نمط الأسئلة الوزارية.",
   },
@@ -933,7 +953,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 96,
     stock: 38,
-    gradient: "from-amber-600 to-orange-700",
+    gradient: surfaces.maroon,
     image: "/images/products/eng-bawsala.png",
     description: "إنكليزي من الصفر لحد الوزاري — قواعد، مفردات، وتدريبات يومية.",
     isNew: true,
@@ -947,7 +967,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 288,
     stock: 42,
-    gradient: "from-fuchsia-500 to-purple-700",
+    gradient: surfaces.brand,
     image: "/images/products/arabic-ustathuna.png",
     description: "قواعد اللغة العربية للسادس الإعدادي بفرعيه — إعراب مفصّل وأسئلة وزارية محلولة.",
     featured: true,
@@ -961,7 +981,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 331,
     stock: 70,
-    gradient: "from-teal-700 to-emerald-900",
+    gradient: surfaces.graphite,
     image: "/images/products/arabic-insha.png",
     description: "تحسين الأداء في التعبير والإنشاء لكل الصفوف من الأول لحد السادس الإعدادي.",
   },
@@ -974,7 +994,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 124,
     stock: 44,
-    gradient: "from-rose-600 to-brand-dark",
+    gradient: surfaces.ember,
     image: "/images/products/arabic-samar-m3.png",
     description: "قواعد وأدب وإملاء وإنشاء للثالث المتوسط، مرتّبة ومختصرة.",
   },
@@ -987,7 +1007,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 107,
     stock: 30,
-    gradient: "from-purple-600 to-fuchsia-800",
+    gradient: surfaces.charcoal,
     image: "/images/products/arabic-adab-samar.png",
     description: "نصوص الأدب مشروحة بيت بيت مع أهم الأسئلة المتوقعة.",
   },
@@ -999,7 +1019,7 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 84,
     stock: 26,
-    gradient: "from-amber-600 to-yellow-800",
+    gradient: surfaces.maroon,
     image: "/images/products/arabic-altaj.png",
     description: "مرجع القواعد الكامل بأسلوب مبسّط وجداول تلخيص جاهزة للمراجعة.",
   },
@@ -1011,7 +1031,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 141,
     stock: 55,
-    gradient: "from-sky-500 to-teal-700",
+    gradient: surfaces.blush,
     image: "/images/products/islamic-khalid.png",
     description: "للسادس الإعدادي بفرعيه العلمي والأدبي — ملخّص وافٍ مع أسئلة الفصول.",
   },
@@ -1026,7 +1046,7 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 34,
     stock: 12,
-    gradient: "from-fuchsia-500 to-purple-700",
+    gradient: surfaces.maroon,
     description: "حقيبة متينة بعدة جيوب، مناسبة للطلاب، بحمّالات مريحة.",
     isNew: true,
   },
@@ -1038,7 +1058,7 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 48,
     stock: 100,
-    gradient: "from-teal-500 to-teal-700",
+    gradient: surfaces.blush,
     description: "مجموعة دفاتر بخطوط واضحة وغلاف متين.",
     isNew: true,
   },
@@ -1051,7 +1071,7 @@ export const products: Product[] = [
     rating: 4.5,
     reviews: 63,
     stock: 200,
-    gradient: "from-emerald-500 to-emerald-700",
+    gradient: surfaces.charcoal,
     description: "أقلام سلسة الكتابة، عبوة اقتصادية.",
   },
   {
@@ -1062,7 +1082,7 @@ export const products: Product[] = [
     rating: 4.4,
     reviews: 27,
     stock: 80,
-    gradient: "from-teal-500 to-teal-700",
+    gradient: surfaces.graphite,
     description: "مسطرة، منقلة، فرجار وبركار في علبة واحدة.",
   },
   {
@@ -1073,7 +1093,7 @@ export const products: Product[] = [
     rating: 4.7,
     reviews: 41,
     stock: 150,
-    gradient: "from-amber-500 to-orange-600",
+    gradient: surfaces.ember,
     description: "ألوان زاهية لتظليل النقاط المهمة أثناء الدراسة.",
   },
 ];
@@ -1541,7 +1561,7 @@ export const banners: Banner[] = [
     cta: "اطلب هسّه",
     href: "/store",
     icon: "Truck",
-    gradient: "from-brand to-brand-dark",
+    gradient: surfaces.brand,
     image: "/images/banners/inqath-delivery.png",
     focus: "50% 50%",
   },
@@ -1552,7 +1572,7 @@ export const banners: Banner[] = [
     cta: "تسوّق الآن",
     href: "/store",
     icon: "Tag",
-    gradient: "from-brand to-brand-dark",
+    gradient: surfaces.brand,
     image: "/images/banners/tareeqak.jpg",
     focus: "50% 50%",
   },
@@ -1563,7 +1583,7 @@ export const banners: Banner[] = [
     cta: "شوف الجديد",
     href: "/store",
     icon: "GraduationCap",
-    gradient: "from-brand-dark to-ink",
+    gradient: surfaces.maroon,
     image: "/images/banners/latest-releases.jpg",
     focus: "30% 50%",
   },
@@ -1574,7 +1594,7 @@ export const banners: Banner[] = [
     cta: "تعرّف علينا",
     href: "/agents",
     icon: "Store",
-    gradient: "from-ink to-brand-dark",
+    gradient: surfaces.charcoal,
     image: "/images/banners/since-1985.png",
     focus: "20% 50%",
   },
@@ -1585,7 +1605,7 @@ export const banners: Banner[] = [
     cta: "شوف الوكلاء",
     href: "/agents",
     icon: "Store",
-    gradient: "from-sky-600 to-blue-800",
+    gradient: surfaces.ember,
   },
   {
     id: "bn-delivery",
@@ -1594,6 +1614,6 @@ export const banners: Banner[] = [
     cta: "اطلب هسّه",
     href: "/store",
     icon: "Truck",
-    gradient: "from-emerald-500 to-teal-700",
+    gradient: surfaces.graphite,
   },
 ];
