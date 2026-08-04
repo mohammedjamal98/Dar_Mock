@@ -25,7 +25,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
       <div className="scroll-area flex-1">
         <div className="space-y-5 p-4">
           {/* Title */}
-          <div className="rounded-xl2 bg-white p-4 shadow-card">
+          <div className="rounded-xl2 bg-surface p-4 shadow-card">
             <h1 className="text-[17px] font-extrabold leading-snug text-ink">{assessment.title}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Badge tone="gray"><Award className="h-3.5 w-3.5" /> الدرجة {assessment.maxScore}</Badge>
@@ -37,8 +37,8 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
 
           {/* Grade result */}
           {graded && assessment.grade && (
-            <div className="overflow-hidden rounded-xl2 bg-white shadow-card">
-              <div className="flex items-center gap-4 bg-gradient-to-l from-success-soft to-success p-4 text-white">
+            <div className="overflow-hidden rounded-xl2 bg-surface shadow-card">
+              <div className="flex items-center gap-4 bg-success-fill p-4 text-white">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15">
                   <span className="text-[22px] font-extrabold">
                     {assessment.grade.score}
@@ -62,7 +62,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
             <h2 className="mb-2 text-[15px] font-extrabold text-ink">الأسئلة</h2>
             <div className="space-y-2.5">
               {assessment.questions.map((q, i) => (
-                <div key={i} className="flex gap-3 rounded-xl2 bg-white p-3.5 shadow-card">
+                <div key={i} className="flex gap-3 rounded-xl2 bg-surface p-3.5 shadow-card">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[12px] font-extrabold text-brand">
                     {i + 1}
                   </span>
@@ -77,7 +77,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
             <h2 className="mb-2 text-[15px] font-extrabold text-ink">إجاباتك</h2>
 
             {submitted ? (
-              <div className="rounded-xl2 bg-white p-4 shadow-card">
+              <div className="rounded-xl2 bg-surface p-4 shadow-card">
                 <div className="mb-3 flex items-center gap-2">
                   {graded ? (
                     <Badge tone="green"><CheckCircle2 className="h-3.5 w-3.5" /> تم التصحيح</Badge>
@@ -97,7 +97,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl2 bg-white p-4 shadow-card">
+              <div className="rounded-xl2 bg-surface p-4 shadow-card">
                 <p className="mb-3 text-[12.5px] font-medium text-ink-soft">
                   صوّر إجاباتك المكتوبة بخط اليد وأرفقها هنا.
                 </p>
@@ -107,7 +107,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
                       <ImageIcon className="h-6 w-6" />
                       <button
                         onClick={() => setPhotos((prev) => prev.filter((x) => x !== p))}
-                        className="tap absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-white"
+                        className="tap absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-surface-raised text-white"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -115,7 +115,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
                   ))}
                   <button
                     onClick={() => setPhotos((prev) => [...prev, (prev[prev.length - 1] ?? -1) + 1])}
-                    className="tap flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-black/15 text-ink-faint"
+                    className="tap flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line/15 text-ink-faint"
                   >
                     <Camera className="h-6 w-6" />
                     <span className="text-[10.5px] font-bold">إضافة صورة</span>
@@ -129,7 +129,7 @@ export default function AssessmentDetail({ params }: { params: { id: string } })
 
       {/* Footer */}
       {!submitted && (
-        <div className="shrink-0 border-t border-black/5 bg-white p-3">
+        <div className="shrink-0 border-t border-line/5 bg-surface p-3">
           <Button onClick={() => setSubmitted(true)} variant="primary" full disabled={photos.length === 0}>
             تسليم الواجب {photos.length > 0 && `(${photos.length} صورة)`}
           </Button>

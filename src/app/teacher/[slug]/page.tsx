@@ -89,7 +89,7 @@ export default function TeacherProfile({ params }: { params: { slug: string } })
           )}
 
           {booklets.length === 0 && taught.length === 0 && (
-            <div className="flex items-center gap-3 rounded-xl2 border border-black/5 bg-white p-4 shadow-card">
+            <div className="flex items-center gap-3 rounded-xl2 border border-line/5 bg-surface p-4 shadow-card">
               <BookMarked className="h-5 w-5 shrink-0 text-brand" />
               <p className="text-[12.5px] font-medium text-ink-soft">
                 إصدارات الأستاذ راح تنزل قريباً على المتجر — تابعنا.

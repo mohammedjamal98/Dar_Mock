@@ -17,7 +17,7 @@ export default function Header({
 }) {
   const router = useRouter();
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-black/5 bg-white/95 px-3 py-3 backdrop-blur">
+    <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-line/5 bg-surface/95 px-3 py-3 backdrop-blur">
       <button
         aria-label="رجوع"
         onClick={() => (onBack ? onBack() : router.back())}

@@ -25,7 +25,7 @@ export default function CheckoutScreen() {
 
   if (placed) {
     return (
-      <div className="flex h-full flex-col bg-white">
+      <div className="flex h-full flex-col bg-surface">
         <Header title="تم الطلب" />
         <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
           <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-success-50 text-success">
@@ -66,10 +66,10 @@ export default function CheckoutScreen() {
                   <button
                     key={a.id}
                     onClick={() => setAddrId(a.id)}
-                    className={`tap w-full rounded-xl2 border-2 bg-white p-3.5 text-right ${active ? "border-brand shadow-card" : "border-transparent"}`}
+                    className={`tap w-full rounded-xl2 border-2 bg-surface p-3.5 text-right ${active ? "border-brand shadow-card" : "border-transparent"}`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${active ? "border-brand bg-brand text-white" : "border-black/20"}`}>
+                      <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${active ? "border-brand bg-brand-500 text-white" : "border-line/20"}`}>
                         {active && <Check className="h-3 w-3" strokeWidth={3} />}
                       </span>
                       <span className="text-[13.5px] font-extrabold text-ink">{a.label}</span>
@@ -96,7 +96,7 @@ export default function CheckoutScreen() {
                   <button
                     key={m.id}
                     onClick={() => setPay(m.id)}
-                    className={`tap flex w-full items-center gap-3 rounded-xl2 border-2 bg-white p-3.5 text-right ${active ? "border-brand shadow-card" : "border-transparent"}`}
+                    className={`tap flex w-full items-center gap-3 rounded-xl2 border-2 bg-surface p-3.5 text-right ${active ? "border-brand shadow-card" : "border-transparent"}`}
                   >
                     <div className={`flex h-10 w-10 items-center justify-center rounded-2xl ${active ? "bg-brand-50 text-brand" : "bg-surface-muted text-ink-faint"}`}>
                       <IconCmp className="h-5 w-5" />
@@ -105,7 +105,7 @@ export default function CheckoutScreen() {
                       <p className="text-[13.5px] font-extrabold text-ink">{m.name}</p>
                       <p className="text-[11.5px] font-medium text-ink-soft">{m.hint}</p>
                     </div>
-                    <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${active ? "border-brand bg-brand text-white" : "border-black/20"}`}>
+                    <span className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${active ? "border-brand bg-brand-500 text-white" : "border-line/20"}`}>
                       {active && <Check className="h-3 w-3" strokeWidth={3} />}
                     </span>
                   </button>
@@ -117,7 +117,7 @@ export default function CheckoutScreen() {
           {/* Summary */}
           <section>
             <h2 className="mb-2 text-[15px] font-extrabold text-ink">ملخص الطلب</h2>
-            <div className="rounded-xl2 bg-white p-4 shadow-card">
+            <div className="rounded-xl2 bg-surface p-4 shadow-card">
               <div className="mb-3 space-y-2">
                 {lines.map((l) => {
                   const p = getProduct(l.productId);
@@ -132,7 +132,7 @@ export default function CheckoutScreen() {
                   );
                 })}
               </div>
-              <div className="space-y-1.5 border-t border-black/5 pt-3">
+              <div className="space-y-1.5 border-t border-line/5 pt-3">
                 <div className="flex justify-between text-[13px]">
                   <span className="font-semibold text-ink-soft">المجموع الفرعي</span>
                   <span className="font-bold text-ink">{formatIQD(subtotal)}</span>
@@ -154,7 +154,7 @@ export default function CheckoutScreen() {
       </div>
 
       {/* Footer */}
-      <div className="shrink-0 border-t border-black/5 bg-white p-3">
+      <div className="shrink-0 border-t border-line/5 bg-surface p-3">
         <div className="mb-2 flex items-center justify-between px-1">
           <span className="text-[13px] font-bold text-ink-soft">الإجمالي ({lines.length} منتج)</span>
           <span className="text-[18px] font-extrabold text-brand">{formatIQD(total)}</span>

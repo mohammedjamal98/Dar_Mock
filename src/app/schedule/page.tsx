@@ -67,7 +67,7 @@ export default function ScheduleScreen() {
           <button
             onClick={() => setSheetOpen(true)}
             aria-label="إضافة جلسة"
-            className="tap flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white"
+            className="tap flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-white"
           >
             <Plus className="h-5 w-5" />
           </button>
@@ -80,7 +80,7 @@ export default function ScheduleScreen() {
               <div
                 key={w.n}
                 className={`flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-2xl py-2.5 ${
-                  w.active ? "bg-brand text-white shadow-card" : "bg-white text-ink-soft"
+                  w.active ? "bg-brand-500 text-white shadow-card" : "bg-surface text-ink-soft"
                 }`}
               >
                 <span className="text-[11px] font-bold">{w.d}</span>
@@ -104,7 +104,7 @@ export default function ScheduleScreen() {
                   .map((s) => {
                     const course = getCourse(s.courseId);
                     return (
-                      <div key={s.id} className={`flex items-center gap-3 rounded-xl2 bg-white p-3.5 shadow-card ${s.done ? "opacity-70" : ""}`}>
+                      <div key={s.id} className={`flex items-center gap-3 rounded-xl2 bg-surface p-3.5 shadow-card ${s.done ? "opacity-70" : ""}`}>
                         <button onClick={() => toggle(s.id)} className="tap shrink-0" aria-label="تبديل الإنجاز">
                           {s.done ? <CheckCircle2 className="h-7 w-7 text-success" /> : <Circle className="h-7 w-7 text-ink-faint" />}
                         </button>
@@ -141,7 +141,7 @@ export default function ScheduleScreen() {
 
       {toast && (
         <div className="fade-in pointer-events-none absolute inset-x-0 bottom-4 z-30 flex justify-center">
-          <span className="rounded-full bg-ink px-4 py-2 text-[12.5px] font-bold text-white shadow-card">{toast}</span>
+          <span className="rounded-full bg-surface-raised px-4 py-2 text-[12.5px] font-bold text-white shadow-card">{toast}</span>
         </div>
       )}
 

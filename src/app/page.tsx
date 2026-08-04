@@ -11,6 +11,7 @@ import { Avatar, SectionHeader } from "@/components/ui";
 import { CourseCard } from "@/components/CourseCard";
 import { ProductCard } from "@/components/ProductCard";
 import { TeacherCard } from "@/components/TeacherCard";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function HomeScreen() {
   const { isGuest, isNew, profile, streakDays, continueLesson: cont, unreadCount: unread } = useSession();
@@ -27,9 +28,9 @@ export default function HomeScreen() {
         <div className="flex items-center gap-3">
           <Link href={isGuest ? "/onboarding" : "/profile"} className="tap">
             {profile ? (
-              <Avatar initial={profile.initial} className="h-11 w-11 text-[17px] ring-2 ring-white" />
+              <Avatar initial={profile.initial} className="h-11 w-11 text-[17px] ring-2 ring-surface" />
             ) : (
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-sunken text-ink-faint ring-2 ring-white">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-sunken text-ink-faint ring-2 ring-surface">
                 <UserIcon className="h-6 w-6" />
               </span>
             )}
@@ -38,18 +39,19 @@ export default function HomeScreen() {
             <p className="text-[12px] font-medium text-ink-soft">{isGuest ? "أهلاً بك 👋" : "مساء الخير 👋"}</p>
             <p className="truncate text-[15px] font-extrabold text-ink">{profile?.name ?? "زائر"}</p>
           </div>
+          <ThemeToggle />
           <CartButton />
-          <Link href="/notifications" className="tap relative flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-card">
+          <Link href="/notifications" className="tap relative flex h-10 w-10 items-center justify-center rounded-full bg-surface text-ink shadow-card">
             <Bell className="h-[19px] w-[19px]" />
             {unread > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[10px] font-extrabold text-white ring-2 ring-white">
+              <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-extrabold text-white ring-2 ring-surface">
                 {unread}
               </span>
             )}
           </Link>
         </div>
 
-        <Link href="/store" className="tap mt-3 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-ink-faint shadow-card">
+        <Link href="/store" className="tap mt-3 flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 text-ink-faint shadow-card">
           <Search className="h-[18px] w-[18px]" />
           <span className="text-[13.5px] font-medium">ابحث عن منتج، ملزمة أو كورس...</span>
         </Link>
@@ -153,7 +155,7 @@ export default function HomeScreen() {
         {cont && (
           <section>
             <SectionHeader title="أكمل من حيث توقفت" actionLabel="تعلّم" href="/learn" />
-            <Link href={`/lesson/${cont.lesson.id}`} className="tap flex items-center gap-3 overflow-hidden rounded-xl2 bg-ink p-3 text-white shadow-card">
+            <Link href={`/lesson/${cont.lesson.id}`} className="tap flex items-center gap-3 overflow-hidden rounded-xl2 bg-surface-raised p-3 text-white shadow-card">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10">
                 <PlayCircle className="h-8 w-8" />
               </div>
@@ -201,7 +203,7 @@ export default function HomeScreen() {
         </section>
 
         {/* Announcement */}
-        <Link href="/notifications" className="tap flex items-start gap-3 rounded-xl2 border border-black/5 bg-white p-4 shadow-card">
+        <Link href="/notifications" className="tap flex items-start gap-3 rounded-xl2 border border-line/5 bg-surface p-4 shadow-card">
           <Megaphone className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
           <div>
             <p className="text-[13.5px] font-extrabold text-ink">درس جديد أُضيف 🎉</p>

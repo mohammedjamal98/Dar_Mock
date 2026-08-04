@@ -21,9 +21,9 @@ export const surfaces = {
   /** Deepest red, close to black. */
   maroon: "from-brand-700 to-brand-900",
   /** Charcoal, the identity's second colour. */
-  charcoal: "from-ink-muted to-ink",
+  charcoal: "from-slate-500 to-slate-700",
   /** Softer charcoal so two neutral tiles still separate. */
-  graphite: "from-ink-soft to-ink-muted",
+  graphite: "from-slate-400 to-slate-600",
 } as const;
 
 export interface Subject {

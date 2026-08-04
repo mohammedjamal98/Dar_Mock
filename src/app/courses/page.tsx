@@ -32,7 +32,7 @@ export default function CoursesScreen() {
       <Header title="الكورسات" />
       <div className="scroll-area flex-1">
         <div className="sticky top-0 z-20 bg-surface-muted/95 px-4 pb-3 pt-3 backdrop-blur">
-          <div className="flex items-center gap-2 rounded-2xl bg-white px-4 py-3 shadow-card">
+          <div className="flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 shadow-card">
             <Search className="h-[18px] w-[18px] text-ink-faint" />
             <input
               value={query}

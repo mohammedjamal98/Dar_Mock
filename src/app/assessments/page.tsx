@@ -66,7 +66,7 @@ export default function AssessmentsScreen() {
             const course = getCourse(a.courseId);
             const meta = statusMeta(a);
             return (
-              <Link key={a.id} href={`/assessments/${a.id}`} className="tap flex items-center gap-3 rounded-xl2 bg-white p-4 shadow-card">
+              <Link key={a.id} href={`/assessments/${a.id}`} className="tap flex items-center gap-3 rounded-xl2 bg-surface p-4 shadow-card">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-muted">{meta.icon}</div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[14px] font-extrabold text-ink">{a.title}</p>
@@ -78,7 +78,7 @@ export default function AssessmentsScreen() {
             );
           })}
 
-          <div className="mt-2 flex items-center gap-3 rounded-xl2 border border-dashed border-black/10 p-4 text-ink-faint">
+          <div className="mt-2 flex items-center gap-3 rounded-xl2 border border-dashed border-line/10 p-4 text-ink-faint">
             <ClipboardList className="h-5 w-5" />
             <p className="text-[12.5px] font-medium">تظهر هنا كل واجباتك واختباراتك من جميع الكورسات.</p>
           </div>

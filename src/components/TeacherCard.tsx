@@ -10,7 +10,7 @@ export function TeacherCard({ teacher, wide = false }: { teacher: Teacher; wide?
   return (
     <Link
       href={`/teacher/${teacher.slug}`}
-      className={`tap block overflow-hidden rounded-xl2 bg-white shadow-card ${wide ? "w-full" : "w-[148px] shrink-0"}`}
+      className={`tap block overflow-hidden rounded-xl2 bg-surface shadow-card ${wide ? "w-full" : "w-[148px] shrink-0"}`}
     >
       <div className="relative aspect-square bg-gradient-to-br from-brand-500 to-brand-700">
         {teacher.image ? (
@@ -48,7 +48,7 @@ export function TeacherRow({ teacher }: { teacher: Teacher }) {
   return (
     <Link
       href={`/teacher/${teacher.slug}`}
-      className="tap flex items-center gap-3 rounded-xl2 bg-white p-3 shadow-card"
+      className="tap flex items-center gap-3 rounded-xl2 bg-surface p-3 shadow-card"
     >
       <Avatar initial={teacher.initial} src={teacher.image} alt={teacher.name} className="h-12 w-12 text-[17px]" />
       <div className="min-w-0 flex-1">

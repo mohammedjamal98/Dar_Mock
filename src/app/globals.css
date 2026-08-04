@@ -4,8 +4,156 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* ─────────────────────────────────────────────────────────────────────────────
+   Theme tokens. Values are space-separated RGB channels so Tailwind's
+   `/<alpha>` modifiers work against them. Light is the default; dark is applied
+   by `[data-theme="dark"]` on <html>, which the theme provider sets — and by
+   `prefers-color-scheme` only while the user hasn't chosen (data-theme="system").
+   ───────────────────────────────────────────────────────────────────────────── */
+:root,
+:root[data-theme="light"] {
   color-scheme: light;
+
+  /* Brand — 400..900 are the identity red and never change between themes. */
+  --brand-50: 253 243 243;
+  --brand-100: 251 228 229;
+  --brand-200: 245 199 202;
+  --brand-300: 236 154 159;
+  --brand-400: 232 83 90;
+  --brand-500: 186 32 39;
+  --brand-600: 161 27 33;
+  --brand-700: 122 22 28;
+  --brand-800: 90 16 21;
+  --brand-900: 62 11 15;
+  --brand-accent: 186 32 39;
+
+  /* Neutral tiles */
+  --slate-400: 91 96 105;
+  --slate-500: 58 63 73;
+  --slate-600: 42 46 53;
+  --slate-700: 20 21 24;
+
+  /* Text */
+  --ink: 20 21 24;
+  --ink-soft: 91 96 105;
+  --ink-faint: 154 160 170;
+
+  /* Backgrounds */
+  --surface: 255 255 255;
+  --surface-muted: 244 245 247;
+  --surface-sunken: 237 238 241;
+  --surface-raised: 20 21 24;
+
+  /* Hairlines / neutral overlays */
+  --line: 20 21 24;
+  --shadow: 20 21 24;
+  --shadow-a1: 0.04;
+  --shadow-a2: 0.06;
+
+  /* Status */
+  --success: 15 122 87;
+  --success-50: 236 246 242;
+  --gold: 143 100 16;
+  --gold-50: 251 243 228;
+  /* Fills that carry white text need a dark green in BOTH themes — the bright
+     dark-mode `--success` is an accent colour, not a background. */
+  --success-fill: 15 122 87;
+  --gold-fill: 143 100 16;
+
+  /* Chrome outside the app (desk surface + phone bezel) */
+  --stage: 216 218 222;
+  --bezel: 15 16 19;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Tints become dark washes; the identity reds below stay put. */
+  --brand-50: 42 18 20;
+  --brand-100: 56 23 26;
+  --brand-200: 78 32 36;
+  --brand-300: 138 42 49;
+  --brand-400: 232 83 90;
+  --brand-500: 186 32 39;
+  --brand-600: 161 27 33;
+  --brand-700: 122 22 28;
+  --brand-800: 90 16 21;
+  --brand-900: 62 11 15;
+  /* Lifted so red text/borders clear contrast on a dark page. */
+  --brand-accent: 244 120 127;
+
+  /* Tiles go lighter than the page instead of darker. */
+  --slate-400: 110 116 128;
+  --slate-500: 84 90 101;
+  --slate-600: 60 65 74;
+  --slate-700: 42 46 53;
+
+  --ink: 240 241 243;
+  --ink-soft: 160 166 176;
+  --ink-faint: 122 128 138;
+
+  --surface: 27 29 33;
+  --surface-muted: 18 19 22;
+  --surface-sunken: 38 41 46;
+  --surface-raised: 42 46 53;
+
+  --line: 255 255 255;
+  --shadow: 0 0 0;
+  --shadow-a1: 0.3;
+  --shadow-a2: 0.45;
+
+  --success: 52 190 141;
+  --success-50: 18 44 36;
+  --gold: 226 173 66;
+  --gold-50: 51 39 15;
+  --success-fill: 15 122 87;
+  --gold-fill: 143 100 16;
+
+  --stage: 10 11 13;
+  --bezel: 0 0 0;
+}
+
+/* Follow the OS only until the user picks a side. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+
+    --brand-50: 42 18 20;
+    --brand-100: 56 23 26;
+    --brand-200: 78 32 36;
+    --brand-300: 138 42 49;
+    --brand-accent: 244 120 127;
+
+    --slate-400: 110 116 128;
+    --slate-500: 84 90 101;
+    --slate-600: 60 65 74;
+    --slate-700: 42 46 53;
+
+    --ink: 240 241 243;
+    --ink-soft: 160 166 176;
+    --ink-faint: 122 128 138;
+
+    --surface: 27 29 33;
+    --surface-muted: 18 19 22;
+    --surface-sunken: 38 41 46;
+    --surface-raised: 42 46 53;
+
+    --line: 255 255 255;
+    --shadow: 0 0 0;
+    --shadow-a1: 0.3;
+    --shadow-a2: 0.45;
+
+    --success: 52 190 141;
+    --success-50: 18 44 36;
+    --gold: 226 173 66;
+    --gold-50: 51 39 15;
+    --success-fill: 15 122 87;
+    --gold-fill: 143 100 16;
+  --gold-fill: 143 100 16;
+
+    --stage: 10 11 13;
+    --bezel: 0 0 0;
+  }
 }
 
 html,
@@ -15,9 +163,10 @@ body {
 }
 
 body {
-  background: #d8dade;
-  color: #141518;
+  background: rgb(var(--stage));
+  color: rgb(var(--ink));
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease;
 }
 
 /* Center the phone on desktop; go full-bleed on small screens. */
@@ -33,11 +182,11 @@ body {
   position: relative;
   width: 390px;
   height: 844px;
-  background: #fff;
+  background: rgb(var(--surface));
   border-radius: 44px;
   box-shadow: var(--tw-shadow, 0 30px 60px -20px rgba(20, 21, 24, 0.45));
   overflow: hidden;
-  border: 10px solid #0f1013;
+  border: 10px solid rgb(var(--bezel));
   display: flex;
   flex-direction: column;
 }
@@ -50,7 +199,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #f4f5f7;
+  background: rgb(var(--surface-muted));
 }
 
 .scroll-area {
@@ -85,7 +234,7 @@ body {
   transform: translateX(-50%);
   width: 150px;
   height: 26px;
-  background: #0f1013;
+  background: rgb(var(--bezel));
   border-bottom-left-radius: 16px;
   border-bottom-right-radius: 16px;
   z-index: 50;

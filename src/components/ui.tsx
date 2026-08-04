@@ -3,9 +3,9 @@ import { Star } from "lucide-react";
 
 export function ProgressBar({ value, className = "" }: { value: number; className?: string }) {
   return (
-    <div className={`h-1.5 w-full overflow-hidden rounded-full bg-black/10 ${className}`}>
+    <div className={`h-1.5 w-full overflow-hidden rounded-full bg-line/10 ${className}`}>
       <div
-        className="h-full rounded-full bg-brand transition-all"
+        className="h-full rounded-full bg-brand-500 transition-all"
         style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
       />
     </div>
@@ -57,7 +57,7 @@ export function Chip({
   onClick?: () => void;
 }) {
   const cls = `inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[12.5px] font-bold ${
-    active ? "bg-brand text-white" : "bg-surface-muted text-ink-soft"
+    active ? "bg-brand-500 text-white" : "bg-surface-muted text-ink-soft"
   }`;
   if (as === "link" && href) return <Link href={href} className={`tap ${cls}`}>{children}</Link>;
   if (as === "button") return <button onClick={onClick} className={`tap ${cls}`}>{children}</button>;
@@ -106,8 +106,8 @@ export function Button({
   const base =
     "tap inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-[14.5px] font-extrabold transition disabled:opacity-50";
   const variants: Record<string, string> = {
-    primary: "bg-brand text-white shadow-card",
-    dark: "bg-ink text-white",
+    primary: "bg-brand-500 text-white shadow-card",
+    dark: "bg-surface-raised text-white",
     soft: "bg-brand-50 text-brand",
     ghost: "bg-surface-muted text-ink",
   };

@@ -82,7 +82,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           {teacher && (
             <Link
               href={`/teacher/${teacher.slug}`}
-              className="tap flex items-center gap-3 rounded-xl2 bg-white p-3 shadow-card"
+              className="tap flex items-center gap-3 rounded-xl2 bg-surface p-3 shadow-card"
             >
               <Avatar initial={teacher.initial} src={teacher.image} alt={teacher.name} className="h-11 w-11 text-[15px]" />
               <div className="flex-1">
@@ -95,11 +95,11 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
           {/* Trust strip */}
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="flex items-center gap-2 rounded-2xl bg-white p-3 shadow-card">
+            <div className="flex items-center gap-2 rounded-2xl bg-surface p-3 shadow-card">
               <Truck className="h-5 w-5 text-brand" />
               <span className="text-[11.5px] font-bold text-ink-soft">توصيل خلال 2–3 أيام</span>
             </div>
-            <div className="flex items-center gap-2 rounded-2xl bg-white p-3 shadow-card">
+            <div className="flex items-center gap-2 rounded-2xl bg-surface p-3 shadow-card">
               <ShieldCheck className="h-5 w-5 text-success" />
               <span className="text-[11.5px] font-bold text-ink-soft">الدفع عند الاستلام</span>
             </div>
@@ -124,19 +124,19 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
       </div>
 
       {/* Sticky footer: qty + add */}
-      <div className="shrink-0 border-t border-black/5 bg-white p-3">
+      <div className="shrink-0 border-t border-line/5 bg-surface p-3">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1 rounded-2xl bg-surface-muted p-1">
             <button
               onClick={() => setQty((q) => Math.max(1, q - 1))}
-              className="tap flex h-9 w-9 items-center justify-center rounded-xl bg-white text-ink shadow-sm"
+              className="tap flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-ink shadow-sm"
             >
               <Minus className="h-4 w-4" />
             </button>
             <span className="w-7 text-center text-[15px] font-extrabold text-ink">{qty}</span>
             <button
               onClick={() => setQty((q) => q + 1)}
-              className="tap flex h-9 w-9 items-center justify-center rounded-xl bg-white text-ink shadow-sm"
+              className="tap flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-ink shadow-sm"
             >
               <Plus className="h-4 w-4" />
             </button>

@@ -42,14 +42,14 @@ export default function ChatScreen() {
 
       <div className="scroll-area flex-1">
         <div className="flex flex-col gap-2.5 p-4">
-          <p className="mx-auto rounded-full bg-black/5 px-3 py-1 text-[11px] font-semibold text-ink-faint">اليوم</p>
+          <p className="mx-auto rounded-full bg-line/5 px-3 py-1 text-[11px] font-semibold text-ink-faint">اليوم</p>
           {messages.map((m) => {
             const me = m.from === "me";
             return (
               <div key={m.id} className={`flex ${me ? "justify-end" : "justify-start"}`}>
                 <div
                   className={`max-w-[78%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
-                    me ? "rounded-bl-md bg-brand text-white" : "rounded-br-md bg-white text-ink"
+                    me ? "rounded-bl-md bg-brand-500 text-white" : "rounded-br-md bg-surface text-ink"
                   }`}
                 >
                   <p className="text-[13.5px] font-medium leading-relaxed">{m.text}</p>
@@ -65,7 +65,7 @@ export default function ChatScreen() {
       </div>
 
       {/* Composer */}
-      <div className="shrink-0 border-t border-black/5 bg-white p-2.5">
+      <div className="shrink-0 border-t border-line/5 bg-surface p-2.5">
         <div className="flex items-center gap-2">
           <input
             value={text}
@@ -77,7 +77,7 @@ export default function ChatScreen() {
           <button
             onClick={send}
             disabled={!text.trim()}
-            className="tap flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white disabled:opacity-40"
+            className="tap flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white disabled:opacity-40"
             aria-label="إرسال"
           >
             <Send className="h-5 w-5 -scale-x-100" />

@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import StatusBar from "@/components/StatusBar";
 import AppShell from "@/components/AppShell";
+import { THEME_BOOTSTRAP } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: "دار الأعرجي — منصة التعلّم",
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#BA2027",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#BA2027" },
+    { media: "(prefers-color-scheme: dark)", color: "#121316" },
+  ],
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -17,7 +21,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" data-theme="system" suppressHydrationWarning>
+      <head>
+        {/* Sets data-theme before first paint so dark users get no white flash. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
+      </head>
       <body className="font-sans">
         <div className="stage">
           <div className="phone shadow-frame">

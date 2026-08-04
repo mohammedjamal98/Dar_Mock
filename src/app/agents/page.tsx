@@ -70,7 +70,7 @@ export default function AgentsScreen() {
     <div className="flex h-full flex-col bg-surface-muted">
       <Header title="وكلاء الأعرجي" subtitle="اعثر على أقرب وكيل إليك" />
 
-      <div className="shrink-0 border-b border-black/5 bg-white px-4 pb-3 pt-3">
+      <div className="shrink-0 border-b border-line/5 bg-surface px-4 pb-3 pt-3">
         <div className="flex items-center gap-2 rounded-2xl bg-surface-muted px-4 py-2.5">
           <Search className="h-[18px] w-[18px] text-ink-faint" />
           <input
@@ -85,7 +85,7 @@ export default function AgentsScreen() {
           onClick={loc ? () => setLoc(null) : findNearest}
           disabled={locating}
           className={`tap mt-2.5 flex w-full items-center justify-center gap-2 rounded-2xl py-2.5 text-[13px] font-extrabold transition disabled:opacity-60 ${
-            loc ? "bg-surface-muted text-ink" : "bg-brand text-white"
+            loc ? "bg-surface-muted text-ink" : "bg-brand-500 text-white"
           }`}
         >
           {locating ? (

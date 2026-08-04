@@ -35,7 +35,7 @@ export default function Onboarding() {
   const otpFilled = otp.every((d) => d !== "");
 
   return (
-    <div className="flex h-full flex-col bg-white">
+    <div className="flex h-full flex-col bg-surface">
       {/* Brand hero */}
       <div className="relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-gradient-to-b from-brand-500 to-brand-700 px-6 pb-10 pt-14 text-white">
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
@@ -143,7 +143,7 @@ export default function Onboarding() {
                 >
                   <span
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                      stage === s ? "border-brand bg-brand text-white" : "border-black/20"
+                      stage === s ? "border-brand bg-brand-500 text-white" : "border-line/20"
                     }`}
                   >
                     {stage === s && <Check className="h-3 w-3" strokeWidth={3} />}

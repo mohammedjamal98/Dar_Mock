@@ -30,7 +30,7 @@ function SubscribeInner() {
 
   if (done) {
     return (
-      <div className="flex h-full flex-col bg-white">
+      <div className="flex h-full flex-col bg-surface">
         <Header title="تم الاشتراك" />
         <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
           <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-success-50 text-success">
@@ -70,14 +70,14 @@ function SubscribeInner() {
                   <button
                     key={p.id}
                     onClick={() => setPlanId(p.id)}
-                    className={`tap w-full rounded-xl2 border-2 bg-white p-4 text-right transition ${
+                    className={`tap w-full rounded-xl2 border-2 bg-surface p-4 text-right transition ${
                       active ? "border-brand shadow-card" : "border-transparent"
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span
                         className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
-                          active ? "border-brand bg-brand text-white" : "border-black/20"
+                          active ? "border-brand bg-brand-500 text-white" : "border-line/20"
                         }`}
                       >
                         {active && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -113,7 +113,7 @@ function SubscribeInner() {
                   <button
                     key={m.id}
                     onClick={() => setMethod(m.id)}
-                    className={`tap flex items-center gap-2 rounded-2xl border-2 bg-white p-3 text-right ${
+                    className={`tap flex items-center gap-2 rounded-2xl border-2 bg-surface p-3 text-right ${
                       active ? "border-brand" : "border-transparent"
                     }`}
                   >
@@ -132,7 +132,7 @@ function SubscribeInner() {
       </div>
 
       {/* Footer */}
-      <div className="shrink-0 border-t border-black/5 bg-white p-3">
+      <div className="shrink-0 border-t border-line/5 bg-surface p-3">
         <div className="mb-2 flex items-center justify-between px-1">
           <span className="text-[13px] font-bold text-ink-soft">المبلغ الإجمالي</span>
           <span className="text-[18px] font-extrabold text-brand">{formatIQD(price)}</span>

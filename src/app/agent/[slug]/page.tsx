@@ -58,7 +58,7 @@ export default function AgentDetail({ params }: { params: { slug: string } }) {
 
         <div className="space-y-4 p-4">
           {/* Contact */}
-          <section className="overflow-hidden rounded-xl2 bg-white shadow-card">
+          <section className="overflow-hidden rounded-xl2 bg-surface shadow-card">
             <h2 className="px-4 pt-3.5 text-[15px] font-extrabold text-ink">التواصل</h2>
             <div className="p-3 pt-2.5">
               <a href={`tel:${agent.phone}`} className="tap flex items-center gap-3 rounded-2xl bg-brand-50 p-3">
@@ -95,7 +95,7 @@ export default function AgentDetail({ params }: { params: { slug: string } }) {
 
           {/* Address & hours */}
           {(agent.addressLine || agent.landmark || agent.workingHours) && (
-            <section className="rounded-xl2 bg-white p-4 shadow-card">
+            <section className="rounded-xl2 bg-surface p-4 shadow-card">
               {(agent.addressLine || agent.landmark) && (
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-ink-faint" />
@@ -107,7 +107,7 @@ export default function AgentDetail({ params }: { params: { slug: string } }) {
               )}
 
               {agent.workingHours && (
-                <div className={`flex items-start gap-3 ${agent.addressLine || agent.landmark ? "mt-3 border-t border-black/5 pt-3" : ""}`}>
+                <div className={`flex items-start gap-3 ${agent.addressLine || agent.landmark ? "mt-3 border-t border-line/5 pt-3" : ""}`}>
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-ink-faint" />
                   <div>
                     <p className="text-[11.5px] font-semibold text-ink-faint">ساعات العمل</p>
@@ -119,7 +119,7 @@ export default function AgentDetail({ params }: { params: { slug: string } }) {
           )}
 
           {/* Location */}
-          <section className="overflow-hidden rounded-xl2 bg-white shadow-card">
+          <section className="overflow-hidden rounded-xl2 bg-surface shadow-card">
             <div className="flex items-center justify-between px-4 pb-2 pt-3.5">
               <h2 className="text-[15px] font-extrabold text-ink">الموقع</h2>
               {maps && (
@@ -147,7 +147,7 @@ export default function AgentDetail({ params }: { params: { slug: string } }) {
                     }}
                   />
                   <div className="relative flex flex-col items-center gap-1">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white shadow-card">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-500 text-white shadow-card">
                       <MapPin className="h-6 w-6" />
                     </span>
                     <span dir="ltr" className="font-mono text-[10.5px] font-semibold text-ink-soft">
@@ -168,10 +168,10 @@ export default function AgentDetail({ params }: { params: { slug: string } }) {
       </div>
 
       {/* Footer */}
-      <div className="shrink-0 border-t border-black/5 bg-white p-3">
+      <div className="shrink-0 border-t border-line/5 bg-surface p-3">
         <a
           href={`tel:${agent.phone}`}
-          className="tap inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-5 py-3.5 text-[14.5px] font-extrabold text-white shadow-card"
+          className="tap inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-500 px-5 py-3.5 text-[14.5px] font-extrabold text-white shadow-card"
         >
           <Phone className="h-5 w-5" /> اتصل بالوكيل
         </a>

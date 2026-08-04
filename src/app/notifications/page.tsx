@@ -55,7 +55,7 @@ export default function NotificationsScreen() {
               <div
                 key={n.id}
                 onClick={() => setItems((prev) => prev.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))}
-                className={`tap flex gap-3 rounded-xl2 p-3.5 ${n.unread ? "bg-white shadow-card" : "bg-white/60"}`}
+                className={`tap flex gap-3 rounded-xl2 p-3.5 ${n.unread ? "bg-surface shadow-card" : "bg-surface/60"}`}
               >
                 <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${meta.ring}`}>
                   {meta.icon}
@@ -63,7 +63,7 @@ export default function NotificationsScreen() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <p className="flex-1 truncate text-[13.5px] font-extrabold text-ink">{n.title}</p>
-                    {n.unread && <span className="h-2 w-2 shrink-0 rounded-full bg-brand" />}
+                    {n.unread && <span className="h-2 w-2 shrink-0 rounded-full bg-brand-500" />}
                   </div>
                   <p className="mt-0.5 text-[12.5px] font-medium leading-relaxed text-ink-soft">{n.body}</p>
                   <p className="mt-1 text-[11px] font-semibold text-ink-faint">{n.timeLabel}</p>

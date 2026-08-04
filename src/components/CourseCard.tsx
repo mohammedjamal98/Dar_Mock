@@ -62,7 +62,7 @@ export function CourseProgressCard({ course }: { course: Course }) {
   const { progressOf } = useSession();
   const pct = progressOf(course);
   return (
-    <Link href={`/course/${course.id}`} className="tap block overflow-hidden rounded-xl2 bg-white shadow-card">
+    <Link href={`/course/${course.id}`} className="tap block overflow-hidden rounded-xl2 bg-surface shadow-card">
       <div className="flex gap-3 p-3">
         <CourseCover course={course} className="h-16 w-16 shrink-0 rounded-2xl" />
         <div className="min-w-0 flex-1">
@@ -84,7 +84,7 @@ export function CourseCard({ course, wide = false }: { course: Course; wide?: bo
   return (
     <Link
       href={`/course/${course.id}`}
-      className={`tap block overflow-hidden rounded-xl2 bg-white shadow-card ${wide ? "w-full" : "w-[172px] shrink-0"}`}
+      className={`tap block overflow-hidden rounded-xl2 bg-surface shadow-card ${wide ? "w-full" : "w-[172px] shrink-0"}`}
     >
       <CourseCover course={course} className="h-24 w-full" />
       <div className="p-3">
@@ -97,7 +97,7 @@ export function CourseCard({ course, wide = false }: { course: Course; wide?: bo
             {course.students.toLocaleString("en-US")}
           </span>
         </div>
-        <div className="mt-2 border-t border-black/5 pt-2">
+        <div className="mt-2 border-t border-line/5 pt-2">
           <AccessLine course={course} />
         </div>
       </div>

@@ -89,7 +89,7 @@ export function ProductCard({ product, wide = false }: { product: Product; wide?
   return (
     <Link
       href={`/product/${product.id}`}
-      className={`tap block overflow-hidden rounded-xl2 bg-white shadow-card ${wide ? "w-full" : "w-[160px] shrink-0"}`}
+      className={`tap block overflow-hidden rounded-xl2 bg-surface shadow-card ${wide ? "w-full" : "w-[160px] shrink-0"}`}
     >
       {/* Booklet mock-ups are square artwork; the plain gradient tile stays short. */}
       <ProductCover product={product} className={product.image ? "aspect-square w-full" : "h-28 w-full"} />
@@ -112,7 +112,7 @@ export function ProductCard({ product, wide = false }: { product: Product; wide?
           <button
             onClick={onAdd}
             aria-label="أضف للسلة"
-            className={`tap flex h-8 w-8 items-center justify-center rounded-xl text-white ${added ? "bg-success" : "bg-brand"}`}
+            className={`tap flex h-8 w-8 items-center justify-center rounded-xl text-white ${added ? "bg-success-fill" : "bg-brand-500"}`}
           >
             {added ? <Check className="h-4 w-4" strokeWidth={3} /> : <Plus className="h-4 w-4" strokeWidth={3} />}
           </button>

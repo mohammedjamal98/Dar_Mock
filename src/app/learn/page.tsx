@@ -40,7 +40,7 @@ export default function LearnScreen() {
         {cont && (
           <Link
             href={`/lesson/${cont.lesson.id}`}
-            className="tap flex items-center gap-3 overflow-hidden rounded-xl2 bg-ink p-3 text-white shadow-card"
+            className="tap flex items-center gap-3 overflow-hidden rounded-xl2 bg-surface-raised p-3 text-white shadow-card"
           >
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10">
               <PlayCircle className="h-8 w-8" />
@@ -55,30 +55,30 @@ export default function LearnScreen() {
 
         {/* Quick actions */}
         <div className="grid grid-cols-3 gap-3">
-          <Link href="/courses" className="tap flex flex-col items-center gap-2 rounded-xl2 bg-white p-3.5 shadow-card">
+          <Link href="/courses" className="tap flex flex-col items-center gap-2 rounded-xl2 bg-surface p-3.5 shadow-card">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand">
               <LibraryBig className="h-6 w-6" />
             </span>
             <span className="text-[12px] font-bold text-ink">الكورسات</span>
           </Link>
-          <Link href="/assessments" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-white p-3.5 shadow-card">
+          <Link href="/assessments" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-surface p-3.5 shadow-card">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-50 text-gold">
               <ClipboardList className="h-6 w-6" />
             </span>
             <span className="text-[12px] font-bold text-ink">الواجبات</span>
             {openAssessments > 0 && (
-              <span className="absolute right-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-extrabold text-white">
+              <span className="absolute right-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-extrabold text-white">
                 {openAssessments}
               </span>
             )}
           </Link>
-          <Link href="/schedule" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-white p-3.5 shadow-card">
+          <Link href="/schedule" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-surface p-3.5 shadow-card">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand">
               <CalendarDays className="h-6 w-6" />
             </span>
             <span className="text-[12px] font-bold text-ink">الجدول</span>
             {todaySessions > 0 && (
-              <span className="absolute right-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-extrabold text-white">
+              <span className="absolute right-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-extrabold text-white">
                 {todaySessions}
               </span>
             )}
@@ -95,7 +95,7 @@ export default function LearnScreen() {
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center rounded-xl2 border border-dashed border-black/10 bg-white/60 px-6 py-7 text-center">
+            <div className="flex flex-col items-center rounded-xl2 border border-dashed border-line/10 bg-surface/60 px-6 py-7 text-center">
               <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-surface-sunken text-ink-faint">
                 <BookOpen className="h-7 w-7" />
               </span>

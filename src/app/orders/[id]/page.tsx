@@ -33,7 +33,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
       <div className="scroll-area flex-1">
         <div className="space-y-5 p-4">
           {/* Tracking timeline */}
-          <div className="rounded-xl2 bg-white p-4 shadow-card">
+          <div className="rounded-xl2 bg-surface p-4 shadow-card">
             <h2 className="mb-4 text-[14px] font-extrabold text-ink">حالة الطلب</h2>
             <div className="space-y-0">
               {steps.map((s, i) => {
@@ -43,10 +43,10 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
                 return (
                   <div key={s.key} className="flex gap-3">
                     <div className="flex flex-col items-center">
-                      <div className={`flex h-9 w-9 items-center justify-center rounded-full ${done ? "bg-brand text-white" : "bg-surface-sunken text-ink-faint"}`}>
+                      <div className={`flex h-9 w-9 items-center justify-center rounded-full ${done ? "bg-brand-500 text-white" : "bg-surface-sunken text-ink-faint"}`}>
                         <IconCmp className="h-5 w-5" />
                       </div>
-                      {!isLast && <div className={`w-0.5 flex-1 ${i < current ? "bg-brand" : "bg-surface-sunken"}`} style={{ minHeight: 26 }} />}
+                      {!isLast && <div className={`w-0.5 flex-1 ${i < current ? "bg-brand-500" : "bg-surface-sunken"}`} style={{ minHeight: 26 }} />}
                     </div>
                     <div className={`pb-5 pt-1.5 ${done ? "" : "opacity-50"}`}>
                       <p className={`text-[13.5px] font-extrabold ${done ? "text-ink" : "text-ink-faint"}`}>{s.label}</p>
@@ -60,7 +60,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
 
           {/* Address */}
           {address && (
-            <div className="rounded-xl2 bg-white p-4 shadow-card">
+            <div className="rounded-xl2 bg-surface p-4 shadow-card">
               <h2 className="mb-2 flex items-center gap-2 text-[14px] font-extrabold text-ink">
                 <MapPin className="h-5 w-5 text-brand" /> عنوان التوصيل
               </h2>
@@ -71,7 +71,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
           )}
 
           {/* Items */}
-          <div className="rounded-xl2 bg-white p-4 shadow-card">
+          <div className="rounded-xl2 bg-surface p-4 shadow-card">
             <h2 className="mb-3 text-[14px] font-extrabold text-ink">المنتجات</h2>
             <div className="space-y-3">
               {order.lines.map((l) => {
@@ -89,7 +89,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
                 );
               })}
             </div>
-            <div className="mt-4 space-y-1.5 border-t border-black/5 pt-3">
+            <div className="mt-4 space-y-1.5 border-t border-line/5 pt-3">
               <div className="flex justify-between text-[13px]">
                 <span className="font-semibold text-ink-soft">المجموع الفرعي</span>
                 <span className="font-bold text-ink">{formatIQD(subtotal)}</span>
@@ -98,7 +98,7 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
                 <span className="font-semibold text-ink-soft">التوصيل</span>
                 <span className="font-bold text-ink">{formatIQD(deliveryFee)}</span>
               </div>
-              <div className="flex justify-between border-t border-black/5 pt-2">
+              <div className="flex justify-between border-t border-line/5 pt-2">
                 <span className="text-[14.5px] font-extrabold text-ink">الإجمالي</span>
                 <span className="text-[16px] font-extrabold text-brand">{formatIQD(order.total)}</span>
               </div>

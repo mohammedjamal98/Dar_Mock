@@ -51,7 +51,7 @@ export default function OrdersScreen() {
               const first = getProduct(o.lines[0].productId);
               const count = o.lines.reduce((s, l) => s + l.qty, 0);
               return (
-                <Link key={o.id} href={`/orders/${o.id}`} className="tap block rounded-xl2 bg-white p-4 shadow-card">
+                <Link key={o.id} href={`/orders/${o.id}`} className="tap block rounded-xl2 bg-surface p-4 shadow-card">
                   <div className="flex items-center justify-between">
                     <span className="text-[13px] font-extrabold text-ink">طلب #{o.id}</span>
                     {statusBadge(o)}

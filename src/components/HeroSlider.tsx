@@ -101,7 +101,7 @@ export default function HeroSlider() {
             key={b.id}
             onClick={() => setIndex(i)}
             aria-label={b.title}
-            className={`h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-brand" : "w-1.5 bg-black/15"}`}
+            className={`h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-brand-500" : "w-1.5 bg-line/15"}`}
           />
         ))}
       </div>

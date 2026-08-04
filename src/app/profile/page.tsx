@@ -24,6 +24,7 @@ import {
 import { useSession, modeLabels, type AppMode } from "@/lib/session";
 import { useEntitlement } from "@/lib/entitlement";
 import { Avatar, Button } from "@/components/ui";
+import { ThemeSwitcher } from "@/components/ThemeToggle";
 
 function Row({ href, icon, label, danger = false }: { href: string; icon: React.ReactNode; label: string; danger?: boolean }) {
   return (
@@ -47,7 +48,7 @@ const modeHints: Record<AppMode, string> = {
 function ModeSwitcher() {
   const { mode, setMode } = useSession();
   return (
-    <div className="overflow-hidden rounded-xl2 bg-white shadow-card">
+    <div className="overflow-hidden rounded-xl2 bg-surface shadow-card">
       <div className="flex items-center gap-2 px-4 pb-1 pt-3.5">
         <MonitorSmartphone className="h-4 w-4 text-brand" />
         <p className="flex-1 text-[13px] font-extrabold text-ink">حالة العرض</p>
@@ -63,7 +64,7 @@ function ModeSwitcher() {
           >
             <span
               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                mode === m ? "border-brand bg-brand text-white" : "border-black/20"
+                mode === m ? "border-brand bg-brand-500 text-white" : "border-line/20"
               }`}
             >
               {mode === m && <Check className="h-3 w-3" strokeWidth={3} />}
@@ -139,7 +140,7 @@ export default function ProfileScreen() {
       {/* Stats */}
       {!isGuest && (
         <div className="-mt-5 px-4">
-          <div className="grid grid-cols-3 gap-2.5 rounded-xl2 bg-white p-3 shadow-card">
+          <div className="grid grid-cols-3 gap-2.5 rounded-xl2 bg-surface p-3 shadow-card">
             {[
               { icon: <Flame className="h-5 w-5 text-gold" />, n: streakDays, l: "أيام متتالية" },
               { icon: <BookOpen className="h-5 w-5 text-brand" />, n: myCourses.length, l: "كورسات" },
@@ -158,36 +159,38 @@ export default function ProfileScreen() {
       {/* Menu */}
       <div className={`space-y-3 px-4 ${isGuest ? "mt-4" : "mt-4"}`}>
         {!isGuest && (
-          <div className="overflow-hidden rounded-xl2 bg-white shadow-card">
+          <div className="overflow-hidden rounded-xl2 bg-surface shadow-card">
             <Row href="/orders" icon={<Package className="h-5 w-5" />} label="طلباتي" />
-            <div className="mx-4 border-t border-black/5" />
+            <div className="mx-4 border-t border-line/5" />
             <Row href="/learn" icon={<BookOpen className="h-5 w-5" />} label="كورساتي وتعلّمي" />
-            <div className="mx-4 border-t border-black/5" />
+            <div className="mx-4 border-t border-line/5" />
             <Row href="/subscribe" icon={<CreditCard className="h-5 w-5" />} label="اشتراكاتي والفواتير" />
-            <div className="mx-4 border-t border-black/5" />
+            <div className="mx-4 border-t border-line/5" />
             <Row href="/profile" icon={<GraduationCap className="h-5 w-5" />} label="المرحلة الدراسية" />
           </div>
         )}
 
-        <div className="overflow-hidden rounded-xl2 bg-white shadow-card">
+        <div className="overflow-hidden rounded-xl2 bg-surface shadow-card">
           {!isGuest && (
             <>
               <Row href="/notifications" icon={<Bell className="h-5 w-5" />} label="الإشعارات" />
-              <div className="mx-4 border-t border-black/5" />
+              <div className="mx-4 border-t border-line/5" />
             </>
           )}
           <Row href="/profile" icon={<Globe className="h-5 w-5" />} label="اللغة — العربية" />
-          <div className="mx-4 border-t border-black/5" />
+          <div className="mx-4 border-t border-line/5" />
           <Row href="/agents" icon={<Store className="h-5 w-5" />} label="وكلاء الأعرجي" />
-          <div className="mx-4 border-t border-black/5" />
+          <div className="mx-4 border-t border-line/5" />
           <Row href="/chat" icon={<MessageCircle className="h-5 w-5" />} label="الدعم الفني" />
-          <div className="mx-4 border-t border-black/5" />
+          <div className="mx-4 border-t border-line/5" />
           <Row href="/profile" icon={<Info className="h-5 w-5" />} label="عن التطبيق" />
         </div>
 
+        <ThemeSwitcher />
+
         <ModeSwitcher />
 
-        <div className="overflow-hidden rounded-xl2 bg-white shadow-card">
+        <div className="overflow-hidden rounded-xl2 bg-surface shadow-card">
           {isGuest ? (
             <Row href="/onboarding" icon={<LogIn className="h-5 w-5" />} label="تسجيل الدخول" />
           ) : (

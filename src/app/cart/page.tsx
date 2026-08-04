@@ -55,7 +55,7 @@ export default function CartScreen() {
             const p = getProduct(l.productId);
             if (!p) return null;
             return (
-              <div key={l.productId} className="flex gap-3 rounded-xl2 bg-white p-3 shadow-card">
+              <div key={l.productId} className="flex gap-3 rounded-xl2 bg-surface p-3 shadow-card">
                 <Link href={`/product/${p.id}`} className="tap shrink-0">
                   <ProductThumb product={p} className="h-20 w-20" iconClassName="h-8 w-8" />
                 </Link>
@@ -66,14 +66,14 @@ export default function CartScreen() {
                     <div className="flex items-center gap-1 rounded-xl bg-surface-muted p-0.5">
                       <button
                         onClick={() => setQty(l.productId, l.qty - 1)}
-                        className="tap flex h-7 w-7 items-center justify-center rounded-lg bg-white text-ink shadow-sm"
+                        className="tap flex h-7 w-7 items-center justify-center rounded-lg bg-surface text-ink shadow-sm"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
                       <span className="w-6 text-center text-[13px] font-extrabold text-ink">{l.qty}</span>
                       <button
                         onClick={() => setQty(l.productId, l.qty + 1)}
-                        className="tap flex h-7 w-7 items-center justify-center rounded-lg bg-white text-ink shadow-sm"
+                        className="tap flex h-7 w-7 items-center justify-center rounded-lg bg-surface text-ink shadow-sm"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
@@ -88,7 +88,7 @@ export default function CartScreen() {
           })}
 
           {/* Coupon */}
-          <div className="rounded-xl2 bg-white p-3 shadow-card">
+          <div className="rounded-xl2 bg-surface p-3 shadow-card">
             <div className="flex items-center gap-2">
               <Ticket className="h-5 w-5 text-brand" />
               <input
@@ -111,12 +111,12 @@ export default function CartScreen() {
       </div>
 
       {/* Summary + checkout */}
-      <div className="shrink-0 border-t border-black/5 bg-white p-4">
+      <div className="shrink-0 border-t border-line/5 bg-surface p-4">
         <div className="mb-2 space-y-1.5">
           <Row label="المجموع الفرعي" value={formatIQD(subtotal)} />
           {percentOff > 0 && <Row label="الخصم" value={`− ${formatIQD(percentOff)}`} accent="green" />}
           <Row label="التوصيل" value={delivery === 0 ? "مجاني" : formatIQD(delivery)} accent={delivery === 0 ? "green" : undefined} />
-          <div className="flex items-center justify-between border-t border-black/5 pt-2">
+          <div className="flex items-center justify-between border-t border-line/5 pt-2">
             <span className="text-[15px] font-extrabold text-ink">الإجمالي</span>
             <span className="text-[18px] font-extrabold text-brand">{formatIQD(total)}</span>
           </div>

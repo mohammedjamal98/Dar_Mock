@@ -18,7 +18,7 @@ export default function BottomNav() {
   const { count } = useCart();
 
   return (
-    <nav className="shrink-0 border-t border-black/5 bg-white/95 pb-3 pt-2 shadow-nav backdrop-blur">
+    <nav className="shrink-0 border-t border-line/5 bg-surface/95 pb-3 pt-2 shadow-nav backdrop-blur">
       <ul className="flex items-stretch justify-around px-1">
         {items.map((it) => {
           const active = pathname === it.href;
@@ -32,7 +32,7 @@ export default function BottomNav() {
                     strokeWidth={active ? 2.6 : 2}
                   />
                   {it.badge && count > 0 && (
-                    <span className="absolute -right-2 -top-1.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-brand px-1 text-[9px] font-extrabold text-white">
+                    <span className="absolute -right-2 -top-1.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-brand-500 px-1 text-[9px] font-extrabold text-white">
                       {count}
                     </span>
                   )}

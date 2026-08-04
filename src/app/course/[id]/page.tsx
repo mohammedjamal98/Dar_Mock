@@ -44,11 +44,11 @@ function LessonRow({ lesson, unlocked }: { lesson: Lesson; unlocked: boolean }) 
     </div>
   );
   return unlocked ? (
-    <Link href={`/lesson/${lesson.id}`} className="tap block border-b border-black/5 last:border-0">
+    <Link href={`/lesson/${lesson.id}`} className="tap block border-b border-line/5 last:border-0">
       {inner}
     </Link>
   ) : (
-    <div className="border-b border-black/5 last:border-0">{inner}</div>
+    <div className="border-b border-line/5 last:border-0">{inner}</div>
   );
 }
 
@@ -110,7 +110,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
           {course.access === "coupon" && !entitled && isGuest && (
             <div className="rounded-xl2 border-2 border-gold/40 bg-gold-50 p-4">
               <div className="mb-3 flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-fill text-white">
                   <KeyRound className="h-5 w-5" />
                 </div>
                 <div>
@@ -128,7 +128,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
           {course.access === "coupon" && !entitled && !isGuest && (
             <div className="rounded-xl2 border-2 border-gold/40 bg-gold-50 p-4">
               <div className="mb-2 flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-fill text-white">
                   <KeyRound className="h-5 w-5" />
                 </div>
                 <div>
@@ -145,14 +145,14 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
                   }}
                   onKeyDown={(e) => e.key === "Enter" && tryUnlock()}
                   placeholder="أدخل الكود"
-                  className={`h-11 flex-1 rounded-2xl border-2 bg-white px-4 text-[14px] font-bold tracking-wide text-ink outline-none ${
+                  className={`h-11 flex-1 rounded-2xl border-2 bg-surface px-4 text-[14px] font-bold tracking-wide text-ink outline-none ${
                     error ? "border-brand" : "border-gold/25 focus:border-gold"
                   }`}
                 />
                 <button
                   onClick={tryUnlock}
                   disabled={!code.trim()}
-                  className="tap flex h-11 items-center rounded-2xl bg-brand px-5 text-[14px] font-extrabold text-white disabled:opacity-40"
+                  className="tap flex h-11 items-center rounded-2xl bg-brand-500 px-5 text-[14px] font-extrabold text-white disabled:opacity-40"
                 >
                   تفعيل
                 </button>
@@ -169,7 +169,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
           {/* Teacher */}
           <Link
             href={teacher ? `/teacher/${teacher.slug}` : "#"}
-            className="tap flex items-center gap-3 rounded-xl2 bg-white p-3 shadow-card"
+            className="tap flex items-center gap-3 rounded-xl2 bg-surface p-3 shadow-card"
           >
             <Avatar
               initial={teacher?.initial ?? "؟"}
@@ -185,7 +185,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
 
           {/* Progress */}
           {entitled && (
-            <div className="rounded-xl2 bg-white p-4 shadow-card">
+            <div className="rounded-xl2 bg-surface p-4 shadow-card">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[13px] font-bold text-ink">تقدّمك</span>
                 <span className="text-[13px] font-extrabold text-brand">{pct}%</span>
@@ -212,7 +212,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
               {course.modules.map((m, idx) => {
                 const isOpen = open === m.id;
                 return (
-                  <div key={m.id} className="overflow-hidden rounded-xl2 bg-white shadow-card">
+                  <div key={m.id} className="overflow-hidden rounded-xl2 bg-surface shadow-card">
                     <button onClick={() => setOpen(isOpen ? null : m.id)} className="tap flex w-full items-center gap-3 p-3.5 text-right">
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-50 text-[12px] font-extrabold text-brand">
                         {idx + 1}
@@ -237,7 +237,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
 
       {/* Sticky CTA — shown once the course is unlocked */}
       {entitled && (
-        <div className="shrink-0 border-t border-black/5 bg-white p-3">
+        <div className="shrink-0 border-t border-line/5 bg-surface p-3">
           <Button href={`/lesson/${firstLesson.id}`} variant="primary" full>
             <Play className="h-5 w-5" /> {course.access === "free" && pct === 0 ? "ابدأ التعلّم مجاناً" : "أكمل التعلّم"}
           </Button>

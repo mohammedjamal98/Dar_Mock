@@ -38,10 +38,10 @@ export default function SessionSheet({
 
   return (
     <div className="absolute inset-0 z-40 flex flex-col justify-end">
-      <button aria-label="إغلاق" onClick={onClose} className="fade-in absolute inset-0 bg-ink/40" />
+      <button aria-label="إغلاق" onClick={onClose} className="fade-in absolute inset-0 bg-black/50" />
 
-      <div className="sheet-in relative max-h-full overflow-y-auto rounded-t-[28px] bg-white p-4 pb-5 no-scrollbar">
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-black/10" />
+      <div className="sheet-in relative max-h-full overflow-y-auto rounded-t-[28px] bg-surface p-4 pb-5 no-scrollbar">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line/10" />
 
         <div className="mb-4 flex items-center gap-2">
           <h2 className="flex-1 text-[16px] font-extrabold text-ink">جلسة مذاكرة جديدة</h2>
