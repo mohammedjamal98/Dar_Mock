@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Star, Minus, Plus, Check, Truck, ShieldCheck, Package, ShoppingCart } from "lucide-react";
+import { Star, Minus, Plus, Check, Truck, ShieldCheck, Package, ShoppingCart, ChevronLeft } from "lucide-react";
 import { getProduct, getCategory, getTeacher, discountPct, formatIQD, products } from "@/lib/mock";
 import { useCart } from "@/lib/cart";
 import Header from "@/components/Header";
@@ -36,8 +36,17 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
       <div className="scroll-area flex-1">
         {/* Hero */}
-        <div className={`relative flex h-52 items-center justify-center bg-gradient-to-br ${product.gradient}`}>
-          {cat && <Icon name={cat.icon} className="h-24 w-24 text-white/30" strokeWidth={1.3} />}
+        <div
+          className={`relative flex items-center justify-center ${
+            product.image ? "aspect-square bg-white" : "h-52 bg-gradient-to-br " + product.gradient
+          }`}
+        >
+          {product.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
+          ) : (
+            cat && <Icon name={cat.icon} className="h-24 w-24 text-white/30" strokeWidth={1.3} />
+          )}
           {off > 0 && (
             <span className="absolute right-4 top-4 rounded-full bg-white px-2.5 py-1 text-[12px] font-extrabold text-brand shadow">
               خصم {off}%
@@ -71,12 +80,16 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
           {/* Teacher (for booklets) */}
           {teacher && (
-            <Link href="#" className="flex items-center gap-3 rounded-xl2 bg-white p-3 shadow-card">
-              <Avatar initial={teacher.initial} className="h-10 w-10 text-[15px]" />
+            <Link
+              href={`/teacher/${teacher.slug}`}
+              className="tap flex items-center gap-3 rounded-xl2 bg-white p-3 shadow-card"
+            >
+              <Avatar initial={teacher.initial} src={teacher.image} alt={teacher.name} className="h-11 w-11 text-[15px]" />
               <div className="flex-1">
                 <p className="text-[13px] font-extrabold text-ink">{teacher.name}</p>
-                <p className="text-[11.5px] font-medium text-ink-soft">مؤلف الملزمة</p>
+                <p className="text-[11.5px] font-medium text-ink-soft">{teacher.title} · مؤلف الملزمة</p>
               </div>
+              <ChevronLeft className="h-4 w-4 text-ink-faint" />
             </Link>
           )}
 

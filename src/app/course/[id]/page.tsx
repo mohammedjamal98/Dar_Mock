@@ -167,8 +167,16 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
           )}
 
           {/* Teacher */}
-          <Link href="#" className="flex items-center gap-3 rounded-xl2 bg-white p-3 shadow-card">
-            <Avatar initial={teacher?.initial ?? "؟"} className="h-11 w-11 text-[16px]" />
+          <Link
+            href={teacher ? `/teacher/${teacher.slug}` : "#"}
+            className="tap flex items-center gap-3 rounded-xl2 bg-white p-3 shadow-card"
+          >
+            <Avatar
+              initial={teacher?.initial ?? "؟"}
+              src={teacher?.image}
+              alt={teacher?.name}
+              className="h-11 w-11 text-[16px]"
+            />
             <div className="flex-1">
               <p className="text-[13.5px] font-extrabold text-ink">{teacher?.name}</p>
               <p className="text-[11.5px] font-medium text-ink-soft">مُحاضر {subject?.name}</p>

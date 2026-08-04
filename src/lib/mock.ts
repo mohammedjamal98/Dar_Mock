@@ -9,15 +9,35 @@ export type Id = string;
 export interface Subject {
   id: Id;
   name: string;
-  icon: string; // lucide icon name
+  icon: string; // lucide icon name — fallback when the artwork is missing
+  image: string; // branded subject tile (public/images/subjects)
   gradient: string; // tailwind gradient classes
+}
+
+/** A school year the catalog is organised by (ابتدائي · متوسط · إعدادي). */
+export interface Stage {
+  id: Id;
+  name: string;
+  level: "primary" | "middle" | "prep";
+  image: string; // numbered tile (public/images/stages)
 }
 
 export interface Teacher {
   id: Id;
+  slug: string;
   name: string;
   subjectId: Id;
   initial: string;
+  /** "مدرس مادة الرياضيات" — as printed on the teacher banner. */
+  title: string;
+  bio: string;
+  rating: number;
+  students: number;
+  /** Square portrait; falls back to the initial avatar when absent. */
+  image?: string;
+  /** Wide 16:5 banner used as the profile cover. */
+  cover?: string;
+  featured?: boolean;
 }
 
 export interface Lesson {
@@ -127,21 +147,233 @@ export const user: User = {
 
 // ── Subjects ─────────────────────────────────────────────────────────────────
 export const subjects: Subject[] = [
-  { id: "s-math", name: "الرياضيات", icon: "Sigma", gradient: "from-rose-500 to-brand-dark" },
-  { id: "s-phys", name: "الفيزياء", icon: "Atom", gradient: "from-indigo-500 to-indigo-700" },
-  { id: "s-chem", name: "الكيمياء", icon: "FlaskConical", gradient: "from-emerald-500 to-emerald-700" },
-  { id: "s-bio", name: "الأحياء", icon: "Leaf", gradient: "from-teal-500 to-teal-700" },
-  { id: "s-eng", name: "الإنجليزي", icon: "Languages", gradient: "from-amber-500 to-orange-600" },
-  { id: "s-ara", name: "العربي", icon: "BookText", gradient: "from-fuchsia-500 to-purple-700" },
+  { id: "s-math", name: "الرياضيات", icon: "Sigma", image: "/images/subjects/math.png", gradient: "from-rose-500 to-brand-dark" },
+  { id: "s-phys", name: "الفيزياء", icon: "Atom", image: "/images/subjects/physics.png", gradient: "from-indigo-500 to-indigo-700" },
+  { id: "s-chem", name: "الكيمياء", icon: "FlaskConical", image: "/images/subjects/chemistry.png", gradient: "from-emerald-500 to-emerald-700" },
+  { id: "s-bio", name: "الأحياء", icon: "Leaf", image: "/images/subjects/biology.png", gradient: "from-teal-500 to-teal-700" },
+  { id: "s-eng", name: "الإنجليزي", icon: "Languages", image: "/images/subjects/english.png", gradient: "from-amber-500 to-orange-600" },
+  { id: "s-ara", name: "العربي", icon: "BookText", image: "/images/subjects/arabic.png", gradient: "from-fuchsia-500 to-purple-700" },
+  { id: "s-isl", name: "الإسلامية", icon: "BookOpen", image: "/images/subjects/islamic.png", gradient: "from-emerald-600 to-teal-800" },
+  { id: "s-geo", name: "الجغرافية", icon: "Compass", image: "/images/subjects/geography.png", gradient: "from-sky-500 to-blue-700" },
+  { id: "s-comp", name: "الحاسوب", icon: "Laptop", image: "/images/subjects/computer.png", gradient: "from-slate-600 to-slate-800" },
+];
+
+// ── Educational stages ───────────────────────────────────────────────────────
+export const stages: Stage[] = [
+  { id: "st-p1", name: "الأول الابتدائي", level: "primary", image: "/images/stages/primary-1.png" },
+  { id: "st-p2", name: "الثاني الابتدائي", level: "primary", image: "/images/stages/primary-2.png" },
+  { id: "st-p3", name: "الثالث الابتدائي", level: "primary", image: "/images/stages/primary-3.png" },
+  { id: "st-p4", name: "الرابع الابتدائي", level: "primary", image: "/images/stages/primary-4.png" },
+  { id: "st-p5", name: "الخامس الابتدائي", level: "primary", image: "/images/stages/primary-5.png" },
+  { id: "st-p6", name: "السادس الابتدائي", level: "primary", image: "/images/stages/primary-6.png" },
+  { id: "st-m1", name: "الأول المتوسط", level: "middle", image: "/images/stages/middle-1.png" },
+  { id: "st-m2", name: "الثاني المتوسط", level: "middle", image: "/images/stages/middle-2.png" },
+  { id: "st-m3", name: "الثالث المتوسط", level: "middle", image: "/images/stages/middle-3.png" },
+  { id: "st-4s", name: "الرابع العلمي", level: "prep", image: "/images/stages/prep-4-sci.png" },
+  { id: "st-4l", name: "الرابع الأدبي", level: "prep", image: "/images/stages/prep-4-lit.png" },
+  { id: "st-5s", name: "الخامس العلمي", level: "prep", image: "/images/stages/prep-5-sci.png" },
+  { id: "st-5l", name: "الخامس الأدبي", level: "prep", image: "/images/stages/prep-5-lit.png" },
+  { id: "st-6s", name: "السادس العلمي", level: "prep", image: "/images/stages/prep-6-sci.png" },
+  { id: "st-6l", name: "السادس الأدبي", level: "prep", image: "/images/stages/prep-6-lit.png" },
+];
+
+export const stageLevels: { id: Stage["level"]; label: string }[] = [
+  { id: "primary", label: "الابتدائية" },
+  { id: "middle", label: "المتوسطة" },
+  { id: "prep", label: "الإعدادية" },
 ];
 
 // ── Teachers (catalog only — no login) ───────────────────────────────────────
 export const teachers: Teacher[] = [
-  { id: "t-1", name: "أ. حسين الجبوري", subjectId: "s-math", initial: "ح" },
-  { id: "t-2", name: "أ. سارة القيسي", subjectId: "s-phys", initial: "س" },
-  { id: "t-3", name: "أ. عمر الدليمي", subjectId: "s-chem", initial: "ع" },
-  { id: "t-4", name: "أ. نور الحسن", subjectId: "s-eng", initial: "ن" },
-  { id: "t-5", name: "أ. مريم العزاوي", subjectId: "s-bio", initial: "م" },
+  {
+    id: "t-muammal",
+    slug: "muammal-mahdi",
+    name: "أ. مؤمَّل مهدي",
+    subjectId: "s-math",
+    initial: "م",
+    title: "مدرس مادة الرياضيات",
+    bio: "صاحب سلسلة «الكنز الملكي» في الرياضيات — شرح باللهجة العراقية مع كل الوزاريات وأمثلة الكتاب.",
+    rating: 4.9,
+    students: 12400,
+    image: "/images/teachers/muammal-mahdi.png",
+    cover: "/images/teachers/muammal-mahdi-cover.png",
+    featured: true,
+  },
+  {
+    id: "t-khaled",
+    slug: "khaled-waleed",
+    name: "أ. خالد وليد",
+    subjectId: "s-math",
+    initial: "خ",
+    title: "مدرس مادة الرياضيات",
+    bio: "تبسيط التفاضل والتكامل خطوة بخطوة مع بنك أسئلة وزارية محلولة.",
+    rating: 4.8,
+    students: 9100,
+    image: "/images/teachers/khaled-waleed.png",
+    cover: "/images/teachers/khaled-waleed-cover.png",
+    featured: true,
+  },
+  {
+    id: "t-hussein",
+    slug: "hussein-mohammed",
+    name: "أ. حسين محمد",
+    subjectId: "s-phys",
+    initial: "ح",
+    title: "مدرس مادة الفيزياء",
+    bio: "صاحب ملزمة «كلاميات الفيزياء» للسادس العلمي — الفيزياء بأسلوب يخلّيها تنفهم من أول مرة.",
+    rating: 4.9,
+    students: 10800,
+    image: "/images/teachers/hussein-mohammed.png",
+    cover: "/images/teachers/hussein-mohammed-cover.png",
+    featured: true,
+  },
+  {
+    id: "t-yousif",
+    slug: "yousif-alrubaie",
+    name: "أ. يوسف الربيعي",
+    subjectId: "s-chem",
+    initial: "ي",
+    title: "مدرس مادة الكيمياء",
+    bio: "«أسرار الكيمياء» — الثرمودايناميك والاتزان الكيميائي والأيوني بشرح مركّز.",
+    rating: 4.8,
+    students: 8600,
+    image: "/images/teachers/yousif-alrubaie.png",
+    cover: "/images/teachers/yousif-alrubaie-cover.png",
+    featured: true,
+  },
+  {
+    id: "t-haidar",
+    slug: "haidar-abbas",
+    name: "أ. حيدر عباس",
+    subjectId: "s-chem",
+    initial: "ح",
+    title: "مدرس مادة الكيمياء",
+    bio: "كيمياء السادس العلمي بالكامل مع تجارب مصوّرة وأسئلة نهاية كل فصل.",
+    rating: 4.7,
+    students: 6900,
+    image: "/images/teachers/haidar-abbas.png",
+    cover: "/images/teachers/haidar-abbas-cover.png",
+  },
+  {
+    id: "t-sajjad",
+    slug: "sajjad-albakhati",
+    name: "أ. سجاد البخاتي",
+    subjectId: "s-chem",
+    initial: "س",
+    title: "مدرس مادة الكيمياء",
+    bio: "مراجعات مكثفة قبل الامتحان الوزاري مع ملخصات معادلات جاهزة للحفظ.",
+    rating: 4.7,
+    students: 5400,
+    image: "/images/teachers/sajjad-albakhati.png",
+    cover: "/images/teachers/sajjad-albakhati-cover.png",
+  },
+  {
+    id: "t-qusay",
+    slug: "qusay-almaliki",
+    name: "أ. قصي المالكي",
+    subjectId: "s-chem",
+    initial: "ق",
+    title: "مدرس مادة الكيمياء",
+    bio: "الكيمياء العضوية والمجاميع الفعّالة بطريقة تربط الدرس بالتطبيق.",
+    rating: 4.6,
+    students: 4700,
+    image: "/images/teachers/qusay-almaliki.png",
+    cover: "/images/teachers/qusay-almaliki-cover.png",
+  },
+  {
+    id: "t-maher",
+    slug: "maher-nayef",
+    name: "أ. ماهر نايف",
+    subjectId: "s-bio",
+    initial: "م",
+    title: "مدرس مادة الأحياء",
+    bio: "أكثر من 25 سنة بتدريس الأحياء — مخططات واضحة وتلخيص لكل فصل.",
+    rating: 4.9,
+    students: 11200,
+    image: "/images/teachers/maher-nayef.png",
+    cover: "/images/teachers/maher-nayef-cover.png",
+    featured: true,
+  },
+  {
+    id: "t-aljaf",
+    slug: "ahmed-aljaf",
+    name: "أ. أحمد الجاف",
+    subjectId: "s-bio",
+    initial: "أ",
+    title: "مدرس مادة الأحياء",
+    bio: "أحياء المتوسطة والإعدادية بأسلوب حديث وصور تشريحية عالية الدقة.",
+    rating: 4.8,
+    students: 9800,
+    image: "/images/teachers/ahmed-aljaf.png",
+    cover: "/images/teachers/ahmed-aljaf-cover.png",
+    featured: true,
+  },
+  {
+    id: "t-hassan",
+    slug: "hassan-falah",
+    name: "أ. حسن فلاح",
+    subjectId: "s-bio",
+    initial: "ح",
+    title: "مدرس مادة الأحياء",
+    bio: "الوراثة والانقسام الخلوي بخرائط ذهنية تسهّل الحفظ.",
+    rating: 4.7,
+    students: 5200,
+    image: "/images/teachers/hassan-falah.png",
+    cover: "/images/teachers/hassan-falah-cover.png",
+  },
+  {
+    id: "t-obaidi",
+    slug: "mohammed-alobaidi",
+    name: "أ. محمد العبيدي",
+    subjectId: "s-eng",
+    initial: "م",
+    title: "مدرس اللغة الإنكليزية",
+    bio: "صاحب «المنقذ في اللغة الإنكليزية» — القواعد والترجمة والأدب بوحدة واحدة.",
+    rating: 4.9,
+    students: 14300,
+    image: "/images/teachers/mohammed-alobaidi.png",
+    cover: "/images/teachers/mohammed-alobaidi-cover.png",
+    featured: true,
+  },
+  {
+    id: "t-nadawi",
+    slug: "ahmed-alnadawi",
+    name: "أ. أحمد النداوي",
+    subjectId: "s-eng",
+    initial: "أ",
+    title: "مدرس اللغة الإنكليزية",
+    bio: "«بوصلة التفوق» — إنكليزي من الصفر لحد الوزاري مع تدريبات يومية.",
+    rating: 4.8,
+    students: 7600,
+    image: "/images/teachers/ahmed-alnadawi.png",
+    cover: "/images/teachers/ahmed-alnadawi-cover.png",
+  },
+  {
+    id: "t-aqeel",
+    slug: "aqeel-alzubaidi",
+    name: "أ. عقيل الزُبيدي",
+    subjectId: "s-ara",
+    initial: "ع",
+    title: "مدرس اللغة العربية",
+    bio: "الأستاذ الأقدم — «أستاذنا» بالقواعد و«الإنشاء» الإصدار الذهبي الأشهر بالعراق.",
+    rating: 4.9,
+    students: 13100,
+    image: "/images/teachers/aqeel-alzubaidi.png",
+    cover: "/images/teachers/aqeel-alzubaidi-cover.png",
+    featured: true,
+  },
+  {
+    id: "t-samar",
+    slug: "samar-ali-ahmed",
+    name: "أ. سمر علي أحمد",
+    subjectId: "s-ara",
+    initial: "س",
+    title: "مدرّسة اللغة العربية",
+    bio: "قواعد وأدب وإملاء وإنشاء للمرحلة المتوسطة والإعدادية بشرح هادئ ومنظّم.",
+    rating: 4.8,
+    students: 6300,
+    cover: "/images/teachers/samar-ali-cover.png",
+  },
 ];
 
 // ── Courses ──────────────────────────────────────────────────────────────────
@@ -161,7 +393,7 @@ export const courses: Course[] = [
     id: "c-math-calc",
     title: "التفاضل والتكامل — الفصل الأول",
     subjectId: "s-math",
-    teacherId: "t-1",
+    teacherId: "t-muammal",
     stageLabel: "السادس الإعدادي — علمي",
     priceIQD: 25000,
     rating: 4.9,
@@ -206,7 +438,7 @@ export const courses: Course[] = [
     id: "c-phys-mech",
     title: "الميكانيك — الحركة والقوى",
     subjectId: "s-phys",
-    teacherId: "t-2",
+    teacherId: "t-hussein",
     stageLabel: "السادس الإعدادي — علمي",
     priceIQD: 25000,
     rating: 4.8,
@@ -241,7 +473,7 @@ export const courses: Course[] = [
     id: "c-chem-org",
     title: "الكيمياء العضوية — المركبات",
     subjectId: "s-chem",
-    teacherId: "t-3",
+    teacherId: "t-yousif",
     stageLabel: "السادس الإعدادي — علمي",
     priceIQD: 20000,
     rating: 4.7,
@@ -268,7 +500,7 @@ export const courses: Course[] = [
     id: "c-eng-gram",
     title: "قواعد اللغة الإنجليزية الشاملة",
     subjectId: "s-eng",
-    teacherId: "t-4",
+    teacherId: "t-obaidi",
     stageLabel: "السادس الإعدادي — أدبي/علمي",
     priceIQD: 0,
     rating: 4.9,
@@ -294,7 +526,7 @@ export const courses: Course[] = [
     id: "c-bio-cell",
     title: "الأحياء — الخلية والوراثة",
     subjectId: "s-bio",
-    teacherId: "t-5",
+    teacherId: "t-maher",
     stageLabel: "السادس الإعدادي — علمي",
     priceIQD: 20000,
     rating: 4.6,
@@ -475,9 +707,16 @@ export const chat: ChatMessage[] = [
 
 // ── Lookups ──────────────────────────────────────────────────────────────────
 export const getSubject = (id: Id) => subjects.find((s) => s.id === id);
+export const getStage = (id: Id) => stages.find((s) => s.id === id);
 export const getTeacher = (id: Id) => teachers.find((t) => t.id === id);
+export const getTeacherBySlug = (slug: string) => teachers.find((t) => t.slug === slug);
 export const getCourse = (id: Id) => courses.find((c) => c.id === id);
 export const getAssessment = (id: Id) => assessments.find((a) => a.id === id);
+
+/** Subjects that at least one teacher in the catalog covers. */
+export const taughtSubjects = () => subjects.filter((s) => teachers.some((t) => t.subjectId === s.id));
+
+export const teachersOfSubject = (subjectId: Id) => teachers.filter((t) => t.subjectId === subjectId);
 
 export function findLesson(lessonId: Id): { course: Course; module: Module; lesson: Lesson; index: number; flatIndex: number } | undefined {
   for (const course of courses) {
@@ -543,6 +782,8 @@ export interface Product {
   stock: number;
   gradient: string;
   description: string;
+  /** Cover artwork; falls back to the gradient + category icon when absent. */
+  image?: string;
   featured?: boolean;
   isNew?: boolean;
 }
@@ -557,59 +798,225 @@ export const categories: Category[] = [
 ];
 
 export const products: Product[] = [
+  // ── Booklets (ملازم) — real Dar Al-Aaraji covers ──────────────────────────
   {
-    id: "pr-mlz-math",
-    name: "ملزمة التفاضل والتكامل — السادس العلمي",
+    id: "pr-math-kanz",
+    name: "الكنز الملكي في الرياضيات — الثالث المتوسط",
     categoryId: "cat-mlz",
-    teacherId: "t-1",
-    price: 8000,
-    compareAtPrice: 10000,
+    teacherId: "t-muammal",
+    price: 14000,
+    compareAtPrice: 16000,
     rating: 4.9,
     reviews: 214,
     stock: 40,
     gradient: "from-rose-500 to-brand-dark",
-    description: "ملزمة شاملة لوحدة التفاضل والتكامل مع الأسئلة الوزارية وحلولها، طباعة ملونة وورق فاخر.",
+    image: "/images/products/math-kanz-m3.png",
+    description:
+      "الجزء الأول من سلسلة «الكنز الملكي» — شرح باللهجة العراقية لكل الوزاريات والأثرائيات وأمثلة الكتاب.",
     featured: true,
   },
   {
-    id: "pr-mlz-eng",
-    name: "ملزمة قواعد الإنجليزي Grammar",
+    id: "pr-phys-kalamiyat",
+    name: "كلاميات الفيزياء — السادس العلمي",
     categoryId: "cat-mlz",
-    teacherId: "t-4",
-    price: 7000,
-    compareAtPrice: 9000,
+    teacherId: "t-hussein",
+    price: 15000,
     rating: 4.9,
-    reviews: 321,
+    reviews: 176,
+    stock: 32,
+    gradient: "from-indigo-500 to-indigo-700",
+    image: "/images/products/physics-kalamiyat.png",
+    description: "الفيزياء الكلامية كاملة للسادس العلمي — العلمي حصراً، بشرح مبسّط ومخططات ملوّنة.",
+    featured: true,
+  },
+  {
+    id: "pr-chem-asrar",
+    name: "أسرار الكيمياء — الجزء الأول",
+    categoryId: "cat-mlz",
+    teacherId: "t-yousif",
+    price: 13000,
+    compareAtPrice: 15000,
+    rating: 4.8,
+    reviews: 132,
+    stock: 28,
+    gradient: "from-emerald-500 to-emerald-700",
+    image: "/images/products/chem-asrar.png",
+    description: "الثرموداينمك، الاتزان الكيميائي والاتزان الأيوني للسادس العلمي مع مسائل محلولة.",
+    featured: true,
+  },
+  {
+    id: "pr-chem-haidar",
+    name: "الكيمياء — السادس العلمي (الجزء الأول)",
+    categoryId: "cat-mlz",
+    teacherId: "t-haidar",
+    price: 12000,
+    rating: 4.7,
+    reviews: 88,
+    stock: 24,
+    gradient: "from-violet-500 to-violet-700",
+    image: "/images/products/chem-haidar.png",
+    description: "كيمياء السادس العلمي بالكامل مع تلخيص المعادلات وأسئلة نهاية كل فصل.",
+  },
+  {
+    id: "pr-bio-maher",
+    name: "الأحياء — السادس العلمي (الجزء الأول)",
+    categoryId: "cat-mlz",
+    teacherId: "t-maher",
+    price: 14000,
+    rating: 4.9,
+    reviews: 241,
+    stock: 35,
+    gradient: "from-teal-500 to-teal-700",
+    image: "/images/products/bio-maher.png",
+    description: "تركيب الخلية والانقسام والوراثة بمخططات واضحة وتلخيص لكل فصل.",
+    featured: true,
+  },
+  {
+    id: "pr-bio-aljaf",
+    name: "الأحياء BIO — الثالث المتوسط",
+    categoryId: "cat-mlz",
+    teacherId: "t-aljaf",
+    price: 10000,
+    rating: 4.8,
+    reviews: 154,
+    stock: 45,
+    gradient: "from-sky-600 to-blue-800",
+    image: "/images/products/bio-aljaf-m3.png",
+    description: "أحياء الثالث المتوسط بإصدار 2027 — صور تشريحية عالية الدقة وأسئلة وزارية.",
+    isNew: true,
+  },
+  {
+    id: "pr-bio-mutammima",
+    name: "المتممة في الأحياء — السادس العلمي",
+    categoryId: "cat-mlz",
+    price: 12000,
+    rating: 4.7,
+    reviews: 73,
+    stock: 20,
+    gradient: "from-teal-600 to-emerald-800",
+    image: "/images/products/bio-mutammima.png",
+    description: "ملزمة مكمّلة تجمع الأسئلة الوزارية والأثرائية بالأحياء مع حلول نموذجية.",
+  },
+  {
+    id: "pr-eng-munqidh",
+    name: "المنقذ في اللغة الإنكليزية — Part One",
+    categoryId: "cat-mlz",
+    teacherId: "t-obaidi",
+    price: 13000,
+    compareAtPrice: 15000,
+    rating: 4.9,
+    reviews: 402,
     stock: 60,
     gradient: "from-amber-500 to-orange-600",
-    description: "كل قواعد الإنجليزي للسادس مع تطبيقات وأمثلة، مرتبة وسهلة الحفظ.",
+    image: "/images/products/eng-almunqidh.png",
+    description: "Unit 1–4 مع الأدب والقواعد والترجمة للصف السادس، أشهر ملزمة إنكليزي بالعراق.",
     featured: true,
   },
   {
-    id: "pr-mlz-phys",
-    name: "ملزمة الفيزياء — الميكانيك",
+    id: "pr-eng-100",
+    name: "ملزمة اللغة الإنكليزية 100 — الأقوى",
     categoryId: "cat-mlz",
-    teacherId: "t-2",
-    price: 8000,
-    rating: 4.8,
-    reviews: 152,
-    stock: 25,
-    gradient: "from-indigo-500 to-indigo-700",
-    description: "شرح الميكانيك مع مسائل محلولة خطوة بخطوة.",
+    price: 11000,
+    rating: 4.7,
+    reviews: 118,
+    stock: 50,
+    gradient: "from-orange-500 to-red-700",
+    image: "/images/products/eng-100.png",
+    description: "شرح القواعد والترجمة بأسلوب مركّز مع تدريبات مكثفة على نمط الأسئلة الوزارية.",
   },
   {
-    id: "pr-book-quest",
-    name: "كتاب الأسئلة الوزارية — رياضيات",
+    id: "pr-eng-bawsala",
+    name: "بوصلة التفوق في اللغة الإنكليزية",
+    categoryId: "cat-mlz",
+    teacherId: "t-nadawi",
+    price: 12000,
+    rating: 4.8,
+    reviews: 96,
+    stock: 38,
+    gradient: "from-amber-600 to-orange-700",
+    image: "/images/products/eng-bawsala.png",
+    description: "إنكليزي من الصفر لحد الوزاري — قواعد، مفردات، وتدريبات يومية.",
+    isNew: true,
+  },
+  {
+    id: "pr-ara-ustathuna",
+    name: "أستاذنا في قواعد اللغة العربية",
+    categoryId: "cat-mlz",
+    teacherId: "t-aqeel",
+    price: 15000,
+    rating: 4.9,
+    reviews: 288,
+    stock: 42,
+    gradient: "from-fuchsia-500 to-purple-700",
+    image: "/images/products/arabic-ustathuna.png",
+    description: "قواعد اللغة العربية للسادس الإعدادي بفرعيه — إعراب مفصّل وأسئلة وزارية محلولة.",
+    featured: true,
+  },
+  {
+    id: "pr-ara-insha",
+    name: "الإنشاء — الإصدار الذهبي",
+    categoryId: "cat-book",
+    teacherId: "t-aqeel",
+    price: 9000,
+    rating: 4.9,
+    reviews: 331,
+    stock: 70,
+    gradient: "from-teal-700 to-emerald-900",
+    image: "/images/products/arabic-insha.png",
+    description: "تحسين الأداء في التعبير والإنشاء لكل الصفوف من الأول لحد السادس الإعدادي.",
+  },
+  {
+    id: "pr-ara-samar",
+    name: "اللغة العربية — الثالث المتوسط (الجزء الأول)",
+    categoryId: "cat-mlz",
+    teacherId: "t-samar",
+    price: 11000,
+    rating: 4.8,
+    reviews: 124,
+    stock: 44,
+    gradient: "from-rose-600 to-brand-dark",
+    image: "/images/products/arabic-samar-m3.png",
+    description: "قواعد وأدب وإملاء وإنشاء للثالث المتوسط، مرتّبة ومختصرة.",
+  },
+  {
+    id: "pr-ara-adab",
+    name: "الأدب والنصوص — السادس الإعدادي",
+    categoryId: "cat-mlz",
+    teacherId: "t-samar",
+    price: 12000,
+    rating: 4.8,
+    reviews: 107,
+    stock: 30,
+    gradient: "from-purple-600 to-fuchsia-800",
+    image: "/images/products/arabic-adab-samar.png",
+    description: "نصوص الأدب مشروحة بيت بيت مع أهم الأسئلة المتوقعة.",
+  },
+  {
+    id: "pr-ara-taj",
+    name: "التاج في قواعد اللغة العربية",
     categoryId: "cat-book",
     price: 12000,
-    compareAtPrice: 15000,
     rating: 4.7,
-    reviews: 96,
-    stock: 15,
-    gradient: "from-indigo-500 to-indigo-700",
-    description: "مجموعة الأسئلة الوزارية للسنوات السابقة مع الحلول النموذجية.",
-    featured: true,
+    reviews: 84,
+    stock: 26,
+    gradient: "from-amber-600 to-yellow-800",
+    image: "/images/products/arabic-altaj.png",
+    description: "مرجع القواعد الكامل بأسلوب مبسّط وجداول تلخيص جاهزة للمراجعة.",
   },
+  {
+    id: "pr-isl",
+    name: "التربية الإسلامية — السادس الإعدادي",
+    categoryId: "cat-mlz",
+    price: 9000,
+    rating: 4.8,
+    reviews: 141,
+    stock: 55,
+    gradient: "from-sky-500 to-teal-700",
+    image: "/images/products/islamic-khalid.png",
+    description: "للسادس الإعدادي بفرعيه العلمي والأدبي — ملخّص وافٍ مع أسئلة الفصول.",
+  },
+
+  // ── School supplies (no cover art — gradient + icon) ──────────────────────
   {
     id: "pr-bag",
     name: "حقيبة مدرسية مقاومة للماء",
@@ -657,18 +1064,6 @@ export const products: Product[] = [
     stock: 80,
     gradient: "from-teal-500 to-teal-700",
     description: "مسطرة، منقلة، فرجار وبركار في علبة واحدة.",
-  },
-  {
-    id: "pr-mlz-chem",
-    name: "ملزمة الكيمياء العضوية",
-    categoryId: "cat-mlz",
-    teacherId: "t-3",
-    price: 8000,
-    rating: 4.7,
-    reviews: 81,
-    stock: 30,
-    gradient: "from-emerald-500 to-emerald-700",
-    description: "سلاسل الكيمياء العضوية والتفاعلات المهمة للامتحان.",
   },
   {
     id: "pr-highlight",
@@ -764,10 +1159,10 @@ export const orders: Order[] = [
     date: "اليوم 4:20 م",
     status: "shipping",
     lines: [
-      { productId: "pr-mlz-math", qty: 1 },
+      { productId: "pr-math-kanz", qty: 1 },
       { productId: "pr-pen", qty: 2 },
     ],
-    total: 8000 + 2 * 4000 + deliveryFee,
+    total: 14000 + 2 * 4000 + deliveryFee,
     addressId: "addr-1",
   },
   {
@@ -783,22 +1178,23 @@ export const orders: Order[] = [
     date: "الأسبوع الماضي",
     status: "delivered",
     lines: [
-      { productId: "pr-mlz-eng", qty: 1 },
+      { productId: "pr-eng-munqidh", qty: 1 },
       { productId: "pr-note", qty: 1 },
     ],
-    total: 7000 + 6000 + deliveryFee,
+    total: 13000 + 6000 + deliveryFee,
     addressId: "addr-2",
   },
 ];
 
 // The cart the user already has when they open the app (demo).
 export const initialCart: OrderLine[] = [
-  { productId: "pr-mlz-math", qty: 1 },
+  { productId: "pr-math-kanz", qty: 1 },
   { productId: "pr-pen", qty: 1 },
 ];
 
 // ── Store lookups ────────────────────────────────────────────────────────────
 export const getProduct = (id: Id) => products.find((p) => p.id === id);
+export const productsOfTeacher = (teacherId: Id) => products.filter((p) => p.teacherId === teacherId);
 export const getCategory = (id: Id) => categories.find((c) => c.id === id);
 export const getAddress = (id: Id) => addresses.find((a) => a.id === id);
 export const getOrder = (id: Id) => orders.find((o) => o.id === id);
@@ -1131,26 +1527,56 @@ export interface Banner {
   href: string;
   icon: string;
   gradient: string;
+  /** Artwork behind the slide; the gradient shows through as a scrim. */
+  image?: string;
+  /** object-position for the artwork, so the subject stays in frame. */
+  focus?: string;
 }
 
 export const banners: Banner[] = [
   {
+    id: "bn-inqath",
+    title: "أنقاذ من دار الأعرجي",
+    body: "كل ما يحتاجه الطالب بمكان واحد — توصيل لكل المحافظات",
+    cta: "اطلب هسّه",
+    href: "/store",
+    icon: "Truck",
+    gradient: "from-brand to-brand-dark",
+    image: "/images/banners/inqath-delivery.png",
+    focus: "50% 50%",
+  },
+  {
     id: "bn-sale",
-    title: "خصومات بداية السنة",
-    body: "لحد 30% على الملازم والقرطاسية",
+    title: "ملازم دار الأعرجي",
+    body: "طريقك لبداية أفضل ومستقبل أجمل",
     cta: "تسوّق الآن",
     href: "/store",
     icon: "Tag",
     gradient: "from-brand to-brand-dark",
+    image: "/images/banners/tareeqak.jpg",
+    focus: "50% 50%",
   },
   {
-    id: "bn-courses",
-    title: "كورسات السادس العلمي",
-    body: "شرح مفصّل ويّا نخبة المدرسين",
-    cta: "شوف الكورسات",
-    href: "/courses",
+    id: "bn-releases",
+    title: "أحدث الإصدارات",
+    body: "ملازم 2027 من نخبة مدرسي العراق",
+    cta: "شوف الجديد",
+    href: "/store",
     icon: "GraduationCap",
-    gradient: "from-indigo-500 to-indigo-700",
+    gradient: "from-brand-dark to-ink",
+    image: "/images/banners/latest-releases.jpg",
+    focus: "30% 50%",
+  },
+  {
+    id: "bn-1985",
+    title: "من 1985 لليوم",
+    body: "أكثر من 35 عاماً من الخبرة والعطاء",
+    cta: "تعرّف علينا",
+    href: "/agents",
+    icon: "Store",
+    gradient: "from-ink to-brand-dark",
+    image: "/images/banners/since-1985.png",
+    focus: "20% 50%",
   },
   {
     id: "bn-agents",

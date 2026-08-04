@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Trash2, Minus, Plus, Ticket, ShoppingBag, Check } from "lucide-react";
-import { getProduct, getCategory, formatIQD, deliveryFee, freeDeliveryOver, coupons } from "@/lib/mock";
+import { getProduct, formatIQD, deliveryFee, freeDeliveryOver, coupons } from "@/lib/mock";
 import { useCart } from "@/lib/cart";
-import Icon from "@/components/Icon";
 import { Button, EmptyState } from "@/components/ui";
+import { ProductThumb } from "@/components/ProductCard";
 
 export default function CartScreen() {
   const { lines, setQty, remove, subtotal } = useCart();
@@ -54,11 +54,10 @@ export default function CartScreen() {
           {lines.map((l) => {
             const p = getProduct(l.productId);
             if (!p) return null;
-            const cat = getCategory(p.categoryId);
             return (
               <div key={l.productId} className="flex gap-3 rounded-xl2 bg-white p-3 shadow-card">
-                <Link href={`/product/${p.id}`} className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${p.gradient}`}>
-                  {cat && <Icon name={cat.icon} className="h-8 w-8 text-white/85" strokeWidth={1.7} />}
+                <Link href={`/product/${p.id}`} className="tap shrink-0">
+                  <ProductThumb product={p} className="h-20 w-20" iconClassName="h-8 w-8" />
                 </Link>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-[13.5px] font-extrabold leading-snug text-ink">{p.name}</p>

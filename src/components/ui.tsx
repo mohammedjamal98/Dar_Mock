@@ -12,7 +12,28 @@ export function ProgressBar({ value, className = "" }: { value: number; classNam
   );
 }
 
-export function Avatar({ initial, className = "" }: { initial: string; className?: string }) {
+export function Avatar({
+  initial,
+  src,
+  alt,
+  className = "",
+}: {
+  initial: string;
+  /** Portrait to show instead of the initial. */
+  src?: string;
+  alt?: string;
+  className?: string;
+}) {
+  if (src) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return (
+      <img
+        src={src}
+        alt={alt ?? initial}
+        className={`shrink-0 rounded-full bg-surface-sunken object-cover object-top ${className}`}
+      />
+    );
+  }
   return (
     <div
       className={`flex items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-dark font-extrabold text-white ${className}`}

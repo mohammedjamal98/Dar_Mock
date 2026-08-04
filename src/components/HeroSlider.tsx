@@ -53,20 +53,39 @@ export default function HeroSlider() {
               key={b.id}
               className={`relative flex h-[142px] w-full shrink-0 flex-col justify-center overflow-hidden bg-gradient-to-l ${b.gradient} p-4 text-white`}
             >
-              <Icon
-                name={b.icon}
-                className="pointer-events-none absolute -left-4 -bottom-4 h-32 w-32 text-white/10"
-                strokeWidth={1.6}
-              />
-              <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-white/15">
+              {b.image ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={b.image}
+                    alt={b.title}
+                    draggable={false}
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                    style={{ objectPosition: b.focus }}
+                  />
+                  {/* Scrim: opaque on the right (RTL text side), clear on the left. */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/80 via-black/45 to-transparent" />
+                </>
+              ) : (
+                <Icon
+                  name={b.icon}
+                  className="pointer-events-none absolute -left-4 -bottom-4 h-32 w-32 text-white/10"
+                  strokeWidth={1.6}
+                />
+              )}
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
                 <Icon name={b.icon} className="h-5 w-5" strokeWidth={2} />
               </div>
-              <p className="mt-2 text-[17px] font-extrabold leading-tight">{b.title}</p>
-              <p className="mt-0.5 text-[12.5px] font-medium text-white/85">{b.body}</p>
+              <p className="relative mt-2 max-w-[72%] text-[17px] font-extrabold leading-tight drop-shadow">
+                {b.title}
+              </p>
+              <p className="relative mt-0.5 max-w-[72%] text-[12.5px] font-medium text-white/90 drop-shadow">
+                {b.body}
+              </p>
               <Link
                 href={b.href}
                 draggable={false}
-                className="tap mt-2.5 inline-flex w-fit items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-extrabold text-ink"
+                className="tap relative mt-2.5 inline-flex w-fit items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[12px] font-extrabold text-ink"
               >
                 {b.cta}
                 <ChevronLeft className="h-3.5 w-3.5" strokeWidth={2.6} />

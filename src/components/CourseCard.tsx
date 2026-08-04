@@ -14,8 +14,17 @@ export function CourseCover({ course, className = "" }: { course: Course; classN
   const subject = getSubject(course.subjectId);
   const locked = !isEntitled(course) && course.access !== "free";
   return (
-    <div className={`relative flex items-center justify-center bg-gradient-to-br ${course.gradient} ${className}`}>
-      {subject && <Icon name={subject.icon} className="h-9 w-9 text-white/85" strokeWidth={1.8} />}
+    <div className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br ${course.gradient} ${className}`}>
+      {subject?.image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={subject.image}
+          alt={subject.name}
+          className="h-11 w-11 rounded-2xl object-cover shadow-md ring-1 ring-white/25"
+        />
+      ) : (
+        subject && <Icon name={subject.icon} className="h-9 w-9 text-white/85" strokeWidth={1.8} />
+      )}
       {course.access === "free" && (
         <span className="absolute right-2 top-2 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-600 shadow">
           مجاني

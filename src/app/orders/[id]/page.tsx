@@ -3,14 +3,13 @@ import { ClipboardCheck, PackageCheck, Truck, Home, MapPin } from "lucide-react"
 import {
   getOrder,
   getProduct,
-  getCategory,
   getAddress,
   formatIQD,
   deliveryFee,
   orderStatusStep,
 } from "@/lib/mock";
 import Header from "@/components/Header";
-import Icon from "@/components/Icon";
+import { ProductThumb } from "@/components/ProductCard";
 
 const steps = [
   { key: "pending", label: "قيد المراجعة", icon: ClipboardCheck },
@@ -78,12 +77,9 @@ export default function OrderDetail({ params }: { params: { id: string } }) {
               {order.lines.map((l) => {
                 const p = getProduct(l.productId);
                 if (!p) return null;
-                const cat = getCategory(p.categoryId);
                 return (
                   <div key={l.productId} className="flex items-center gap-3">
-                    <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${p.gradient}`}>
-                      {cat && <Icon name={cat.icon} className="h-6 w-6 text-white/85" strokeWidth={1.7} />}
-                    </div>
+                    <ProductThumb product={p} className="h-12 w-12" />
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-1 text-[13px] font-bold text-ink">{p.name}</p>
                       <p className="text-[11.5px] font-medium text-ink-soft">الكمية: {l.qty}</p>

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { Package, ChevronLeft, Truck, CheckCircle2, Clock } from "lucide-react";
-import { getProduct, getCategory, formatIQD, orderStatusLabel, type Order } from "@/lib/mock";
+import { getProduct, formatIQD, orderStatusLabel, type Order } from "@/lib/mock";
 import { useSession } from "@/lib/session";
 import Header from "@/components/Header";
-import Icon from "@/components/Icon";
 import SignInGate from "@/components/SignInGate";
 import { Badge, EmptyState, Button } from "@/components/ui";
+import { ProductThumb } from "@/components/ProductCard";
 
 function statusBadge(o: Order) {
   switch (o.status) {
@@ -49,7 +49,6 @@ export default function OrdersScreen() {
           <div className="space-y-3 p-4">
             {orders.map((o) => {
               const first = getProduct(o.lines[0].productId);
-              const cat = first ? getCategory(first.categoryId) : undefined;
               const count = o.lines.reduce((s, l) => s + l.qty, 0);
               return (
                 <Link key={o.id} href={`/orders/${o.id}`} className="tap block rounded-xl2 bg-white p-4 shadow-card">
@@ -59,9 +58,11 @@ export default function OrdersScreen() {
                   </div>
                   <p className="mt-0.5 text-[11.5px] font-medium text-ink-faint">{o.date}</p>
                   <div className="mt-3 flex items-center gap-3">
-                    <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${first?.gradient ?? "from-brand to-brand-dark"}`}>
-                      {cat && <Icon name={cat.icon} className="h-6 w-6 text-white/85" strokeWidth={1.7} />}
-                    </div>
+                    {first ? (
+                      <ProductThumb product={first} className="h-12 w-12" />
+                    ) : (
+                      <div className="h-12 w-12 shrink-0 rounded-2xl bg-gradient-to-br from-brand to-brand-dark" />
+                    )}
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[13px] font-bold text-ink">{first?.name}</p>
                       <p className="text-[11.5px] font-medium text-ink-soft">{count} منتج · {formatIQD(o.total)}</p>

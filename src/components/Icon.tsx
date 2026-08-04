@@ -12,6 +12,8 @@ import {
   Notebook,
   Backpack,
   Ruler,
+  Compass,
+  Laptop,
   Tag,
   GraduationCap,
   Truck,
@@ -28,6 +30,8 @@ const registry: Record<string, React.ComponentType<LucideProps>> = {
   Languages,
   BookText,
   BookOpen,
+  Compass,
+  Laptop,
   // Store categories
   BookMarked,
   Book,

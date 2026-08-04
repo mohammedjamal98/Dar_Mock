@@ -85,7 +85,12 @@ export default function LessonScreen({ params }: { params: { id: string } }) {
           </div>
 
           <Link href={`/course/${course.id}`} className="flex items-center gap-3 rounded-xl2 bg-surface-muted p-3">
-            <Avatar initial={teacher?.initial ?? "؟"} className="h-10 w-10 text-[15px]" />
+            <Avatar
+              initial={teacher?.initial ?? "؟"}
+              src={teacher?.image}
+              alt={teacher?.name}
+              className="h-10 w-10 text-[15px]"
+            />
             <div className="flex-1">
               <p className="text-[13px] font-extrabold text-ink">{teacher?.name}</p>
               <p className="text-[11px] font-medium text-ink-soft">اذهب إلى صفحة الكورس</p>

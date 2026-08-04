@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Bell, Search, Flame, Megaphone, PlayCircle, Tag, LogIn, Sparkles, User as UserIcon } from "lucide-react";
-import { categories, products, courses } from "@/lib/mock";
+import { categories, products, courses, stages, subjects, teachers } from "@/lib/mock";
 import { useSession } from "@/lib/session";
 import Icon from "@/components/Icon";
 import CartButton from "@/components/CartButton";
@@ -10,11 +10,15 @@ import HeroSlider from "@/components/HeroSlider";
 import { Avatar, SectionHeader } from "@/components/ui";
 import { CourseCard } from "@/components/CourseCard";
 import { ProductCard } from "@/components/ProductCard";
+import { TeacherCard } from "@/components/TeacherCard";
 
 export default function HomeScreen() {
   const { isGuest, isNew, profile, streakDays, continueLesson: cont, unreadCount: unread } = useSession();
   const featuredProducts = products.filter((p) => p.featured);
   const featuredCourses = courses.filter((c) => c.featured);
+  const featuredTeachers = teachers.filter((t) => t.featured);
+  // The rail leads with the grades that actually sit exams.
+  const railStages = stages.filter((s) => s.level !== "primary");
 
   return (
     <div className="pb-6">
@@ -94,6 +98,42 @@ export default function HomeScreen() {
           </div>
         )}
 
+        {/* Educational stages */}
+        <section>
+          <SectionHeader title="المراحل الدراسية" actionLabel="كل المراحل" href="/stages" />
+          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
+            {railStages.map((s) => (
+              <Link key={s.id} href="/stages" className="tap w-[80px] shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.image}
+                  alt={s.name}
+                  className="h-20 w-20 rounded-2xl object-cover shadow-card"
+                />
+                <span className="mt-1.5 block text-center text-[10.5px] font-bold text-ink-soft">{s.name}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Subjects */}
+        <section>
+          <SectionHeader title="المواد الدراسية" actionLabel="الكورسات" href="/courses" />
+          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
+            {subjects.map((s) => (
+              <Link key={s.id} href="/courses" className="tap w-[68px] shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.image}
+                  alt={s.name}
+                  className="h-[68px] w-[68px] rounded-2xl object-cover shadow-card"
+                />
+                <span className="mt-1.5 block text-center text-[10.5px] font-bold text-ink-soft">{s.name}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Store categories */}
         <section>
           <SectionHeader title="تسوّق حسب التصنيف" actionLabel="المتجر" href="/store" />
@@ -136,6 +176,16 @@ export default function HomeScreen() {
           <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
             {featuredProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+
+        {/* Teachers */}
+        <section>
+          <SectionHeader title="نخبة المدرسين" actionLabel="عرض الكل" href="/teachers" />
+          <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
+            {featuredTeachers.map((t) => (
+              <TeacherCard key={t.id} teacher={t} />
             ))}
           </div>
         </section>
