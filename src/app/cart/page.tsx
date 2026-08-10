@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Trash2, Minus, Plus, Ticket, ShoppingBag, Check } from "lucide-react";
 import { getProduct, formatIQD, deliveryFee, freeDeliveryOver, coupons } from "@/lib/mock";
 import { useCart } from "@/lib/cart";
+import Header from "@/components/Header";
 import { Button, EmptyState } from "@/components/ui";
 import { ProductThumb } from "@/components/ProductCard";
 
@@ -27,30 +28,25 @@ export default function CartScreen() {
 
   if (lines.length === 0) {
     return (
-      <div className="pb-6">
-        <div className="sticky top-0 z-20 bg-surface-muted/95 px-4 pb-3 pt-4 backdrop-blur">
-          <h1 className="text-[20px] font-extrabold text-ink">سلة التسوق</h1>
-        </div>
-        <EmptyState icon={<ShoppingBag className="h-7 w-7" />} title="سلتك فارغة" body="تصفّح المتجر وأضف منتجاتك." />
-        <div className="px-8">
-          <Button href="/store" variant="primary" full>
-            تصفّح المتجر
-          </Button>
+      <div className="flex h-full flex-col bg-surface-muted">
+        <Header title="سلة التسوق" />
+        <div className="scroll-area flex-1 pb-6">
+          <EmptyState icon={<ShoppingBag className="h-7 w-7" />} title="سلتك فارغة" body="تصفّح المتجر وأضف منتجاتك." />
+          <div className="px-8">
+            <Button href="/store" variant="primary" full>
+              تصفّح المتجر
+            </Button>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col bg-surface-muted">
+      <Header title="سلة التسوق" subtitle={`${lines.length} منتج`} />
       <div className="scroll-area flex-1">
-        <div className="sticky top-0 z-20 bg-surface-muted/95 px-4 pb-3 pt-4 backdrop-blur">
-          <h1 className="text-[20px] font-extrabold text-ink">
-            سلة التسوق <span className="text-[14px] font-bold text-ink-faint">({lines.length})</span>
-          </h1>
-        </div>
-
-        <div className="space-y-3 px-4 pt-2">
+        <div className="space-y-3 px-4 pt-3">
           {lines.map((l) => {
             const p = getProduct(l.productId);
             if (!p) return null;

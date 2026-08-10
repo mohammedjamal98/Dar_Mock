@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { PlayCircle, ClipboardList, CalendarDays, LibraryBig, BookOpen } from "lucide-react";
+import { PlayCircle, ClipboardList, CalendarDays, LibraryBig, BookOpen, FileQuestion, ScanLine } from "lucide-react";
 import { courses } from "@/lib/mock";
 import { useSession } from "@/lib/session";
 import { useEntitlement } from "@/lib/entitlement";
+import CartButton from "@/components/CartButton";
 import { SectionHeader, Button } from "@/components/ui";
 import SignInGate from "@/components/SignInGate";
 import { CourseCard, CourseProgressCard } from "@/components/CourseCard";
@@ -30,9 +31,12 @@ export default function LearnScreen() {
 
   return (
     <div className="pb-6">
-      <div className="sticky top-0 z-20 bg-surface-muted/95 px-4 pb-2 pt-4 backdrop-blur">
-        <h1 className="text-[20px] font-extrabold text-ink">تعلّم</h1>
-        <p className="mt-0.5 text-[12.5px] font-medium text-ink-soft">كورساتك وواجباتك وجدولك بمكان واحد</p>
+      <div className="sticky top-0 z-20 flex items-center gap-3 bg-surface-muted/95 px-4 pb-2 pt-4 backdrop-blur">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-[20px] font-extrabold text-ink">تعلّم</h1>
+          <p className="mt-0.5 text-[12.5px] font-medium text-ink-soft">كورساتك وواجباتك وجدولك بمكان واحد</p>
+        </div>
+        <CartButton />
       </div>
 
       <div className="space-y-6 px-4 pt-4">
@@ -54,31 +58,37 @@ export default function LearnScreen() {
         )}
 
         {/* Quick actions */}
-        <div className="grid grid-cols-3 gap-3">
-          <Link href="/courses" className="tap flex flex-col items-center gap-2 rounded-xl2 bg-surface p-3.5 shadow-card">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand">
-              <LibraryBig className="h-6 w-6" />
+        <div className="grid grid-cols-4 gap-2.5">
+          <Link href="/courses" className="tap flex flex-col items-center gap-2 rounded-xl2 bg-surface p-2.5 shadow-card">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+              <LibraryBig className="h-[22px] w-[22px]" />
             </span>
-            <span className="text-[12px] font-bold text-ink">الكورسات</span>
+            <span className="text-[11px] font-bold text-ink">الكورسات</span>
           </Link>
-          <Link href="/assessments" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-surface p-3.5 shadow-card">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-50 text-gold">
-              <ClipboardList className="h-6 w-6" />
+          <Link href="/bank" className="tap flex flex-col items-center gap-2 rounded-xl2 bg-surface p-2.5 shadow-card">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+              <FileQuestion className="h-[22px] w-[22px]" />
             </span>
-            <span className="text-[12px] font-bold text-ink">الواجبات</span>
+            <span className="text-center text-[11px] font-bold leading-tight text-ink">بنك الأسئلة</span>
+          </Link>
+          <Link href="/assessments" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-surface p-2.5 shadow-card">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-50 text-gold">
+              <ClipboardList className="h-[22px] w-[22px]" />
+            </span>
+            <span className="text-[11px] font-bold text-ink">الواجبات</span>
             {openAssessments > 0 && (
-              <span className="absolute right-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-extrabold text-white">
+              <span className="absolute right-1.5 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-extrabold text-white">
                 {openAssessments}
               </span>
             )}
           </Link>
-          <Link href="/schedule" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-surface p-3.5 shadow-card">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand">
-              <CalendarDays className="h-6 w-6" />
+          <Link href="/schedule" className="tap relative flex flex-col items-center gap-2 rounded-xl2 bg-surface p-2.5 shadow-card">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-50 text-brand">
+              <CalendarDays className="h-[22px] w-[22px]" />
             </span>
-            <span className="text-[12px] font-bold text-ink">الجدول</span>
+            <span className="text-[11px] font-bold text-ink">الجدول</span>
             {todaySessions > 0 && (
-              <span className="absolute right-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-extrabold text-white">
+              <span className="absolute right-1.5 top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1 text-[10px] font-extrabold text-white">
                 {todaySessions}
               </span>
             )}
@@ -100,9 +110,14 @@ export default function LearnScreen() {
                 <BookOpen className="h-7 w-7" />
               </span>
               <p className="text-[14px] font-extrabold text-ink">ما عندك كورسات بعد</p>
-              <p className="mt-1 text-[12.5px] font-medium text-ink-soft">ابدأ بكورس مجاني أو افتح كورس بكود الوصول من أقرب وكيل.</p>
-              <div className="mt-4">
-                <Button href="/courses" variant="primary">
+              <p className="mt-1 text-[12.5px] font-medium text-ink-soft">
+                ابدأ بكورس مجاني، أو امسح رمز نسختك الأصلية وفعّل الكود المخدوش داخل الملزمة.
+              </p>
+              <div className="mt-4 flex w-full flex-col gap-2">
+                <Button href="/scan" variant="primary" full>
+                  <ScanLine className="h-5 w-5" /> امسح رمز النسخة الأصلية
+                </Button>
+                <Button href="/courses" variant="ghost" full>
                   تصفّح الكورسات
                 </Button>
               </div>

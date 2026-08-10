@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { courses, type Course } from "./mock";
+import { courses, findAccessCode, type AccessCode, type Course } from "./mock";
 import { useSession } from "./session";
 
 interface EntitlementContextValue {
@@ -9,6 +9,11 @@ interface EntitlementContextValue {
   isEntitled: (course: Course) => boolean;
   /** Mark a course as accessible (after a correct access code). */
   unlock: (courseId: string) => void;
+  /**
+   * Redeem a code printed inside an original copy. Unlocks every course the code
+   * covers and hands back the matched code, or null when it isn't recognised.
+   */
+  redeem: (raw: string) => AccessCode | null;
   /** Courses the user actually owns — the "كورساتي" list. */
   myCourses: Course[];
 }
@@ -38,6 +43,16 @@ export function EntitlementProvider({ children }: { children: React.ReactNode })
           next.add(courseId);
           return next;
         }),
+      redeem: (raw) => {
+        const match = findAccessCode(raw);
+        if (!match) return null;
+        setUnlocked((prev) => {
+          const next = new Set(prev);
+          match.courseIds.forEach((id) => next.add(id));
+          return next;
+        });
+        return match;
+      },
       myCourses: courses.filter((c) => unlocked.has(c.id)),
     }),
     [unlocked]

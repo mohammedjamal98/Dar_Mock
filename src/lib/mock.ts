@@ -570,6 +570,211 @@ export const courses: Course[] = [
   },
 ];
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Original-copy QR + access codes
+//
+// Every printed copy carries a QR on the cover (proves it is an original) and a
+// scratch code inside (unlocks the matching courses). Scanning the QR only
+// identifies the copy; the code is what the learner types in.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** What the QR on a cover resolves to. */
+export interface OriginalCopy {
+  /** Printed under the QR — the anti-counterfeit serial. */
+  serial: string;
+  title: string;
+  stageLabel: string;
+  teacherId?: Id;
+  productId?: Id;
+  /** Print run, as it appears on the back cover. */
+  editionLabel: string;
+}
+
+/** The scratch code inside an original copy. One code → one or more courses. */
+export interface AccessCode {
+  code: string;
+  label: string;
+  courseIds: Id[];
+}
+
+export const originalCopies: OriginalCopy[] = [
+  {
+    serial: "DA-2025-MT-084213",
+    title: "ملزمة التفاضل والتكامل — السادس العلمي",
+    stageLabel: "السادس الإعدادي — علمي",
+    teacherId: "t-muammal",
+    editionLabel: "الطبعة الخامسة — 2025",
+  },
+  {
+    serial: "DA-2025-PH-031977",
+    title: "ملزمة الفيزياء — الميكانيك",
+    stageLabel: "السادس الإعدادي — علمي",
+    teacherId: "t-hussein",
+    editionLabel: "الطبعة الثالثة — 2025",
+  },
+  {
+    serial: "DA-2025-CH-060518",
+    title: "ملزمة الكيمياء العضوية",
+    stageLabel: "السادس الإعدادي — علمي",
+    teacherId: "t-yousif",
+    editionLabel: "الطبعة الثانية — 2025",
+  },
+];
+
+/**
+ * Single-course codes come straight off the courses themselves, so there is one
+ * source of truth; the bundle below is the code printed in the combined pack.
+ */
+export const accessCodes: AccessCode[] = [
+  ...courses
+    .filter((c) => c.accessCode)
+    .map<AccessCode>((c) => ({ code: c.accessCode!, label: c.title, courseIds: [c.id] })),
+  {
+    code: "ARAJI2025",
+    label: "حزمة السادس العلمي — النسخة الأصلية",
+    courseIds: ["c-math-calc", "c-phys-mech", "c-chem-org", "c-bio-cell"],
+  },
+];
+
+/** Codes are printed in caps; typing is forgiving about case and spaces. */
+export const findAccessCode = (raw: string): AccessCode | undefined => {
+  const needle = raw.trim().replace(/\s+/g, "").toUpperCase();
+  return needle ? accessCodes.find((a) => a.code === needle) : undefined;
+};
+
+export const getOriginalCopy = (serial: string) => originalCopies.find((c) => c.serial === serial);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Ministry exam question bank — بنك الأسئلة الوزارية
+//
+// Each course ships with past ministry papers in two shapes: questions the app
+// renders (with a model answer the learner reveals) and the scanned PDFs.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface BankQuestion {
+  id: Id;
+  /** "2024" — the exam year. */
+  year: string;
+  /** "الدور الأول" / "الدور الثاني" / "التمهيدي". */
+  session: string;
+  text: string;
+  /** Revealed on demand — نموذج الإجابة الوزاري. */
+  answer: string;
+  marks: number;
+}
+
+export interface BankPdf {
+  id: Id;
+  title: string;
+  year: string;
+  pages: number;
+  sizeLabel: string;
+}
+
+export interface QuestionBank {
+  id: Id;
+  courseId: Id;
+  description: string;
+  questions: BankQuestion[];
+  pdfs: BankPdf[];
+}
+
+const bankQuestions = (
+  courseKey: string,
+  rows: [year: string, session: string, text: string, answer: string, marks: number][]
+): BankQuestion[] =>
+  rows.map(([year, session, text, answer, marks], i) => ({
+    id: `q-${courseKey}-${i + 1}`,
+    year,
+    session,
+    text,
+    answer,
+    marks,
+  }));
+
+const bankPdfs = (courseKey: string, rows: [title: string, year: string, pages: number, size: string][]): BankPdf[] =>
+  rows.map(([title, year, pages, sizeLabel], i) => ({ id: `pdf-${courseKey}-${i + 1}`, title, year, pages, sizeLabel }));
+
+export const questionBanks: QuestionBank[] = [
+  {
+    id: "qb-math-calc",
+    courseId: "c-math-calc",
+    description: "أسئلة الوزارة في التفاضل والتكامل من 2019 لحد 2024، مع نموذج الإجابة لكل سؤال.",
+    questions: bankQuestions("math", [
+      ["2024", "الدور الأول", "جد النهاية: lim (x→2) (x² − 4) / (x − 2).", "بتحليل البسط: (x−2)(x+2)/(x−2) = x+2، وبالتعويض x=2 تكون النهاية = 4.", 6],
+      ["2024", "الدور الثاني", "إذا كانت f(x) = 3x³ − 5x + 7، فجد f′(x) ثم f′(1).", "f′(x) = 9x² − 5، وبالتعويض x=1 ينتج f′(1) = 4.", 6],
+      ["2023", "الدور الأول", "جد معادلة المماس لمنحني y = x² عند النقطة (3، 9).", "الميل = y′ = 2x = 6 عند x=3، فتكون المعادلة y − 9 = 6(x − 3) أي y = 6x − 9.", 8],
+      ["2023", "الدور الثاني", "احسب ∫ (4x³ − 2x) dx.", "= x⁴ − x² + c.", 5],
+      ["2022", "الدور الأول", "جد مساحة المنطقة المحصورة بين المنحني y = x² والمستقيم y = 4.", "المساحة = ∫ من −2 إلى 2 لـ (4 − x²) dx = 32/3 وحدة مربعة.", 10],
+      ["2022", "التمهيدي", "بيّن اتصال الدالة f(x) = (x² − 9)/(x − 3) عند x = 3.", "الدالة غير معرّفة عند x=3 فهي منفصلة انفصالاً قابلاً للإزالة، ونهايتها عند x→3 تساوي 6.", 7],
+    ]),
+    pdfs: bankPdfs("math", [
+      ["الأسئلة الوزارية — الرياضيات 2024", "2024", 14, "2.4 MB"],
+      ["الأسئلة الوزارية — الرياضيات 2023", "2023", 12, "2.1 MB"],
+      ["ملزمة الحلول النموذجية 2019—2024", "أرشيف", 46, "8.7 MB"],
+    ]),
+  },
+  {
+    id: "qb-phys-mech",
+    courseId: "c-phys-mech",
+    description: "أسئلة الميكانيك الوزارية مرتّبة حسب السنة، مع الحلول خطوة بخطوة.",
+    questions: bankQuestions("phys", [
+      ["2024", "الدور الأول", "جسم كتلته 5 kg يتحرك بتسارع 3 m/s². جد القوة المحصلة المؤثرة فيه.", "F = m·a = 5 × 3 = 15 نيوتن.", 5],
+      ["2024", "الدور الثاني", "سيارة تنطلق من السكون وتصل إلى 20 m/s خلال 8 ثوانٍ. جد التسارع والمسافة المقطوعة.", "a = (20 − 0)/8 = 2.5 m/s²، والمسافة = ½·a·t² = ½ × 2.5 × 64 = 80 متر.", 8],
+      ["2023", "الدور الأول", "اذكر قانون نيوتن الثالث مع مثال من الحياة اليومية.", "لكل فعل رد فعل مساوٍ له بالمقدار ومضاد له بالاتجاه — مثل اندفاع القارب للخلف عند دفع الماء بالمجداف.", 6],
+      ["2023", "التمهيدي", "احسب الشغل المبذول لرفع جسم كتلته 10 kg مسافة 3 m عمودياً (g = 10 m/s²).", "W = m·g·h = 10 × 10 × 3 = 300 جول.", 6],
+      ["2022", "الدور الأول", "ما معامل الاحتكاك السكوني إذا كانت قوة الاحتكاك 20 N والقوة العمودية 50 N؟", "μ = f/N = 20/50 = 0.4 وهو مقدار بلا وحدات.", 5],
+    ]),
+    pdfs: bankPdfs("phys", [
+      ["الأسئلة الوزارية — الفيزياء 2024", "2024", 11, "1.9 MB"],
+      ["الأسئلة الوزارية — الفيزياء 2023", "2023", 10, "1.7 MB"],
+    ]),
+  },
+  {
+    id: "qb-chem-org",
+    courseId: "c-chem-org",
+    description: "أسئلة الكيمياء العضوية الوزارية مع نماذج الإجابة والملفات الممسوحة.",
+    questions: bankQuestions("chem", [
+      ["2024", "الدور الأول", "اكتب الصيغة البنائية للبروبان وبيّن نوع الأواصر فيه.", "CH₃—CH₂—CH₃، وكل أواصره أحادية (سيكما) بين الكاربون والهيدروجين والكاربون.", 6],
+      ["2024", "الدور الثاني", "علّل: الألكينات أنشط كيميائياً من الألكانات.", "لاحتوائها على آصرة ثنائية غنية بالإلكترونات تجعلها عرضة لتفاعلات الإضافة، بينما الألكانات مشبعة وتفاعلاتها إحلالية بطيئة.", 7],
+      ["2023", "الدور الأول", "ما ناتج تفاعل الإيثين مع الهيدروجين بوجود عامل مساعد؟", "ينتج الإيثان C₂H₆ عبر تفاعل إضافة (هدرجة) بوجود النيكل أو البلاتين.", 5],
+      ["2022", "الدور الأول", "سمِّ المركب: CH₃—CH(CH₃)—CH₂—CH₃.", "2-مثيل بيوتان.", 5],
+    ]),
+    pdfs: bankPdfs("chem", [
+      ["الأسئلة الوزارية — الكيمياء 2024", "2024", 9, "1.6 MB"],
+      ["مجموعة أسئلة المجاميع الفعالة", "أرشيف", 22, "4.2 MB"],
+    ]),
+  },
+  {
+    id: "qb-bio-cell",
+    courseId: "c-bio-cell",
+    description: "أسئلة الأحياء الوزارية في الخلية والوراثة مع المخططات.",
+    questions: bankQuestions("bio", [
+      ["2024", "الدور الأول", "قارن بين الانقسام المتساوي والانقسام المنصف من حيث عدد الخلايا الناتجة وعدد الكروموسومات.", "المتساوي: خليتان بعدد كروموسومات مماثل للأم (2n). المنصف: أربع خلايا بنصف العدد (n).", 8],
+      ["2023", "الدور الأول", "ما وظيفة الميتوكوندريا في الخلية؟", "مركز التنفس الخلوي وإنتاج الطاقة على شكل ATP.", 5],
+      ["2023", "الدور الثاني", "إذا تزاوج نبات طويل نقي (TT) مع قصير (tt)، فما الطراز الشكلي للجيل الأول؟", "جميع أفراد الجيل الأول طويلة وطرازها الوراثي Tt.", 6],
+    ]),
+    pdfs: bankPdfs("bio", [["الأسئلة الوزارية — الأحياء 2024", "2024", 10, "1.8 MB"]]),
+  },
+  {
+    id: "qb-eng-gram",
+    courseId: "c-eng-gram",
+    description: "Ministry English papers with model answers — grammar sections only.",
+    questions: bankQuestions("eng", [
+      ["2024", "الدور الأول", "Rewrite: “He has lived here since 2010.” — Ask a question about the underlined part (since 2010).", "How long has he lived here?", 5],
+      ["2024", "الدور الثاني", "Choose the correct form: If it (rain) tomorrow, we will stay home.", "rains — الشرط من النوع الأول: If + present simple, will + infinitive.", 4],
+      ["2023", "الدور الأول", "Change into the passive: “They built the bridge in 1998.”", "The bridge was built in 1998.", 5],
+    ]),
+    pdfs: bankPdfs("eng", [["Ministry English Papers 2022—2024", "أرشيف", 28, "5.1 MB"]]),
+  },
+];
+
+export const getQuestionBank = (id: Id) => questionBanks.find((b) => b.id === id);
+export const bankOfCourse = (courseId: Id) => questionBanks.find((b) => b.courseId === courseId);
+/** Years present in a bank, newest first — drives the filter chips. */
+export const bankYears = (bank: QuestionBank) =>
+  Array.from(new Set(bank.questions.map((q) => q.year))).sort((a, b) => b.localeCompare(a));
+
 // ── Subscription plans ───────────────────────────────────────────────────────
 export const plans: Plan[] = [
   {

@@ -20,9 +20,12 @@ import {
   Store,
   Check,
   MonitorSmartphone,
+  FileQuestion,
+  ScanLine,
 } from "lucide-react";
 import { useSession, modeLabels, type AppMode } from "@/lib/session";
 import { useEntitlement } from "@/lib/entitlement";
+import CartButton from "@/components/CartButton";
 import { Avatar, Button } from "@/components/ui";
 import { ThemeSwitcher } from "@/components/ThemeToggle";
 
@@ -106,6 +109,7 @@ export default function ProfileScreen() {
                 <GraduationCap className="h-3.5 w-3.5" /> {profile.stageLabel}
               </span>
             </div>
+            <CartButton light />
             <button className="tap flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
               <Pencil className="h-4 w-4" />
             </button>
@@ -119,6 +123,7 @@ export default function ProfileScreen() {
               <p className="text-[18px] font-extrabold">زائر</p>
               <p className="mt-0.5 text-[12.5px] font-medium text-white/80">سجّل دخولك حتى تحفظ كورساتك وتقدمك</p>
             </div>
+            <CartButton light />
           </div>
         )}
 
@@ -163,6 +168,10 @@ export default function ProfileScreen() {
             <Row href="/orders" icon={<Package className="h-5 w-5" />} label="طلباتي" />
             <div className="mx-4 border-t border-line/5" />
             <Row href="/learn" icon={<BookOpen className="h-5 w-5" />} label="كورساتي وتعلّمي" />
+            <div className="mx-4 border-t border-line/5" />
+            <Row href="/bank" icon={<FileQuestion className="h-5 w-5" />} label="بنك الأسئلة الوزارية" />
+            <div className="mx-4 border-t border-line/5" />
+            <Row href="/scan" icon={<ScanLine className="h-5 w-5" />} label="مسح رمز النسخة الأصلية" />
             <div className="mx-4 border-t border-line/5" />
             <Row href="/subscribe" icon={<CreditCard className="h-5 w-5" />} label="اشتراكاتي والفواتير" />
             <div className="mx-4 border-t border-line/5" />

@@ -7,7 +7,7 @@ import { SessionProvider } from "@/lib/session";
 import { ThemeProvider } from "@/lib/theme";
 import BottomNav from "./BottomNav";
 
-const TAB_ROUTES = ["/", "/store", "/learn", "/cart", "/profile"];
+const TAB_ROUTES = ["/", "/store", "/learn", "/profile"];
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

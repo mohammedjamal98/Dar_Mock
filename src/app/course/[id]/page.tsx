@@ -15,8 +15,11 @@ import {
   GraduationCap,
   Store,
   Gift,
+  FileQuestion,
+  ChevronLeft,
+  ScanLine,
 } from "lucide-react";
-import { getCourse, getTeacher, getSubject, type Lesson } from "@/lib/mock";
+import { getCourse, getTeacher, getSubject, bankOfCourse, type Lesson } from "@/lib/mock";
 import { useEntitlement } from "@/lib/entitlement";
 import { useSession } from "@/lib/session";
 import Icon from "@/components/Icon";
@@ -54,11 +57,11 @@ function LessonRow({ lesson, unlocked }: { lesson: Lesson; unlocked: boolean }) 
 
 export default function CourseDetail({ params }: { params: { id: string } }) {
   const course = getCourse(params.id);
-  const { isEntitled, unlock } = useEntitlement();
+  const { isEntitled, redeem } = useEntitlement();
   const { isGuest, progressOf } = useSession();
   const [open, setOpen] = useState<string | null>(course?.modules[0]?.id ?? null);
   const [code, setCode] = useState("");
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   if (!course) return notFound();
 
   const teacher = getTeacher(course.teacherId);
@@ -67,14 +70,14 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
   const pct = progressOf(course);
   const totalLessons = course.modules.reduce((s, m) => s + m.lessons.length, 0);
   const firstLesson = course.modules[0].lessons[0];
+  const bank = bankOfCourse(course.id);
 
+  // Bundle codes cover several courses, so accept any code that includes this one.
   const tryUnlock = () => {
-    if (code.trim().toUpperCase() === course.accessCode) {
-      unlock(course.id);
-      setError(false);
-    } else {
-      setError(true);
-    }
+    const match = redeem(code);
+    if (!match) setError("الكود غير صحيح، تأكد وحاول مرة أخرى.");
+    else if (!match.courseIds.includes(course.id)) setError(`هذا الكود يخص «${match.label}» — تلگاه بكورساتي.`);
+    else setError(null);
   };
 
   return (
@@ -141,7 +144,7 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
                   value={code}
                   onChange={(e) => {
                     setCode(e.target.value);
-                    setError(false);
+                    setError(null);
                   }}
                   onKeyDown={(e) => e.key === "Enter" && tryUnlock()}
                   placeholder="أدخل الكود"
@@ -157,7 +160,14 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
                   تفعيل
                 </button>
               </div>
-              {error && <p className="mt-2 text-[12px] font-bold text-brand">الكود غير صحيح، تأكد وحاول مرة أخرى.</p>}
+              {error && <p className="mt-2 text-[12px] font-bold text-brand">{error}</p>}
+              <Link
+                href="/scan"
+                className="tap mt-3 flex items-center gap-1.5 rounded-2xl bg-surface px-3 py-2.5 text-[12px] font-extrabold text-brand shadow-card"
+              >
+                <ScanLine className="h-4 w-4 shrink-0" /> عندك النسخة الأصلية؟ امسح الرمز على الغلاف
+                <ChevronLeft className="mr-auto h-4 w-4" />
+              </Link>
               <Link href="/agents" className="tap mt-3 flex items-center gap-1.5 text-[11.5px] font-medium text-ink-soft">
                 <Store className="h-4 w-4 shrink-0 text-brand" /> احصل على كود الوصول من أقرب وكيل للأعرجي
                 <span className="font-extrabold text-brand">— شوف الوكلاء</span>
@@ -199,6 +209,26 @@ export default function CourseDetail({ params }: { params: { id: string } }) {
             <h2 className="mb-1.5 text-[15px] font-extrabold text-ink">عن الكورس</h2>
             <p className="text-[13.5px] font-medium leading-relaxed text-ink-soft">{course.description}</p>
           </div>
+
+          {/* Ministry exam question bank — ships with the course. */}
+          {bank && (
+            <Link href={`/bank/${bank.id}`} className="tap flex items-center gap-3 rounded-xl2 bg-surface p-3.5 shadow-card">
+              <span
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
+                  entitled ? "bg-brand-50 text-brand" : "bg-surface-sunken text-ink-faint"
+                }`}
+              >
+                {entitled ? <FileQuestion className="h-6 w-6" /> : <Lock className="h-5 w-5" />}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[14px] font-extrabold text-ink">بنك الأسئلة الوزارية</p>
+                <p className="mt-0.5 text-[11.5px] font-medium text-ink-soft">
+                  {bank.questions.length} سؤال وزاري بنموذج الإجابة · {bank.pdfs.length} ملف PDF
+                </p>
+              </div>
+              <ChevronLeft className="h-5 w-5 shrink-0 text-ink-faint" />
+            </Link>
+          )}
 
           {/* Curriculum */}
           <div>

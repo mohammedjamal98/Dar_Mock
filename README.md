@@ -50,6 +50,14 @@ Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · lucide-reac
 | `/subscribe` | Paywall — plans + payment methods → success |
 | `/assessments` · `/assessments/[id]` | Assessments list · submit photos → grade |
 | `/schedule` | Study schedule (toggle done) |
+| `/bank` · `/bank/[id]` | Ministry exam question bank — papers by year + model answers + PDFs |
+
+**Original-copy QR (anti-counterfeit)**
+
+| Route | Screen |
+|---|---|
+| `/scan` | Viewfinder — tap the framed code to simulate reading a cover QR |
+| `/scan/verified` | «شكراً لشرائك النسخة الاصلية» + scanned copy · coupon field → unlocks courses |
 
 **Shared**
 
@@ -59,9 +67,18 @@ Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · lucide-reac
 | `/` | Home — hybrid hub (store + learning) |
 | `/notifications` · `/chat` · `/profile` | Notifications · support chat · profile |
 
-Bottom tab bar: **الرئيسية · المتجر · تعلّم · السلة · حسابي** (Home · Store · Learn · Cart · Profile).
-Cart tab shows a live item-count badge. Notifications open from the Home top bar; Assessments &
-Schedule live under the Learn hub.
+Bottom tab bar: **الرئيسية · المتجر · [مسح الرمز] · تعلّم · حسابي** (Home · Store · **Scan** · Learn ·
+Profile). The raised centre button opens the QR scanner. The cart moved out of the bar to make room
+and now sits — badge and all — in the top bar of every screen that sells something (`CartButton`).
+Notifications open from the Home top bar; Assessments, Schedule & the question bank live under the
+Learn hub.
+
+## Access codes (demo)
+
+Each original copy carries a QR (identifies the copy) and a scratch code (unlocks courses):
+`MATH2025` · `PHYS2025` · `CHEM2025` · `BIO2025`, or `ARAJI2025` for the whole 6th-science bundle.
+Codes are redeemed on `/scan/verified` or on the course page; both go through
+`useEntitlement().redeem()`. Unlocking a course also opens its ministry question bank.
 
 ## Notes
 
