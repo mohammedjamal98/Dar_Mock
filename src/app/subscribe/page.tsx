@@ -1,161 +1,104 @@
 "use client";
 
-import { Suspense, useState } from "react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { Check, CheckCircle2, ShieldCheck, Sparkles, Wallet, CreditCard, Smartphone } from "lucide-react";
-import { plans, getCourse, formatIQD } from "@/lib/mock";
-import { useEntitlement } from "@/lib/entitlement";
-import Header from "@/components/Header";
-import { Button, Badge } from "@/components/ui";
+import { CalendarDays, Infinity as InfinityIcon, Info, LibraryBig, Sparkles, Store, Ticket, type LucideIcon } from "lucide-react";
+import { formatIQD } from "@/lib/mock";
+import { findCourse, subscriptionPlans, type SubscriptionPlan } from "@/lib/data/learning";
+import { Badge, Button } from "@/components/ui";
+import { FooterBar, LearningScreen } from "@/components/learning/LearningKit";
 
-const methods = [
-  { id: "zain", name: "زين كاش", icon: Smartphone },
-  { id: "asia", name: "آسيا حوالة", icon: Wallet },
-  { id: "card", name: "ماستر / فيزا", icon: CreditCard },
-];
+/**
+ * `subscribe_screen.dart` — the plans list. It sells nothing directly: there is
+ * no online checkout, so the page explains the scratch card, points at the
+ * agents, and its only action is «فعّل كود الوصول».
+ */
+export default function SubscribePage() {
+  return (
+    <Suspense fallback={<LearningScreen title="خطط الاشتراك">{null}</LearningScreen>}>
+      <SubscribeScreen />
+    </Suspense>
+  );
+}
 
-function SubscribeInner() {
+function SubscribeScreen() {
   const params = useSearchParams();
-  const { unlock } = useEntitlement();
-  const courseId = params.get("course");
-  const course = courseId ? getCourse(courseId) : undefined;
-
-  const [planId, setPlanId] = useState(course ? "p-course" : "p-monthly");
-  const [method, setMethod] = useState("zain");
-  const [done, setDone] = useState(false);
-
-  const plan = plans.find((p) => p.id === planId)!;
-  const price = plan.scope === "course" && course ? course.priceIQD : plan.priceIQD;
-
-  if (done) {
-    return (
-      <div className="flex h-full flex-col bg-surface">
-        <Header title="تم الاشتراك" />
-        <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-          <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-success-50 text-success">
-            <CheckCircle2 className="h-14 w-14" strokeWidth={2.2} />
-          </div>
-          <h1 className="text-[22px] font-extrabold text-ink">تم الدفع بنجاح! 🎉</h1>
-          <p className="mt-2 text-[14px] font-medium text-ink-soft">
-            اشتراكك فعّال الآن. صار عندك وصول لكل الدروس.
-          </p>
-          <div className="mt-8 w-full space-y-2.5">
-            <Button href={course ? `/course/${course.id}` : "/"} variant="primary" full>
-              ابدأ التعلّم
-            </Button>
-            <Button href="/" variant="ghost" full>
-              الرئيسية
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const course = findCourse(params.get("course") ?? "");
+  const sorted = [...subscriptionPlans].sort((a, b) =>
+    a.isFeatured !== b.isFeatured ? (a.isFeatured ? -1 : 1) : a.price - b.price
+  );
 
   return (
-    <div className="flex h-full flex-col bg-surface-muted">
-      <Header title="الاشتراك" subtitle={course?.title} />
-
-      <div className="scroll-area flex-1">
-        <div className="space-y-5 p-4">
-          {/* Plans */}
-          <div>
-            <h2 className="mb-2 text-[15px] font-extrabold text-ink">اختر خطة الاشتراك</h2>
-            <div className="space-y-2.5">
-              {plans.map((p) => {
-                const active = planId === p.id;
-                const pPrice = p.scope === "course" && course ? course.priceIQD : p.priceIQD;
-                return (
-                  <button
-                    key={p.id}
-                    onClick={() => setPlanId(p.id)}
-                    className={`tap w-full rounded-xl2 border-2 bg-surface p-4 text-right transition ${
-                      active ? "border-brand shadow-card" : "border-transparent"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
-                          active ? "border-brand bg-brand-500 text-white" : "border-line/20"
-                        }`}
-                      >
-                        {active && <Check className="h-3 w-3" strokeWidth={3} />}
-                      </span>
-                      <span className="flex-1 text-[14.5px] font-extrabold text-ink">{p.name}</span>
-                      {p.highlighted && <Badge tone="brand"><Sparkles className="h-3 w-3" /> الأفضل</Badge>}
-                    </div>
-                    <div className="mt-2 flex items-baseline gap-1 ps-8">
-                      <span className="text-[18px] font-extrabold text-brand">{formatIQD(pPrice)}</span>
-                      <span className="text-[12px] font-semibold text-ink-faint">/ {p.period}</span>
-                    </div>
-                    <ul className="mt-2 space-y-1 ps-8">
-                      {p.features.map((f) => (
-                        <li key={f} className="flex items-center gap-1.5 text-[12px] font-medium text-ink-soft">
-                          <Check className="h-3.5 w-3.5 text-success" /> {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </button>
-                );
-              })}
-            </div>
+    <LearningScreen
+      title="خطط الاشتراك"
+      subtitle={course?.title}
+      footer={
+        <FooterBar>
+          <Button href={course ? `/redeem?course=${course.id}` : "/redeem"} full>
+            <Ticket className="h-[18px] w-[18px]" /> فعّل كود الوصول
+          </Button>
+        </FooterBar>
+      }
+    >
+      <div className="space-y-3 px-4 pb-6 pt-4">
+        <div className="flex items-start gap-2.5 rounded-[18px] border-2 border-gold/35 bg-gold-50 p-3.5">
+          <Info className="h-[18px] w-[18px] shrink-0 text-gold" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[13.5px] font-extrabold leading-[1.4] text-ink">الاشتراك يصير بكود الوصول</p>
+            <p className="mt-1 text-[12px] font-medium leading-[1.7] text-ink-soft">
+              ما اكو دفع أونلاين هسه. اشترِ نسخة أصلية من أقرب وكيل، وافرك الكود المخدوش داخل الغلاف الأخير وفعّله من هنا.
+            </p>
+            <Link href="/agents" className="tap mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-extrabold text-brand">
+              <Store className="h-[15px] w-[15px]" /> اعثر على أقرب وكيل
+            </Link>
           </div>
-
-          {/* Payment methods */}
-          <div>
-            <h2 className="mb-2 text-[15px] font-extrabold text-ink">طريقة الدفع</h2>
-            <div className="grid grid-cols-2 gap-2.5">
-              {methods.map((m) => {
-                const active = method === m.id;
-                const IconCmp = m.icon;
-                return (
-                  <button
-                    key={m.id}
-                    onClick={() => setMethod(m.id)}
-                    className={`tap flex items-center gap-2 rounded-2xl border-2 bg-surface p-3 text-right ${
-                      active ? "border-brand" : "border-transparent"
-                    }`}
-                  >
-                    <IconCmp className={`h-5 w-5 ${active ? "text-brand" : "text-ink-faint"}`} />
-                    <span className="text-[12.5px] font-bold text-ink">{m.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <p className="flex items-center justify-center gap-1.5 text-[11.5px] font-medium text-ink-faint">
-            <ShieldCheck className="h-4 w-4 text-success" /> دفع آمن — بيانات محمية
-          </p>
         </div>
+        {sorted.map((p) => (
+          <PlanCard key={p.id} plan={p} />
+        ))}
       </div>
+    </LearningScreen>
+  );
+}
 
-      {/* Footer */}
-      <div className="shrink-0 border-t border-line/5 bg-surface p-3">
-        <div className="mb-2 flex items-center justify-between px-1">
-          <span className="text-[13px] font-bold text-ink-soft">المبلغ الإجمالي</span>
-          <span className="text-[18px] font-extrabold text-brand">{formatIQD(price)}</span>
-        </div>
-        <Button
-          onClick={() => {
-            if (courseId) unlock(courseId);
-            setDone(true);
-          }}
-          variant="primary"
-          full
-        >
-          ادفع الآن
-        </Button>
+function PlanCard({ plan }: { plan: SubscriptionPlan }) {
+  return (
+    <div className={`rounded-[20px] bg-surface p-4 shadow-card ${plan.isFeatured ? "border border-line/5" : ""}`}>
+      <div className="flex items-start gap-2">
+        <p className="flex-1 text-[15px] font-extrabold leading-[1.35] text-ink">{plan.name || "خطة اشتراك"}</p>
+        {plan.isFeatured && (
+          <Badge>
+            <Sparkles className="h-3 w-3" /> الأفضل
+          </Badge>
+        )}
+      </div>
+      <div className="mt-2 flex items-end gap-2">
+        <span className="text-[19px] font-extrabold leading-[1.2] text-brand">{formatIQD(plan.price)}</span>
+        {plan.compareAtPrice && (
+          <span className="mb-0.5 text-[12.5px] font-semibold leading-[1.2] text-ink-faint line-through">
+            {formatIQD(plan.compareAtPrice)}
+          </span>
+        )}
+      </div>
+      {plan.description && <p className="mt-2 text-[12.5px] font-medium leading-[1.7] text-ink-soft">{plan.description}</p>}
+      <div className="mt-3 space-y-1.5">
+        {plan.includesAllCourses ? (
+          <Feature icon={InfinityIcon} label="وصول لكل الكورسات" emphasis />
+        ) : (
+          plan.courseCount && <Feature icon={LibraryBig} label={`${plan.courseCount} كورس ضمن الحزمة`} />
+        )}
+        {plan.durationDays > 0 && <Feature icon={CalendarDays} label={`لمدة ${plan.durationDays} يوم`} />}
       </div>
     </div>
   );
 }
 
-export default function SubscribeScreen() {
+function Feature({ icon: IconCmp, label, emphasis = false }: { icon: LucideIcon; label: string; emphasis?: boolean }) {
   return (
-    <Suspense fallback={<div className="p-6 text-center text-ink-faint">جارٍ التحميل...</div>}>
-      <SubscribeInner />
-    </Suspense>
+    <div className={`flex items-center gap-2 text-[12.5px] leading-[1.4] ${emphasis ? "font-extrabold text-success" : "font-medium text-ink-soft"}`}>
+      <IconCmp className="h-[15px] w-[15px] shrink-0" />
+      <span>{label}</span>
+    </div>
   );
 }

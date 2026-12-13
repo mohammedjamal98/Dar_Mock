@@ -1,141 +1,176 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Search, MapPinOff, Navigation, LocateFixed, Loader2, AlertTriangle } from "lucide-react";
-import { agents, agentProvinces, agentLocationLine, haversineKm } from "@/lib/mock";
+import { useEffect, useMemo, useState } from "react";
+import { Search, X, MapPinOff, Navigation, LocateFixed, ListRestart, MapPin, Check } from "lucide-react";
+import { agentProvinces, directoryAgents, locationLine } from "@/lib/data/agents";
 import Header from "@/components/Header";
 import AgentCard from "@/components/AgentCard";
-import { Chip, EmptyState } from "@/components/ui";
+import { Button, Chip, EmptyState } from "@/components/ui";
+import { SkeletonList, useFakeLoad } from "@/components/commerce/kit";
 
+/**
+ * Port of Flutter `agents_screen.dart` — «وكلاء الأعرجي».
+ *
+ * The app ships no geolocation plugin, so «الأقرب إليّ» opens a governorate
+ * picker sheet instead of sorting by distance. Search (debounced) and the
+ * province filter both narrow the list; the count line counts what is shown.
+ */
 export default function AgentsScreen() {
+  const [input, setInput] = useState("");
   const [query, setQuery] = useState("");
-  const [province, setProvince] = useState<string | null>(null);
-  const [loc, setLoc] = useState<{ lat: number; lng: number } | null>(null);
-  const [locating, setLocating] = useState(false);
-  const [locError, setLocError] = useState<string | null>(null);
+  const [provinceId, setProvinceId] = useState<string | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const ready = useFakeLoad();
 
-  // Client-side filter over the whole set — fine for a directory of this size.
-  const filtered = useMemo(() => {
-    const q = query.trim();
-    return agents.filter((a) => {
-      if (province && a.province !== province) return false;
+  // 400ms debounce, like the app.
+  useEffect(() => {
+    const t = setTimeout(() => setQuery(input), 400);
+    return () => clearTimeout(t);
+  }, [input]);
+
+  const selected = agentProvinces.find((p) => p.id === provinceId);
+
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return directoryAgents.filter((a) => {
+      if (provinceId && a.provinceId !== provinceId) return false;
       if (!q) return true;
-      return a.name.includes(q) || agentLocationLine(a).includes(q) || a.agentCode.toLowerCase().includes(q.toLowerCase());
+      return (
+        a.name.toLowerCase().includes(q) ||
+        locationLine(a).toLowerCase().includes(q) ||
+        a.agentCode.toLowerCase().includes(q)
+      );
     });
-  }, [query, province]);
-
-  // Each visible agent paired with its distance from the visitor. With a fix,
-  // the list is re-ordered nearest-first; agents without a pin sink to the end.
-  const displayed = useMemo(() => {
-    const withDistance = filtered.map((agent) => ({
-      agent,
-      distanceKm:
-        loc && agent.latitude != null && agent.longitude != null
-          ? haversineKm(loc.lat, loc.lng, agent.latitude, agent.longitude)
-          : null,
-    }));
-    if (!loc) return withDistance;
-    return withDistance.sort((x, y) => {
-      if (x.distanceKm == null) return 1;
-      if (y.distanceKm == null) return -1;
-      return x.distanceKm - y.distanceKm;
-    });
-  }, [filtered, loc]);
-
-  function findNearest() {
-    if (!("geolocation" in navigator)) {
-      setLocError("متصفحك لا يدعم تحديد الموقع.");
-      return;
-    }
-    setLocating(true);
-    setLocError(null);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setLoc({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-        setLocating(false);
-      },
-      (err) => {
-        setLocating(false);
-        setLocError(
-          err.code === err.PERMISSION_DENIED
-            ? "تم رفض إذن الموقع. فعّله من إعدادات المتصفح."
-            : "تعذّر تحديد موقعك. حاول مرة أخرى."
-        );
-      },
-      { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 }
-    );
-  }
+  }, [query, provinceId]);
 
   return (
     <div className="flex h-full flex-col bg-surface-muted">
       <Header title="وكلاء الأعرجي" subtitle="اعثر على أقرب وكيل إليك" />
 
-      <div className="shrink-0 border-b border-line/5 bg-surface px-4 pb-3 pt-3">
-        <div className="flex items-center gap-2 rounded-2xl bg-surface-muted px-4 py-2.5">
-          <Search className="h-[18px] w-[18px] text-ink-faint" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="ابحث بالاسم أو المدينة أو الرمز..."
-            className="w-full bg-transparent text-[13.5px] font-medium text-ink outline-none placeholder:text-ink-faint"
-          />
+      {/* Filters */}
+      <div className="shrink-0 border-b border-line/5 bg-surface pb-2.5 pt-3">
+        <div className="px-4">
+          <label className="flex h-11 items-center gap-2 rounded-2xl border border-line/10 bg-surface px-3 focus-within:border-brand">
+            <Search className="h-[18px] w-[18px] shrink-0 text-ink-faint" />
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && setQuery(input)}
+              placeholder="ابحث بالاسم أو المدينة أو الرمز..."
+              className="min-w-0 flex-1 bg-transparent text-[13.5px] font-medium text-ink outline-none placeholder:text-ink-faint"
+            />
+            {input && (
+              <button aria-label="مسح" onClick={() => setInput("")} className="tap text-ink-faint">
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </label>
         </div>
 
-        <button
-          onClick={loc ? () => setLoc(null) : findNearest}
-          disabled={locating}
-          className={`tap mt-2.5 flex w-full items-center justify-center gap-2 rounded-2xl py-2.5 text-[13px] font-extrabold transition disabled:opacity-60 ${
-            loc ? "bg-surface-muted text-ink" : "bg-brand-500 text-white"
-          }`}
-        >
-          {locating ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" /> جارٍ تحديد موقعك…
-            </>
-          ) : loc ? (
-            <>
-              <Navigation className="h-4 w-4 text-brand" /> مرتّبة حسب المسافة — عرض الكل
-            </>
+        <div className="mt-2.5 px-4">
+          {selected ? (
+            <Button variant="ghost" full onClick={() => setProvinceId(null)}>
+              <Navigation className="h-5 w-5" /> وكلاء {selected.name} — عرض الكل
+            </Button>
           ) : (
-            <>
-              <LocateFixed className="h-4 w-4" /> الأقرب إليّ
-            </>
+            <Button variant="primary" full onClick={() => setSheetOpen(true)}>
+              <LocateFixed className="h-5 w-5" /> الأقرب إليّ
+            </Button>
           )}
-        </button>
+        </div>
 
-        {locError && (
-          <p className="mt-2 flex items-center gap-1.5 text-[11.5px] font-semibold text-gold">
-            <AlertTriangle className="h-4 w-4 shrink-0" /> {locError}
-          </p>
-        )}
-
-        <div className="-mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 no-scrollbar">
-          <Chip as="button" active={province === null} onClick={() => setProvince(null)}>
+        <div className="no-scrollbar mt-2.5 flex gap-2 overflow-x-auto px-4">
+          <Chip as="button" active={provinceId == null} onClick={() => setProvinceId(null)}>
             كل المحافظات
           </Chip>
           {agentProvinces.map((p) => (
-            <Chip key={p} as="button" active={province === p} onClick={() => setProvince(p)}>
-              {p}
+            <Chip key={p.id} as="button" active={provinceId === p.id} onClick={() => setProvinceId(provinceId === p.id ? null : p.id)}>
+              {p.name}
             </Chip>
           ))}
         </div>
       </div>
 
       <div className="scroll-area flex-1">
-        {displayed.length > 0 ? (
-          <div className="space-y-2.5 p-4">
-            <p className="px-1 text-[12px] font-semibold text-ink-faint">{displayed.length} وكيل</p>
-            {displayed.map((e) => (
-              <AgentCard key={e.agent.id} agent={e.agent} distanceKm={e.distanceKm} />
-            ))}
+        {!ready ? (
+          <SkeletonList count={4} itemHeight={128} />
+        ) : list.length === 0 ? (
+          <div>
+            <EmptyState
+              icon={<MapPinOff className="h-7 w-7" />}
+              title={provinceId == null ? "لا يوجد وكلاء" : "لا يوجد وكلاء في هذه المحافظة بعد"}
+              body="جرّب كلمات أخرى أو أزل الفلتر."
+            />
+            {provinceId != null && (
+              <div className="px-10">
+                <Button variant="soft" full onClick={() => setProvinceId(null)}>
+                  <ListRestart className="h-5 w-5" /> عرض كل المحافظات
+                </Button>
+              </div>
+            )}
           </div>
         ) : (
-          <EmptyState
-            icon={<MapPinOff className="h-7 w-7" />}
-            title={province ? "لا يوجد وكلاء في هذه المحافظة بعد" : "لا يوجد وكلاء"}
-            body="جرّب كلمات أخرى أو أزل الفلتر."
-          />
+          <div className="space-y-2.5 px-4 pb-6 pt-3">
+            <p className="ps-1 pb-0.5 text-[12px] font-semibold text-ink-faint">{list.length} وكيل</p>
+            {list.map((a) => (
+              <AgentCard key={a.id} agent={a} />
+            ))}
+          </div>
         )}
+      </div>
+
+      {sheetOpen && (
+        <ProvinceSheet
+          selectedId={provinceId}
+          onClose={() => setSheetOpen(false)}
+          onPick={(id) => {
+            setProvinceId(id);
+            setSheetOpen(false);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+/** `province_picker_sheet.dart` — all eighteen governorates at once. */
+function ProvinceSheet({
+  selectedId,
+  onPick,
+  onClose,
+}: {
+  selectedId: string | null;
+  onPick: (id: string | null) => void;
+  onClose: () => void;
+}) {
+  const rows = [{ id: null as string | null, name: "كل المحافظات" }, ...agentProvinces];
+  return (
+    <div className="absolute inset-0 z-40 flex flex-col justify-end">
+      <button aria-label="إغلاق" onClick={onClose} className="fade-in absolute inset-0 bg-black/50" />
+      <div className="sheet-in relative flex max-h-[78%] flex-col rounded-t-[28px] bg-surface px-4 pb-2 pt-2.5">
+        <div className="mx-auto h-1 w-10 rounded-full bg-line/10" />
+        <p className="mt-3.5 text-[16px] font-extrabold leading-[1.4] text-ink">اختر محافظتك</p>
+        <p className="mt-1 text-[12.5px] font-medium leading-[1.6] text-ink-soft">نعرض لك وكلاء المحافظة التي تختارها.</p>
+        <div className="no-scrollbar mt-3 flex-1 space-y-1.5 overflow-y-auto pb-3">
+          {rows.map((r) => {
+            const on = selectedId === r.id;
+            return (
+              <button
+                key={r.id ?? "all"}
+                onClick={() => onPick(r.id)}
+                className={`tap flex w-full items-center gap-2.5 rounded-2xl px-3.5 py-3 text-start ${
+                  on ? "border border-brand/35 bg-brand-50" : "bg-surface-muted"
+                }`}
+              >
+                <MapPin className={`h-4 w-4 shrink-0 ${on ? "text-brand" : "text-ink-faint"}`} />
+                <span className={`min-w-0 flex-1 truncate text-[13.5px] ${on ? "font-extrabold text-brand" : "font-semibold text-ink"}`}>
+                  {r.name}
+                </span>
+                {on && <Check className="h-[17px] w-[17px] text-brand" />}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

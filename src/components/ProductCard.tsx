@@ -1,61 +1,75 @@
 "use client";
 
 import Link from "next/link";
-import { Star, Plus, Check } from "lucide-react";
-import { useState } from "react";
+import { BookOpen, PackageX } from "lucide-react";
 import type { Product } from "@/lib/mock";
-import { getCategory, discountPct, formatIQD } from "@/lib/mock";
-import { useCart } from "@/lib/cart";
-import Icon from "./Icon";
+import { discountPct, formatIQD } from "@/lib/mock";
+import { copy, isSoldOut } from "@/lib/data/store";
+import ProductHeart from "./ProductHeart";
 
+/**
+ * The product artwork with the badges the store card puts over it — the app's
+ * `ProductCover`. A fixed-height cover (the caller sets it), the same height
+ * with or without artwork, so a grid stays on one baseline.
+ */
 export function ProductCover({
   product,
   className = "",
-  iconClassName = "h-9 w-9",
+  iconClassName = "h-[34px] w-[34px]",
 }: {
   product: Product;
   className?: string;
   iconClassName?: string;
 }) {
-  const cat = getCategory(product.categoryId);
   const off = discountPct(product);
+  const soldOut = isSoldOut(product);
   return (
-    <div
-      className={`relative flex items-center justify-center ${
-        product.image ? "bg-white" : `bg-gradient-to-br ${product.gradient}`
-      } ${className}`}
-    >
+    <div className={`relative w-full overflow-hidden ${className}`}>
       {product.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={product.image} alt={product.name} className="h-full w-full bg-white object-cover" />
+          {/* A whisper of a scrim so a bright cover does not collide with the info panel. */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-line/[0.12] via-transparent to-transparent" />
+        </>
       ) : (
-        cat && <Icon name={cat.icon} className={`text-white/85 ${iconClassName}`} strokeWidth={1.7} />
+        <div className="relative flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-500 to-brand-700">
+          <span className="absolute -end-6 -top-6 h-[110px] w-[110px] rounded-full bg-white/[0.08]" />
+          <BookOpen className={`relative text-white/90 ${iconClassName}`} strokeWidth={1.8} />
+        </div>
       )}
       {off > 0 && (
-        <span className="absolute right-2 top-2 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-brand shadow">
-          −{off}%
+        <span className="absolute start-2 top-2 rounded-full bg-brand-500 px-2 py-[3px] text-[10px] font-extrabold leading-tight text-white shadow-card">
+          −{off}٪
         </span>
       )}
-      {product.isNew && off === 0 && (
-        <span className="absolute right-2 top-2 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-success shadow">
-          جديد
+      {product.featured && off === 0 && (
+        <span className="absolute start-2 top-2 rounded-full bg-gold-fill px-2 py-[3px] text-[10px] font-extrabold leading-tight text-white shadow-card">
+          {copy.featured}
         </span>
+      )}
+      {soldOut && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-surface/[0.62]">
+          <span className="inline-flex items-center gap-[5px] rounded-full bg-ink/85 px-2.5 py-[5px] text-[10.5px] font-extrabold leading-tight text-surface">
+            <PackageX className="h-[13px] w-[13px]" />
+            {copy.outOfStock}
+          </span>
+        </div>
       )}
     </div>
   );
 }
 
-/** Badge-free square thumbnail for cart rows, order lines and summaries. */
+/** A square badge-free thumbnail — cart rows, order lines, summaries. Size it with `className`. */
 export function ProductThumb({
   product,
-  className = "",
+  className = "h-16 w-16",
   iconClassName = "h-6 w-6",
 }: {
   product: Product;
   className?: string;
   iconClassName?: string;
 }) {
-  const cat = getCategory(product.categoryId);
   if (product.image) {
     // eslint-disable-next-line @next/next/no-img-element
     return (
@@ -68,54 +82,70 @@ export function ProductThumb({
   }
   return (
     <div
-      className={`flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${product.gradient} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 ${className}`}
     >
-      {cat && <Icon name={cat.icon} className={`text-white/85 ${iconClassName}`} strokeWidth={1.7} />}
+      <BookOpen className={`text-white/85 ${iconClassName}`} strokeWidth={1.8} />
     </div>
   );
 }
 
-export function ProductCard({ product, wide = false }: { product: Product; wide?: boolean }) {
-  const { add } = useCart();
-  const [added, setAdded] = useState(false);
-
-  const onAdd = (e: React.MouseEvent) => {
-    e.preventDefault();
-    add(product.id);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1200);
-  };
-
+/**
+ * The store's product card — the app's `ProductCard`: cover, name, price with
+ * its struck-through "was". No quick add-to-cart (a booklet has variants and a
+ * stock state worth reading first); the card's one job is to open the product.
+ *
+ * Fixed parts: a 148px cover over a 96px info block (244 total), 168px wide on
+ * a rail. `wide` fills its grid cell.
+ */
+export function ProductCard({
+  product,
+  wide = false,
+  showWishlist = false,
+}: {
+  product: Product;
+  wide?: boolean;
+  /** Not in the app's store card — opt-in only. */
+  showWishlist?: boolean;
+}) {
+  const soldOut = isSoldOut(product);
   return (
     <Link
       href={`/product/${product.id}`}
-      className={`tap block overflow-hidden rounded-xl2 bg-surface shadow-card ${wide ? "w-full" : "w-[160px] shrink-0"}`}
+      className={`tap relative block overflow-hidden rounded-xl2 border border-line/5 bg-surface shadow-card ${
+        wide ? "w-full" : "w-[168px] shrink-0"
+      }`}
     >
-      {/* Booklet mock-ups are square artwork; the plain gradient tile stays short. */}
-      <ProductCover product={product} className={product.image ? "aspect-square w-full" : "h-28 w-full"} />
-      <div className="p-3">
-        <p className="line-clamp-2 min-h-[36px] text-[13px] font-extrabold leading-snug text-ink">{product.name}</p>
-        <div className="mt-1 flex items-center gap-1 text-[11px] font-bold text-gold">
-          <Star className="h-3.5 w-3.5 fill-gold text-gold" />
-          {product.rating.toFixed(1)}
-          <span className="font-semibold text-ink-faint">({product.reviews})</span>
-        </div>
-        <div className="mt-2 flex items-end justify-between">
-          <div>
-            <p className="text-[13.5px] font-extrabold text-brand">{formatIQD(product.price)}</p>
-            {product.compareAtPrice && (
-              <p className="text-[11px] font-semibold text-ink-faint line-through">
-                {formatIQD(product.compareAtPrice)}
-              </p>
-            )}
-          </div>
-          <button
-            onClick={onAdd}
-            aria-label="أضف للسلة"
-            className={`tap flex h-8 w-8 items-center justify-center rounded-xl text-white ${added ? "bg-success-fill" : "bg-brand-500"}`}
-          >
-            {added ? <Check className="h-4 w-4" strokeWidth={3} /> : <Plus className="h-4 w-4" strokeWidth={3} />}
-          </button>
+      <ProductCover product={product} className="h-[148px]" />
+      {showWishlist && (
+        <span className="absolute end-2 top-2">
+          <ProductHeart productId={product.id} size={30} />
+        </span>
+      )}
+      <div className="flex h-[96px] flex-col px-3 py-2.5">
+        <p
+          className={`line-clamp-2 flex-1 text-[13px] font-extrabold leading-[1.35] ${
+            soldOut ? "text-ink-soft" : "text-ink"
+          }`}
+        >
+          {product.name}
+        </p>
+        <div className="mt-1.5">
+          {product.price <= 0 ? (
+            <p className="truncate text-[12px] font-bold leading-tight text-ink-soft">{copy.priceOnRequest}</p>
+          ) : (
+            <div className="flex min-w-0 items-end gap-1.5">
+              <span
+                className={`truncate text-[14px] font-extrabold leading-tight ${soldOut ? "text-ink-soft" : "text-brand"}`}
+              >
+                {formatIQD(product.price)}
+              </span>
+              {product.compareAtPrice && product.compareAtPrice > product.price && (
+                <span className="truncate text-[10.5px] font-semibold leading-snug text-ink-faint line-through">
+                  {formatIQD(product.compareAtPrice)}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </Link>

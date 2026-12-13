@@ -17,13 +17,13 @@ export default function SignInGate({
   return (
     <div className={`flex flex-col items-center px-8 text-center ${inline ? "py-8" : "flex-1 justify-center py-12"}`}>
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand">
-        <UserPlus className="h-8 w-8" strokeWidth={1.9} />
+        <UserPlus className="h-[30px] w-[30px]" strokeWidth={1.9} />
       </div>
       <p className="text-[16px] font-extrabold text-ink">{title}</p>
-      <p className="mt-1.5 text-[13px] font-medium leading-relaxed text-ink-soft">{body}</p>
+      <p className="mt-1.5 text-[13px] font-medium leading-[1.65] text-ink-soft">{body}</p>
       <div className="mt-5 w-full max-w-[240px]">
-        <Button href="/onboarding" variant="primary" full>
-          <LogIn className="h-5 w-5" /> تسجيل الدخول
+        <Button href="/login" variant="primary" full>
+          <LogIn className="h-[18px] w-[18px]" /> تسجيل الدخول
         </Button>
       </div>
     </div>

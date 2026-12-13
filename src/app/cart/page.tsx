@@ -1,135 +1,120 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { Trash2, Minus, Plus, Ticket, ShoppingBag, Check } from "lucide-react";
-import { getProduct, formatIQD, deliveryFee, freeDeliveryOver, coupons } from "@/lib/mock";
+import { Info, Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
+import { formatIQD, getProduct } from "@/lib/mock";
 import { useCart } from "@/lib/cart";
+import { useSession } from "@/lib/session";
+import { copy, deliveryPreview } from "@/lib/data/store";
 import Header from "@/components/Header";
-import { Button, EmptyState } from "@/components/ui";
 import { ProductThumb } from "@/components/ProductCard";
+import { Button, EmptyState } from "@/components/ui";
 
+/**
+ * The app's `CartScreen` — guest-friendly (a session cart); only checkout
+ * needs an account, so a guest's "checkout" goes to sign-in. Delivery is not
+ * in the total: it is priced at checkout against the address's province.
+ */
 export default function CartScreen() {
   const { lines, setQty, remove, subtotal } = useCart();
-  const [code, setCode] = useState("");
-  const [applied, setApplied] = useState<(typeof coupons)[number] | null>(null);
-
-  const applyCoupon = () => {
-    const found = coupons.find((c) => c.code === code.trim().toUpperCase());
-    setApplied(found ?? null);
-    if (!found) setCode("");
-  };
-
-  const baseDelivery = subtotal >= freeDeliveryOver || subtotal === 0 ? 0 : deliveryFee;
-  const freeShip = applied?.code === "FREESHIP";
-  const percentOff = applied?.type === "percent" ? Math.round((subtotal * applied.value) / 100) : 0;
-  const delivery = freeShip ? 0 : baseDelivery;
-  const total = Math.max(0, subtotal - percentOff + delivery);
-
-  if (lines.length === 0) {
-    return (
-      <div className="flex h-full flex-col bg-surface-muted">
-        <Header title="سلة التسوق" />
-        <div className="scroll-area flex-1 pb-6">
-          <EmptyState icon={<ShoppingBag className="h-7 w-7" />} title="سلتك فارغة" body="تصفّح المتجر وأضف منتجاتك." />
-          <div className="px-8">
-            <Button href="/store" variant="primary" full>
-              تصفّح المتجر
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const { signedIn } = useSession();
+  const delivery = deliveryPreview(subtotal);
 
   return (
     <div className="flex h-full flex-col bg-surface-muted">
-      <Header title="سلة التسوق" subtitle={`${lines.length} منتج`} />
+      <Header title={copy.cartTitle} subtitle={lines.length ? copy.productCount(lines.length) : undefined} />
+
       <div className="scroll-area flex-1">
-        <div className="space-y-3 px-4 pt-3">
-          {lines.map((l) => {
-            const p = getProduct(l.productId);
-            if (!p) return null;
-            return (
-              <div key={l.productId} className="flex gap-3 rounded-xl2 bg-surface p-3 shadow-card">
-                <Link href={`/product/${p.id}`} className="tap shrink-0">
-                  <ProductThumb product={p} className="h-20 w-20" iconClassName="h-8 w-8" />
-                </Link>
-                <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-[13.5px] font-extrabold leading-snug text-ink">{p.name}</p>
-                  <p className="mt-1 text-[14px] font-extrabold text-brand">{formatIQD(p.price)}</p>
-                  <div className="mt-2 flex items-center justify-between">
-                    <div className="flex items-center gap-1 rounded-xl bg-surface-muted p-0.5">
+        {lines.length === 0 ? (
+          <div>
+            <EmptyState icon={<ShoppingBag className="h-7 w-7" />} title={copy.emptyCart} body={copy.emptyCartBody} />
+            <div className="px-8">
+              <Button href="/store" full>
+                {copy.browseStore}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-3 px-4 pb-4 pt-3">
+            {lines.map((l) => {
+              const p = getProduct(l.productId);
+              if (!p) return null;
+              return (
+                <div key={l.productId} className="flex items-start gap-3 rounded-xl2 bg-surface p-3 shadow-card">
+                  <ProductThumb product={p} className="h-20 w-20" iconClassName="h-7 w-7" />
+                  <div className="min-w-0 flex-1">
+                    <p className="line-clamp-2 text-[13.5px] font-extrabold leading-[1.3] text-ink">{p.name}</p>
+                    <p className="mt-1 text-[14px] font-extrabold text-brand">{formatIQD(p.price)}</p>
+                    <div className="mt-2 flex items-center justify-between">
+                      <div className="flex items-center rounded-xl bg-surface-muted p-0.5">
+                        <button
+                          aria-label="إنقاص"
+                          onClick={() => setQty(p.id, l.qty - 1)}
+                          className="tap flex h-7 w-7 items-center justify-center rounded-lg bg-surface text-ink shadow-card"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="w-6 text-center text-[13px] font-extrabold text-ink">{l.qty}</span>
+                        <button
+                          aria-label="زيادة"
+                          onClick={() => setQty(p.id, l.qty + 1)}
+                          className="tap flex h-7 w-7 items-center justify-center rounded-lg bg-surface text-ink shadow-card"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
                       <button
-                        onClick={() => setQty(l.productId, l.qty - 1)}
-                        className="tap flex h-7 w-7 items-center justify-center rounded-lg bg-surface text-ink shadow-sm"
+                        aria-label="حذف"
+                        onClick={() => remove(p.id)}
+                        className="tap flex h-8 w-8 items-center justify-center text-brand"
                       >
-                        <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="w-6 text-center text-[13px] font-extrabold text-ink">{l.qty}</span>
-                      <button
-                        onClick={() => setQty(l.productId, l.qty + 1)}
-                        className="tap flex h-7 w-7 items-center justify-center rounded-lg bg-surface text-ink shadow-sm"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
+                        <Trash2 className="h-[18px] w-[18px]" />
                       </button>
                     </div>
-                    <button onClick={() => remove(l.productId)} className="tap flex h-8 w-8 items-center justify-center rounded-xl text-brand hover:bg-brand-50">
-                      <Trash2 className="h-5 w-5" />
-                    </button>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
+        )}
+      </div>
 
-          {/* Coupon */}
-          <div className="rounded-xl2 bg-surface p-3 shadow-card">
-            <div className="flex items-center gap-2">
-              <Ticket className="h-5 w-5 text-brand" />
-              <input
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                placeholder="أدخل كود الخصم (STUDENT10)"
-                className="w-full bg-transparent text-[13px] font-bold text-ink outline-none placeholder:text-ink-faint"
-              />
-              <button onClick={applyCoupon} className="tap rounded-xl bg-brand-50 px-3 py-1.5 text-[12.5px] font-extrabold text-brand">
-                تطبيق
-              </button>
+      {lines.length > 0 && (
+        <div className="border-t border-line/5 bg-surface px-4 py-3">
+          {delivery.isFree ? (
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-[5px] text-[13px] font-semibold text-ink-soft">
+                <Truck className="h-3.5 w-3.5" />
+                {copy.deliveryFee}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="text-[11.5px] font-medium text-ink-faint line-through">{formatIQD(delivery.defaultFee)}</span>
+                <span className="text-[13px] font-bold text-success">{copy.freeDeliveryBadge}</span>
+              </span>
             </div>
-            {applied && (
-              <p className="mt-2 flex items-center gap-1 text-[12px] font-bold text-success">
-                <Check className="h-4 w-4" /> تم تطبيق: {applied.label}
-              </p>
-            )}
+          ) : (
+            <div>
+              <div className="flex items-start gap-[5px]">
+                <Info className="mt-px h-3.5 w-3.5 shrink-0 text-ink-soft" />
+                <p className="flex-1 text-[12px] font-medium text-ink-soft">{copy.deliveryAtCheckout}</p>
+              </div>
+              {delivery.remaining > 0 && (
+                <p className="mt-1 text-[11.5px] font-semibold text-brand">
+                  {copy.freeDeliveryAmountHint(formatIQD(delivery.remaining))}
+                </p>
+              )}
+            </div>
+          )}
+          <div className="mt-2.5 flex items-center justify-between">
+            <span className="text-[15px] font-extrabold text-ink">{copy.subtotal}</span>
+            <span className="text-[18px] font-extrabold text-brand">{formatIQD(subtotal)}</span>
+          </div>
+          <div className="mt-2.5">
+            <Button href={signedIn ? "/checkout" : "/login"} full>
+              {copy.checkout}
+            </Button>
           </div>
         </div>
-      </div>
-
-      {/* Summary + checkout */}
-      <div className="shrink-0 border-t border-line/5 bg-surface p-4">
-        <div className="mb-2 space-y-1.5">
-          <Row label="المجموع الفرعي" value={formatIQD(subtotal)} />
-          {percentOff > 0 && <Row label="الخصم" value={`− ${formatIQD(percentOff)}`} accent="green" />}
-          <Row label="التوصيل" value={delivery === 0 ? "مجاني" : formatIQD(delivery)} accent={delivery === 0 ? "green" : undefined} />
-          <div className="flex items-center justify-between border-t border-line/5 pt-2">
-            <span className="text-[15px] font-extrabold text-ink">الإجمالي</span>
-            <span className="text-[18px] font-extrabold text-brand">{formatIQD(total)}</span>
-          </div>
-        </div>
-        <Button href="/checkout" variant="primary" full>
-          إتمام الشراء
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-function Row({ label, value, accent }: { label: string; value: string; accent?: "green" }) {
-  return (
-    <div className="flex items-center justify-between">
-      <span className="text-[13px] font-semibold text-ink-soft">{label}</span>
-      <span className={`text-[13.5px] font-bold ${accent === "green" ? "text-success" : "text-ink"}`}>{value}</span>
+      )}
     </div>
   );
 }

@@ -1,121 +1,79 @@
 "use client";
 
-import { notFound } from "next/navigation";
-import { Users, BookMarked, GraduationCap } from "lucide-react";
-import {
-  getTeacherBySlug,
-  getSubject,
-  productsOfTeacher,
-  courses,
-  teachersOfSubject,
-} from "@/lib/mock";
-import Header from "@/components/Header";
-import CartButton from "@/components/CartButton";
-import { Avatar, Rating, SectionHeader, Badge } from "@/components/ui";
-import { ProductCard } from "@/components/ProductCard";
-import { CourseCard } from "@/components/CourseCard";
-import { TeacherCard } from "@/components/TeacherCard";
+import { BookOpen, CirclePlay, Facebook, Instagram, Send, Users } from "lucide-react";
+import { getTeacherBySlug, productsOfTeacher } from "@/lib/mock";
+import { copy, teacherProductCount, teacherSocials } from "@/lib/data/store";
+import EntityProductsScreen from "@/components/EntityProductsScreen";
+import { Badge } from "@/components/ui";
 
-export default function TeacherProfile({ params }: { params: { slug: string } }) {
+/** The app's `TeacherDetailScreen` — cover + hanging portrait, counts, socials, bio, then the products grid. */
+export default function TeacherDetail({ params }: { params: { slug: string } }) {
   const teacher = getTeacherBySlug(params.slug);
-  if (!teacher) return notFound();
+  if (!teacher) {
+    return <EntityProductsScreen title={copy.teachers} header={null} products={[]} />;
+  }
+  const s = teacherSocials(teacher);
+  const socials = [
+    { icon: Instagram, url: s.instagram },
+    { icon: Send, url: s.telegram },
+    { icon: CirclePlay, url: s.youTube },
+    { icon: Facebook, url: s.facebook },
+  ].filter((x) => !!x.url);
+  const productCount = teacherProductCount(teacher);
 
-  const subject = getSubject(teacher.subjectId);
-  const booklets = productsOfTeacher(teacher.id);
-  const taught = courses.filter((c) => c.teacherId === teacher.id);
-  const peers = teachersOfSubject(teacher.subjectId).filter((t) => t.id !== teacher.id);
-
-  return (
-    <div className="flex h-full flex-col bg-surface-muted">
-      <Header title={teacher.name} right={<CartButton />} />
-
-      <div className="scroll-area flex-1 pb-6">
-        {/* Cover banner (16:5 artwork straight from the print team) */}
-        {teacher.cover ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={teacher.cover} alt={teacher.name} className="aspect-[16/5] w-full object-cover" />
-        ) : (
-          <div className="aspect-[16/5] w-full bg-gradient-to-l from-brand-500 to-brand-700" />
-        )}
-
-        <div className="space-y-6 px-4">
-          {/* Identity card, pulled up over the cover */}
-          <div className="-mt-8 flex items-end gap-3">
-            <Avatar
-              initial={teacher.initial}
-              src={teacher.image}
-              alt={teacher.name}
-              className="h-20 w-20 text-[28px] ring-4 ring-surface-muted"
-            />
-            <div className="min-w-0 flex-1 pb-1">
-              <h1 className="truncate text-[17px] font-extrabold text-ink">{teacher.name}</h1>
-              <p className="truncate text-[12.5px] font-medium text-ink-soft">{teacher.title}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {subject && <Badge tone="brand">{subject.name}</Badge>}
-            <Badge tone="amber">
-              <Rating value={teacher.rating} />
-            </Badge>
-            <Badge tone="gray">
-              <Users className="h-3.5 w-3.5" />
-              {teacher.students.toLocaleString("en-US")} طالب
-            </Badge>
-          </div>
-
-          <p className="text-[13.5px] font-medium leading-relaxed text-ink-soft">{teacher.bio}</p>
-
-          {booklets.length > 0 && (
-            <section>
-              <SectionHeader title="ملازم الأستاذ" actionLabel="المتجر" href="/store" />
-              <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
-                {booklets.map((p) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
+  const header = (
+    <div>
+      <div className="relative">
+        <div className="aspect-[16/5] w-full bg-gradient-to-l from-brand-500 to-brand-700">
+          {teacher.cover && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={teacher.cover} alt="" className="h-full w-full object-cover" />
+          )}
+        </div>
+        <div className="h-12" />
+        <div className="absolute inset-x-4 bottom-0 flex items-end gap-3">
+          <div className="h-[88px] w-[88px] shrink-0 rounded-full bg-surface-muted p-1 shadow-card">
+            {teacher.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={teacher.image} alt={teacher.name} className="h-full w-full rounded-full object-cover" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-[30px] font-extrabold text-white">
+                {teacher.name.charAt(0)}
               </div>
-            </section>
-          )}
-
-          {taught.length > 0 && (
-            <section>
-              <SectionHeader title="كورساته" actionLabel="كل الكورسات" href="/courses" />
-              <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
-                {taught.map((c) => (
-                  <CourseCard key={c.id} course={c} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {booklets.length === 0 && taught.length === 0 && (
-            <div className="flex items-center gap-3 rounded-xl2 border border-line/5 bg-surface p-4 shadow-card">
-              <BookMarked className="h-5 w-5 shrink-0 text-brand" />
-              <p className="text-[12.5px] font-medium text-ink-soft">
-                إصدارات الأستاذ راح تنزل قريباً على المتجر — تابعنا.
-              </p>
-            </div>
-          )}
-
-          {peers.length > 0 && (
-            <section>
-              <SectionHeader title={`مدرسو ${subject?.name ?? "المادة"}`} actionLabel="كل المدرسين" href="/teachers" />
-              <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 no-scrollbar">
-                {peers.map((t) => (
-                  <TeacherCard key={t.id} teacher={t} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          <div className="flex items-start gap-3 rounded-xl2 bg-brand-50 p-4">
-            <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
-            <p className="text-[12.5px] font-medium text-ink-soft">
-              المدرسون بدار الأعرجي كتالوج فقط — ما يسجّلون دخول بالتطبيق، الطالب يوصلهم عبر الملازم والكورسات.
-            </p>
+            )}
           </div>
+          <h2 className="line-clamp-2 min-w-0 flex-1 pb-1 text-[17px] font-extrabold leading-[1.3] text-ink">{teacher.name}</h2>
         </div>
       </div>
+      <div className="mt-4 flex flex-wrap gap-2 px-4">
+        <Badge tone="brand">
+          <BookOpen className="h-3 w-3" />
+          {productCount} {copy.products}
+        </Badge>
+        <Badge tone="gray">
+          <Users className="h-3 w-3" />
+          {teacher.students}
+        </Badge>
+      </div>
+      {socials.length > 0 && (
+        <div className="mt-3 flex gap-2 px-4">
+          {socials.map(({ icon: I, url }) => (
+            <a
+              key={url}
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              className="tap flex h-10 w-10 items-center justify-center rounded-[14px] bg-surface-muted text-ink-soft"
+            >
+              <I className="h-[19px] w-[19px]" />
+            </a>
+          ))}
+        </div>
+      )}
+      {teacher.bio && <p className="mt-4 px-4 text-[13.5px] font-medium leading-[1.65] text-ink-soft">{teacher.bio}</p>}
+      <div className="h-3" />
     </div>
   );
+
+  return <EntityProductsScreen title={teacher.name} header={header} products={productsOfTeacher(teacher.id)} />;
 }

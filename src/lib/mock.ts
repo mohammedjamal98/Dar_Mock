@@ -397,11 +397,14 @@ export const teachers: Teacher[] = [
 ];
 
 // ── Courses ──────────────────────────────────────────────────────────────────
+// Deterministic ids: module evaluation order is identical on server and client,
+// so a counter keeps reloaded /lesson/<id> URLs valid (Math.random() did not).
+let lessonSeq = 0;
 const lessons = (
   items: [string, number, boolean, number][]
 ): Lesson[] =>
   items.map(([title, dur, free, prog], i) => ({
-    id: `l-${Math.random().toString(36).slice(2, 8)}-${i}`,
+    id: `l-${++lessonSeq}-${i}`,
     title,
     durationMin: dur,
     isFree: free,

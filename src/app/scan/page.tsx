@@ -1,132 +1,142 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { ChevronRight, Zap, Images, ScanLine, BadgeCheck, Store } from "lucide-react";
-import { originalCopies } from "@/lib/mock";
+import { CircleAlert, Keyboard, ScanLine, Search, Ticket } from "lucide-react";
+import { DEMO_QR, findCourse, resolveQr, teacherName } from "@/lib/data/learning";
+import type { Course } from "@/lib/mock";
 import QrGlyph from "@/components/QrGlyph";
+import { Button } from "@/components/ui";
+import { LearningScreen, TextField } from "@/components/learning/LearningKit";
 
 /**
- * The camera can't be faked convincingly, so the viewfinder frames a printed QR
- * mock-up: tapping it (or the capture button) "reads" a copy and pushes the
- * thank-you screen. Copies cycle so repeat scans don't always land on the same one.
+ * `scan_screen.dart`. The cover QR only identifies the copy: a hit opens the
+ * course page directly (`LearningFlow.openCourse`), where the locked callout
+ * takes the scratch code. A code printed on more than one copy asks first.
+ *
+ * Mock: tap the viewfinder to "read" the demo cover (DA-2025-MT-084213), or
+ * type a serial — DA-2025-PH-031977 opens physics, DA-2025-CH-060518 is the
+ * ambiguous one.
  */
-export default function ScanScreen() {
+export default function ScanPage() {
   const router = useRouter();
-  const [reading, setReading] = useState(false);
-  const [torch, setTorch] = useState(false);
-  const attempt = useRef(0);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const [manual, setManual] = useState("");
+  const [resolving, setResolving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [ambiguous, setAmbiguous] = useState<Course | null>(null);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const open = (c: Course) => router.push(`/course/${c.id}`);
 
-  const capture = () => {
-    if (reading) return;
-    setReading(true);
-    const copy = originalCopies[attempt.current % originalCopies.length];
-    // A beat of "focusing" before the result — the scan should feel like work.
-    // The counter only moves on the way out, so the framed code doesn't swap
-    // under the sweep line while it is still "reading".
-    timer.current = setTimeout(() => {
-      attempt.current += 1;
-      router.push(`/scan/verified?serial=${encodeURIComponent(copy.serial)}`);
-    }, 900);
+  const resolve = (raw: string) => {
+    const payload = raw.trim();
+    if (!payload || resolving) return;
+    setResolving(true);
+    setError(null);
+    setAmbiguous(null);
+    setTimeout(() => {
+      setResolving(false);
+      const hit = resolveQr(payload);
+      const course = hit && findCourse(hit.courseId);
+      if (!hit || !course) return setError("ما لگينا كورس بهذا الرمز، تأكد من الرمز وحاول مرة أخرى.");
+      if (hit.ambiguous) return setAmbiguous(course);
+      open(course);
+    }, 700);
   };
 
-  const preview = originalCopies[attempt.current % originalCopies.length];
+  const rescan = () => {
+    setError(null);
+    setAmbiguous(null);
+  };
 
   return (
-    <div className="flex h-full flex-col bg-black">
-      {/* Camera chrome */}
-      <div className="flex items-center gap-2 px-3 py-3 text-white">
+    <LearningScreen title="امسح رمز النسخة الأصلية" subtitle="وجّه الكاميرا نحو الرمز على الغلاف">
+      <div className="px-4 pb-8 pt-5">
+        {/* Viewfinder */}
         <button
-          aria-label="رجوع"
-          onClick={() => router.back()}
-          className="tap flex h-9 w-9 items-center justify-center rounded-full bg-white/10"
+          aria-label="امسح الرمز"
+          onClick={() => !error && !ambiguous && resolve(DEMO_QR)}
+          className="relative block aspect-square w-full overflow-hidden rounded-3xl bg-surface-raised"
         >
-          <ChevronRight className="h-6 w-6" strokeWidth={2.4} />
-        </button>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-[16px] font-extrabold">مسح رمز النسخة الأصلية</h1>
-          <p className="text-[11.5px] font-medium text-white/60">وجّه الكاميرا على الرمز الموجود على الغلاف</p>
-        </div>
-        <button
-          aria-label="الفلاش"
-          onClick={() => setTorch((t) => !t)}
-          className={`tap flex h-9 w-9 items-center justify-center rounded-full ${
-            torch ? "bg-white text-black" : "bg-white/10 text-white"
-          }`}
-        >
-          <Zap className="h-5 w-5" />
-        </button>
-      </div>
-
-      {/* Viewfinder */}
-      <div className="relative flex flex-1 items-center justify-center overflow-hidden">
-        {/* Stand-in for the camera feed. */}
-        <div className={`absolute inset-0 bg-gradient-to-b from-slate-700 to-black ${torch ? "opacity-90" : "opacity-70"}`} />
-
-        <button onClick={capture} className="tap relative z-10 flex flex-col items-center">
-          <div className="relative h-[228px] w-[228px] rounded-3xl bg-white p-6 shadow-card">
-            <QrGlyph seed={preview.serial} className="h-full w-full text-slate-700" />
-            {/* Sweep line */}
-            <span className="pointer-events-none absolute inset-x-6 top-0 h-[3px] rounded-full bg-brand-500/90 shadow-[0_0_14px_3px_rgb(186_32_39/0.6)] scan-sweep" />
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-500/30 via-transparent to-black/40" />
+          <div className="absolute left-1/2 top-1/2 flex h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[20px] border-[3px] border-brand-400">
+            <QrGlyph seed={DEMO_QR} className="h-[120px] w-[120px] text-white/25" />
           </div>
-
-          {/* Corner brackets */}
-          <span className="pointer-events-none absolute -inset-3 rounded-[28px]">
-            {[
-              "right-0 top-0 border-l-0 border-b-0 rounded-tr-[22px]",
-              "left-0 top-0 border-r-0 border-b-0 rounded-tl-[22px]",
-              "right-0 bottom-0 border-l-0 border-t-0 rounded-br-[22px]",
-              "left-0 bottom-0 border-r-0 border-t-0 rounded-bl-[22px]",
-            ].map((pos) => (
-              <span key={pos} className={`absolute h-10 w-10 border-4 border-white/85 ${pos}`} />
-            ))}
-          </span>
-
-          <p className="mt-6 text-[13px] font-bold text-white/85">
-            {reading ? "جارٍ قراءة الرمز…" : "اضغط على الرمز لمحاكاة المسح"}
-          </p>
+          {resolving && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/55">
+              <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-white/30 border-t-white" />
+            </div>
+          )}
         </button>
-      </div>
 
-      {/* Actions */}
-      <div className="shrink-0 space-y-3 px-4 pb-5 pt-3">
-        <div className="flex items-center justify-center gap-8">
-          <button
-            aria-label="من الصور"
-            className="tap flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white"
-          >
-            <Images className="h-5 w-5" />
-          </button>
+        {error && (
+          <div className="mt-4 rounded-2xl border border-brand/35 bg-brand-50 p-3.5">
+            <div className="flex items-start gap-2">
+              <CircleAlert className="h-[18px] w-[18px] shrink-0 text-brand" />
+              <p className="flex-1 text-[12.5px] font-semibold leading-[1.5] text-ink">{error}</p>
+            </div>
+            <div className="mt-3">
+              <Button variant="soft" full onClick={rescan}>
+                <ScanLine className="h-[18px] w-[18px]" /> امسح مرة أخرى
+              </Button>
+            </div>
+          </div>
+        )}
 
-          <button
-            onClick={capture}
-            aria-label="مسح"
-            disabled={reading}
-            className="tap flex h-[68px] w-[68px] items-center justify-center rounded-full bg-white text-black ring-4 ring-white/25 disabled:opacity-60"
-          >
-            <ScanLine className="h-8 w-8" strokeWidth={2.2} />
-          </button>
+        {ambiguous && (
+          <div className="mt-4 rounded-2xl border-2 border-gold/40 bg-gold-50 p-3.5">
+            <div className="flex items-start gap-2">
+              <CircleAlert className="h-[18px] w-[18px] shrink-0 text-gold" />
+              <p className="flex-1 text-[12.5px] font-semibold leading-[1.5] text-ink">
+                هذا الرمز مطبوع على أكثر من نسخة. تأكد أن هذا هو الكورس اللي تريده.
+              </p>
+            </div>
+            <p className="mt-2.5 text-[14px] font-extrabold leading-[1.35] text-ink">{ambiguous.title}</p>
+            <p className="text-[12px] font-medium leading-[1.4] text-ink-soft">{teacherName(ambiguous)}</p>
+            <div className="mt-3 space-y-2">
+              <Button full onClick={() => open(ambiguous)}>
+                افتح الكورس
+              </Button>
+              <Button variant="ghost" full onClick={rescan}>
+                امسح مرة أخرى
+              </Button>
+            </div>
+          </div>
+        )}
 
-          <Link
-            href="/scan/verified"
-            aria-label="إدخال الكود يدوياً"
-            className="tap flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white"
-          >
-            <BadgeCheck className="h-5 w-5" />
-          </Link>
+        {/* Manual entry */}
+        <div className="mt-4">
+          <p className="text-[14px] font-extrabold text-ink">أو أدخل الرمز يدوياً</p>
+          <div className="mt-2 flex">
+            <TextField value={manual} onChange={setManual} onSubmit={() => resolve(manual)} placeholder="الرمز المطبوع على الغلاف" icon={Keyboard} ltr />
+          </div>
+          <div className="mt-2.5">
+            <Button full onClick={() => resolve(manual)} disabled={resolving}>
+              {resolving ? (
+                <span className="h-[18px] w-[18px] animate-spin rounded-full border-2 border-white/40 border-t-white" />
+              ) : (
+                <Search className="h-[18px] w-[18px]" />
+              )}
+              دوّر على الكورس
+            </Button>
+          </div>
         </div>
 
-        <p className="text-center text-[11.5px] font-medium text-white/55">
-          ما عندك رمز؟{" "}
-          <Link href="/agents" className="font-extrabold text-white">
-            <Store className="inline h-3.5 w-3.5" /> شوف أقرب وكيل
-          </Link>
-        </p>
+        {/* The scratch code is a different thing from the cover QR. */}
+        <div className="mt-5 rounded-2xl border border-gold/40 bg-gold-50 p-3.5">
+          <div className="flex items-start gap-2">
+            <Ticket className="h-[18px] w-[18px] shrink-0 text-gold" />
+            <p className="flex-1 text-[13px] font-extrabold leading-[1.4] text-ink">عندك كود مخدوش داخل الملزمة؟</p>
+          </div>
+          <p className="mt-1.5 text-[12px] font-medium leading-[1.6] text-ink-soft">
+            الرمز على الغلاف يفتح صفحة الكورس. لتفعيل الاشتراك استخدم الكود المخدوش داخل الملزمة.
+          </p>
+          <div className="mt-3">
+            <Button href="/redeem" variant="soft" full>
+              <Ticket className="h-[18px] w-[18px]" /> فعّل كود الوصول
+            </Button>
+          </div>
+        </div>
       </div>
-    </div>
+    </LearningScreen>
   );
 }
